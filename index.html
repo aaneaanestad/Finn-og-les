@@ -176,17 +176,20 @@ button {
 
 #status {
   text-align: center;
-  font-weight: bold;
-  font-size: 23px;
-  margin: 8px 0 12px;
+  font-weight: normal;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: .75;
+  margin: 0;
 }
 
 .framdrift {
-  height: 8px;
+  width: 65px;
+  height: 5px;
   background: var(--knapp);
   border-radius: 20px;
   overflow: hidden;
-  margin-bottom: 14px;
+  margin: 0;
 }
 
 #framdrift {
@@ -197,7 +200,7 @@ button {
 }
 
 #tekst {
-  font-size: clamp(24px, 4.8vw, 29px);
+  font-size: clamp(26px, 5vw, 31px);
   line-height: 1.6;
   margin: 8px 0 5px;
   padding: 12px 14px;
@@ -295,11 +298,25 @@ button {
   background: var(--farge-hover);
 }
 
+.bunninfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
 #poeng {
-  text-align: center;
+  text-align: left;
   font-weight: bold;
   font-size: 22px;
-  margin-top: 10px;
+  margin: 0;
+}
+
+.framdrift-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
 
 .slutt {
@@ -354,13 +371,8 @@ button {
     padding: 18px 11px 14px;
   }
 
-  #status {
-    font-size: 23px;
-    margin: 8px 0 14px;
-  }
-
   #tekst {
-    font-size: clamp(25px, 6vw, 28px);
+    font-size: clamp(26px, 6.2vw, 30px);
     line-height: 1.55;
     padding: 12px 13px;
     margin: 8px 0 5px;
@@ -408,7 +420,10 @@ button {
 
   #poeng {
     font-size: 22px;
-    margin-top: 9px;
+  }
+
+  .framdrift {
+    width: 55px;
   }
 }
 </style>
@@ -425,12 +440,6 @@ button {
           type="button"
           aria-label="Bytt tema"
           title="Bytt tema"></button>
-
-  <div id="status">1 av 100</div>
-
-  <div class="framdrift">
-    <div id="framdrift"></div>
-  </div>
 
   <div id="tekst" aria-live="polite"></div>
 
@@ -458,7 +467,16 @@ button {
     Neste oppgåve →
   </button>
 
-  <div id="poeng">Poeng: 0</div>
+  <div class="bunninfo">
+    <div id="poeng">Poeng: 0</div>
+
+    <div class="framdrift-info">
+      <span id="status">1/100</span>
+      <div class="framdrift">
+        <div id="framdrift"></div>
+      </div>
+    </div>
+  </div>
 
 </main>
 
@@ -882,7 +900,7 @@ button {
     const oppgave = liste[indeks];
 
     statusElement.textContent =
-      (indeks + 1) + " av " + liste.length;
+      (indeks + 1) + "/" + liste.length;
 
     framdriftElement.style.width =
       (indeks / liste.length * 100) + "%";
