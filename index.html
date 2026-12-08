@@ -1,81 +1,254 @@
+
 <!DOCTYPE html>
 <html lang="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Les og finn</title>
+
 <style>
-body{font-family:Arial,sans-serif;max-width:800px;margin:auto;padding:20px;background:#f5f5f5}
-#app{background:#fff;padding:20px;border-radius:12px}
-button{display:block;width:100%;padding:16px;margin:10px 0;font-size:1.1rem}
-.tekst{font-size:1.4rem;line-height:1.5}
-.sp{font-size:1.2rem;font-weight:bold;margin-top:20px}
-#status{display:flex;justify-content:space-between;margin-bottom:15px}
-#melding{font-weight:bold;margin:10px 0}
+body {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+  background: #f5f5f5;
+}
+
+#app {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin: 10px 0;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tekst {
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+.sp {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+#status {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+#melding {
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.lydknappar {
+  margin: 15px 0;
+}
+
+.lydknappar button {
+  background: #e8f2ff;
+  border: 1px solid #b5d4f5;
+}
+
+#stopp {
+  background: #ffe8e8;
+  border: 1px solid #f5b5b5;
+}
+
+#neste {
+  background: #d9f5df;
+}
 </style>
 </head>
+
 <body>
 
 <div id="app">
+
 <div id="status">
 <span id="fram"></span>
 <span id="poeng"></span>
 </div>
 
 <div class="tekst" id="tekst"></div>
+
+<div class="lydknappar">
+<button onclick="lesTekst()">🔊 Les teksten</button>
+<button onclick="lesSporsmal()">🔊 Les spørsmålet</button>
+<button id="stopp" onclick="stoppLesing()">⏹ Stopp lyden</button>
+</div>
+
 <div class="sp" id="sp"></div>
+
 <div id="alt"></div>
 <div id="melding"></div>
-<button id="neste" style="display:none">Neste</button>
+
+<button id="neste" style="display:none">
+Neste
+</button>
+
 </div>
 
 <script src="oppgaver.js"></script>
 
 <script>
-let o=[...oppgaver].sort(()=>Math.random()-0.5),i=0,p=0;
 
-function vis(){
-let q=o[i];
+// Bland oppgåvene
+let o = [...oppgaver].sort(() => Math.random() - 0.5);
+let i = 0;
+let p = 0;
 
-fram.textContent=`${i+1} / ${o.length}`;
-poeng.textContent=`Poeng: ${p}`;
-tekst.textContent=q.tekst;
-sp.textContent=q.sporsmal;
-melding.textContent='';
-neste.style.display='none';
-alt.innerHTML='';
+// Finn norsk stemme
+function finnNorskStemme() {
+  let stemmer = speechSynthesis.getVoices();
 
-q.alternativer.forEach((a,ix)=>{
-let b=document.createElement('button');
-b.textContent=a;
-
-b.onclick=()=>{
-if(ix===q.riktig){
-document.querySelectorAll('#alt button').forEach(x=>x.disabled=true);
-melding.textContent='Riktig! 🎉';
-p++;
-poeng.textContent=`Poeng: ${p}`;
-neste.style.display='block';
-}else{
-melding.textContent='Feil svar. Prøv igjen! 😊';
+  return stemmer.find(s =>
+    s.lang.toLowerCase() === "nb-no"
+  ) || stemmer.find(s =>
+    s.lang.toLowerCase().startsWith("nb")
+  ) || stemmer.find(s =>
+    s.lang.toLowerCase() === "no-no"
+  ) || stemmer.find(s =>
+    s.lang.toLowerCase().startsWith("no")
+  );
 }
+
+// Les opp tekst
+function lesOpp(tekst) {
+
+  if (!("speechSynthesis" in window)) {
+    melding.textContent =
+      "Nettlesaren støttar ikkje lydopplesing.";
+    return;
+  }
+
+  stoppLesing();
+
+  let tale = new SpeechSynthesisUtterance(tekst);
+
+  tale.lang = "nb-NO";
+  tale.rate = 0.9;
+  tale.pitch = 1;
+  tale.volume = 1;
+
+  let stemme = finnNorskStemme();
+
+  if (stemme) {
+    tale.voice = stemme;
+  }
+
+  speechSynthesis.speak(tale);
+}
+
+// Stopp opplesing
+function stoppLesing() {
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+}
+
+// Les berre teksten
+function lesTekst() {
+  lesOpp(o[i].tekst);
+}
+
+// Les berre spørsmålet
+function lesSporsmal() {
+  lesOpp(o[i].sporsmal);
+}
+
+// Hent stemmer frå nettlesaren
+if ("speechSynthesis" in window) {
+  speechSynthesis.onvoiceschanged = () => {
+    speechSynthesis.getVoices();
+  };
+}
+
+// Vis oppgåva
+function vis() {
+
+  let q = o[i];
+
+  stoppLesing();
+
+  fram.textContent = `${i + 1} / ${o.length}`;
+  poeng.textContent = `Poeng: ${p}`;
+
+  tekst.textContent = q.tekst;
+  sp.textContent = q.sporsmal;
+
+  melding.textContent = "";
+  neste.style.display = "none";
+  alt.innerHTML = "";
+
+  q.alternativer.forEach((a, ix) => {
+
+    let b = document.createElement("button");
+    b.textContent = a;
+
+    b.onclick = () => {
+
+      if (ix === q.riktig) {
+
+        document.querySelectorAll("#alt button")
+          .forEach(x => x.disabled = true);
+
+        melding.textContent = "Riktig! 🎉";
+
+        p++;
+        poeng.textContent = `Poeng: ${p}`;
+
+        neste.style.display = "block";
+
+      } else {
+
+        melding.textContent =
+          "Feil svar. Prøv igjen! 😊";
+
+      }
+    };
+
+    alt.appendChild(b);
+
+  });
+}
+
+// Neste oppgåve
+neste.onclick = () => {
+
+  stoppLesing();
+
+  i++;
+
+  if (i >= o.length) {
+
+    app.innerHTML = `
+      <h1>Ferdig! 🎉</h1>
+      <p>Du fekk ${p} av ${o.length} poeng.</p>
+    `;
+
+  } else {
+
+    vis();
+
+  }
 };
 
-alt.appendChild(b);
-});
-}
-
-neste.onclick=()=>{
-i++;
-
-if(i>=o.length){
-app.innerHTML=`<h1>Ferdig!</h1><p>Poeng: ${p} av ${o.length}</p>`;
-}else{
+// Start
 vis();
-}
-};
 
-vis();
 </script>
 
 </body>
