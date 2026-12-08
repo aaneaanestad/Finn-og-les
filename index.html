@@ -1,737 +1,490 @@
-
 <!DOCTYPE html>
 <html lang="no">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Finn og les</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finn og les</title>
 
-  <style>
-    :root {
-      --bakgrunn: #f3f1e9;
-      --kort: #fffefa;
-      --tekst: #30352f;
-      --dempet: #777d73;
-      --gronn: #dce9d5;
-      --gronn-mork: #34432f;
-      --grense: #e5e4da;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    * { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  max-width: 850px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 24px 16px;
+  background-color: #f3f1e9;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(126,148,119,0.13) 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 28%, rgba(190,171,139,0.15) 0 4px, transparent 5px),
+    radial-gradient(circle at 72% 82%, rgba(126,148,119,0.10) 0 3px, transparent 4px),
+    radial-gradient(circle at 25% 76%, rgba(190,171,139,0.12) 0 3px, transparent 4px),
+    linear-gradient(135deg, #f5f3ec, #eeefe7);
+  background-size:
+    130px 130px,
+    170px 170px,
+    150px 150px,
+    180px 180px,
+    100% 100%;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 28px 16px;
-      color: var(--tekst);
-      font-family: system-ui, sans-serif;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(255,255,255,.8) 1px, transparent 2px),
-        linear-gradient(145deg, #f7f5ee, var(--bakgrunn));
-      background-size: 34px 34px, auto;
-    }
+#app {
+  background: rgba(255, 254, 250, 0.97);
+  padding: 28px;
+  border-radius: 18px;
+  border: 1px solid #e5e3d8;
+  box-shadow: 0 8px 28px rgba(67, 75, 59, 0.09);
+}
 
-    #app {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 30px;
-      border: 1px solid #e5e4da;
-      border-radius: 22px;
-      background: var(--kort);
-      box-shadow: 0 8px 30px rgba(50,55,42,.08);
-    }
+#status {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e9e8df;
+  color: #66745f;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
 
-    h1 {
-      margin: 0 0 8px;
-      text-align: center;
-      font-size: clamp(1.8rem, 5vw, 2.35rem);
-      letter-spacing: -.04em;
-    }
+.tekst-rad {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 20px;
+  background: #faf9f4;
+  border: 1px solid #eeece3;
+  border-radius: 13px;
+}
 
-    .undertittel {
-      margin: 0 0 24px;
-      text-align: center;
-      color: var(--dempet);
-    }
+.tekst {
+  flex: 1;
+  min-width: 180px;
+  font-size: 1.4rem;
+  line-height: 1.85;
+  color: #30352f;
+  white-space: pre-wrap;
+}
 
-    .framdrift-rad {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-      color: var(--dempet);
-      font-size: .9rem;
-    }
+.ord {
+  border-radius: 4px;
+  transition: background-color 0.12s ease;
+}
 
-    .framdrift-bakgrunn {
-      height: 8px;
-      margin-bottom: 28px;
-      overflow: hidden;
-      border-radius: 20px;
-      background: #eeeee7;
-    }
+.ord.aktivt {
+  background: #dcebd3;
+  box-shadow: 0 0 0 2px #dcebd3;
+  color: #263c25;
+}
 
-    #framdrift {
-      width: 0;
-      height: 100%;
-      border-radius: 20px;
-      background: #9caf91;
-      transition: width .3s ease;
-    }
+.lydknapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  margin: 0;
+  font-size: 1.3rem;
+  background: #e8eee3;
+  border: 1px solid #d3ddca;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
 
-    .tekst-rad {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 26px;
-    }
+.lydknapp:hover {
+  background: #dce7d5;
+}
 
-    .tekst {
-      flex: 1;
-      min-width: 0;
-      font-size: 1.2rem;
-      line-height: 1.85;
-      overflow-wrap: break-word;
-    }
+.sp {
+  font-size: 1.2rem;
+  font-weight: bold;
+  line-height: 1.5;
+  color: #414b3d;
+  margin-top: 26px;
+  margin-bottom: 14px;
+}
 
-    .ord { border-radius: 4px; }
+#alt button {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin: 10px 0;
+  font-size: 1.08rem;
+  text-align: left;
+  color: #343a32;
+  background: #f2f4ed;
+  border: 1px solid #e0e5d9;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
 
-    .ord.aktivt {
-      background: #d9edc9;
-      box-shadow: 0 0 0 2px #d9edc9;
-    }
+#alt button:hover:not(:disabled) {
+  background: #e6ecdf;
+  border-color: #bdcbb4;
+}
 
-    .tekstknappar {
-      display: flex;
-      flex-shrink: 0;
-      gap: 6px;
-      padding-top: 3px;
-    }
+#alt button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
 
-    .liten-knapp {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      padding: 0;
-      border: 1px solid #d9dfd2;
-      border-radius: 50%;
-      background: #f3f6ef;
-      color: #42513c;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
+#melding {
+  font-weight: bold;
+  color: #526b49;
+  margin: 18px 0;
+  min-height: 24px;
+}
 
-    .liten-knapp.aktiv {
-      background: #dce9d5;
-      border: 2px solid #829777;
-      font-weight: bold;
-    }
+#neste {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  padding: 16px 24px;
+  margin-top: 20px;
+  font-size: 1.25rem;
+  font-weight: bold;
+  background: #dce9d5;
+  color: #34432f;
+  border: 1px solid #c7d8bd;
+  border-radius: 12px;
+  cursor: pointer;
+}
 
-    #sporsmal {
-      margin: 0 0 18px;
-      font-size: 1.2rem;
-      line-height: 1.5;
-      font-weight: 700;
-    }
+#neste:hover {
+  background: #cedfc5;
+}
 
-    #alternativer {
-      display: grid;
-      gap: 11px;
-    }
+button {
+  font-family: inherit;
+}
 
-    .svar-knapp {
-      width: 100%;
-      padding: 15px 18px;
-      border: 1px solid var(--grense);
-      border-radius: 12px;
-      background: white;
-      color: var(--tekst);
-      text-align: left;
-      font: inherit;
-      font-size: 1rem;
-      cursor: pointer;
-    }
+button:focus-visible {
+  outline: 3px solid #91a987;
+  outline-offset: 3px;
+}
 
-    .svar-knapp:hover:not(:disabled) {
-      border-color: #a9b99f;
-      background: #f7f9f4;
-    }
+@media (max-width: 520px) {
+  body {
+    padding: 14px 10px;
+  }
 
-    .svar-knapp:disabled {
-      cursor: default;
-      opacity: .85;
-    }
+  #app {
+    padding: 18px;
+    border-radius: 15px;
+  }
 
-    .svar-knapp.riktig {
-      border-color: #91ad83;
-      background: #eaf2e5;
-    }
+  .tekst {
+    font-size: 1.25rem;
+  }
 
-    .svar-knapp.feil {
-      border-color: #d8a5a0;
-      background: #fbefed;
-    }
+  .tekst-rad {
+    padding: 16px;
+  }
 
-    #melding {
-      min-height: 30px;
-      margin: 16px 0 0;
-      font-weight: 650;
-      text-align: center;
-    }
-
-    #neste, #startPåNytt {
-      display: block;
-      width: 100%;
-      min-height: 60px;
-      padding: 16px 24px;
-      margin-top: 20px;
-      border: 1px solid #c7d8bd;
-      border-radius: 12px;
-      background: var(--gronn);
-      color: var(--gronn-mork);
-      font-size: 1.25rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    #resultat {
-      padding: 22px 0 10px;
-      text-align: center;
-    }
-
-    #resultat h2 { font-size: 1.7rem; }
-
-    #resultat p {
-      font-size: 1.15rem;
-      line-height: 1.6;
-    }
-
-    .skjul { display: none !important; }
-
-    /* Juletema */
-    body.juletema {
-      --bakgrunn: #e8eee7;
-      --kort: #fffdf7;
-      --tekst: #26382f;
-      --dempet: #68776b;
-      --gronn: #d8e6d7;
-      --gronn-mork: #294333;
-      --grense: #dce4d9;
-
-      background: linear-gradient(145deg, #e8eee7, #dce8df 55%, #f1e9df);
-    }
-
-    body.juletema h1 { color: #31543d; }
-
-    body.juletema #framdrift { background: #63856a; }
-
-    body.juletema .liten-knapp {
-      background: #edf3eb;
-      border-color: #cad9ca;
-      color: #365641;
-    }
-
-    body.juletema .liten-knapp.aktiv {
-      background: #dce9d5;
-      border-color: #78977c;
-    }
-
-    /* Snø */
-    #sno {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    body.juletema #sno { display: block; }
-
-    .snofnugg {
-      position: absolute;
-      top: -30px;
-      color: rgba(255,255,255,.9);
-      text-shadow: 0 1px 3px rgba(115,140,120,.2);
-      animation: dal 14s linear infinite;
-    }
-
-    @keyframes dal {
-      from { transform: translateY(-20px) rotate(0deg); }
-      to { transform: translateY(110vh) rotate(180deg); }
-    }
-
-    @media (max-width: 520px) {
-      body { padding: 14px 10px; }
-      #app { padding: 22px 17px; border-radius: 18px; }
-      .tekst { font-size: 1.1rem; }
-      .tekst-rad { gap: 7px; }
-      .tekstknappar { gap: 4px; }
-      .liten-knapp { width: 39px; height: 39px; }
-      #neste, #startPåNytt {
-        min-height: 64px;
-        font-size: 1.3rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .snofnugg { animation: none; }
-      * { transition: none !important; }
-    }
-  </style>
+  #neste {
+    min-height: 64px;
+    font-size: 1.3rem;
+  }
+}
+</style>
 </head>
 
 <body>
-  <div id="sno" aria-hidden="true"></div>
 
-  <main id="app">
-    <h1>Finn og les</h1>
-    <p class="undertittel">Les teksten og finn det rette svaret.</p>
+<div id="app">
 
-    <div class="framdrift-rad">
-      <span id="oppgaveInfo">Oppgåve 1</span>
-      <span id="poengInfo">Poeng: 0</span>
-    </div>
+  <div id="status">
+    <span id="fram"></span>
+    <span id="poeng"></span>
+  </div>
 
-    <div class="framdrift-bakgrunn">
-      <div id="framdrift"></div>
-    </div>
+  <div class="tekst-rad">
+    <div class="tekst" id="tekst"></div>
 
-    <section id="quiz">
-      <div class="tekst-rad">
-        <div class="tekst" id="tekst"></div>
+    <button
+      class="lydknapp"
+      id="lesTekstKnapp"
+      aria-label="Les teksten høgt"
+      title="Les teksten høgt"
+      onclick="lesTekst()">
+      🔊
+    </button>
+  </div>
 
-        <div class="tekstknappar">
-          <button class="liten-knapp" id="lesTekstKnapp"
-            type="button" title="Les teksten høgt"
-            aria-label="Les teksten høgt">🔊</button>
+  <div class="sp" id="sp"></div>
 
-          <button class="liten-knapp" id="stavingKnapp"
-            type="button" title="Vis ord delte i stavingar"
-            aria-label="Slå staving på eller av"
-            aria-pressed="false">Aa</button>
+  <div id="alt"></div>
 
-          <button class="liten-knapp" id="juleKnapp"
-            type="button" title="Slå juletema på eller av"
-            aria-label="Slå juletema på eller av"
-            aria-pressed="false">🎄</button>
-        </div>
-      </div>
+  <div id="melding"></div>
 
-      <p id="sporsmal"></p>
-      <div id="alternativer"></div>
-      <p id="melding" aria-live="polite"></p>
-      <button id="neste" class="skjul" type="button">Neste</button>
-    </section>
+  <button id="neste" style="display:none">Neste</button>
 
-    <section id="resultat" class="skjul">
-      <h2>Godt jobba! 🌟</h2>
-      <p id="resultatTekst"></p>
-      <button id="startPåNytt" type="button">Prøv igjen</button>
-    </section>
-  </main>
+</div>
 
-  <script src="oppgaver.js"></script>
+<script src="oppgaver.js"></script>
 
-  <script>
-    "use strict";
+<script>
 
-    const tekstEl = document.getElementById("tekst");
-    const sp = document.getElementById("sporsmal");
-    const alternativerEl = document.getElementById("alternativer");
-    const melding = document.getElementById("melding");
-    const neste = document.getElementById("neste");
-    const quiz = document.getElementById("quiz");
-    const resultat = document.getElementById("resultat");
+// Bland oppgåvene
+let o = [...oppgaver].sort(() => Math.random() - 0.5);
 
-    let oppgaverListe = Array.isArray(window.oppgaver)
-      ? [...window.oppgaver].sort(() => Math.random() - 0.5)
-      : [];
+let i = 0;
+let p = 0;
+let ordElementer = [];
 
-    let i = 0;
-    let poeng = 0;
-    let svartRiktig = false;
-    let visStaving = false;
-    let ordElementer = [];
 
-    function stoppLesing() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      fjernUtheving();
-    }
+// Vis teksten som ord med eigne element
+function visTekstMedOrd(t) {
 
-    function finnNorskStemme() {
-      if (!("speechSynthesis" in window)) return null;
+  tekst.innerHTML = "";
+  ordElementer = [];
 
-      const stemmer = window.speechSynthesis.getVoices();
-      const norske = stemmer.filter(stemme =>
-        /^(nb|no)(-|$)/i.test(stemme.lang)
+  let sistePosisjon = 0;
+  let treff;
+  let regex = /\S+/g;
+
+  while ((treff = regex.exec(t)) !== null) {
+
+    // Legg inn mellomrom og linjeskift
+    if (treff.index > sistePosisjon) {
+      tekst.appendChild(
+        document.createTextNode(
+          t.slice(sistePosisjon, treff.index)
+        )
       );
-
-      return norske.find(stemme => /pernille|iselin/i.test(stemme.name))
-        || norske.find(stemme => /female|woman|kvinne/i.test(stemme.name))
-        || norske.find(stemme => stemme.default)
-        || norske[0]
-        || null;
     }
 
-    // Ordliste med nokre vanlege delingar.
-    // Andre ord blir delte med ein enkel regelbasert metode.
-    function delOrdIStavingar(ord) {
-      const nedre = ord.toLocaleLowerCase("nb-NO");
+    // Lag eit element for kvart ord
+    let span = document.createElement("span");
 
-      const unntak = {
-        ikke: "ik-ke",
-        alltid: "all-tid",
-        sammen: "sam-men",
-        kommer: "kom-mer",
-        skulle: "skul-le",
-        hennes: "hen-nes",
-        denne: "den-ne",
-        kanskje: "kans-kje",
-        morgen: "mor-gen",
-        vinter: "vin-ter",
-        sommer: "som-mer",
-        skole: "sko-le",
-        lese: "le-se",
-        huset: "hu-set",
-        liten: "li-ten",
-        store: "sto-re",
-        pappa: "pap-pa",
-        mamma: "mam-ma"
-      };
+    span.className = "ord";
+    span.textContent = treff[0];
 
-      if (unntak[nedre]) return unntak[nedre];
+    tekst.appendChild(span);
 
-      const vokaler = "aeiouyæøå";
-      const diftonger = ["ei", "au", "øy", "ai", "oi", "ui"];
-      const toppar = [];
+    ordElementer.push({
+      start: treff.index,
+      slutt: treff.index + treff[0].length,
+      element: span
+    });
 
-      let pos = 0;
+    sistePosisjon = treff.index + treff[0].length;
+  }
 
-      while (pos < nedre.length) {
-        if (!vokaler.includes(nedre[pos])) {
-          pos++;
-          continue;
-        }
+  // Ta med eventuell tekst etter siste ord
+  if (sistePosisjon < t.length) {
+    tekst.appendChild(
+      document.createTextNode(t.slice(sistePosisjon))
+    );
+  }
+}
 
-        let slutt = pos + 1;
 
-        while (slutt < nedre.length && vokaler.includes(nedre[slutt])) {
-          const par = nedre.slice(slutt - 1, slutt + 1);
-          if (diftonger.includes(par)) {
-            slutt++;
-          } else {
-            break;
-          }
-        }
+// Fjern utheving frå alle ord
+function fjernUtheving() {
 
-        toppar.push({ start: pos, slutt: slutt });
-        pos = slutt;
-      }
+  ordElementer.forEach(ord => {
+    ord.element.classList.remove("aktivt");
+  });
 
-      if (toppar.length <= 1) return ord;
+}
 
-      const grenser = [];
-      const lovlegeStartar = [
-        "bl", "br", "dr", "fl", "fr", "gl", "gr",
-        "kl", "kr", "pl", "pr", "sk", "sl", "sm",
-        "sn", "sp", "st", "sv", "tr", "tv", "vr"
-      ];
 
-      for (let n = 0; n < toppar.length - 1; n++) {
-        const venstre = toppar[n];
-        const hogre = toppar[n + 1];
-        const mellom = nedre.slice(venstre.slutt, hogre.start);
+// Uthev ordet som blir lese opp
+function uthevOrd(tegnPosisjon) {
 
-        if (mellom.length === 0) {
-          grenser.push(hogre.start);
-        } else if (mellom.length === 1) {
-          grenser.push(venstre.slutt);
-        } else {
-          const gruppe = lovlegeStartar.find(g => mellom.endsWith(g));
-          grenser.push(gruppe
-            ? hogre.start - gruppe.length
-            : hogre.start - 1);
-        }
-      }
+  fjernUtheving();
 
-      let delt = "";
-      let siste = 0;
+  let ord = ordElementer.find(ord =>
+    tegnPosisjon >= ord.start &&
+    tegnPosisjon < ord.slutt
+  );
 
-      for (const grense of grenser) {
-        if (grense > siste && grense < ord.length) {
-          delt += ord.slice(siste, grense) + "-";
-          siste = grense;
-        }
-      }
+  if (ord) {
+    ord.element.classList.add("aktivt");
+  }
 
-      return delt + ord.slice(siste);
+}
+
+
+// Finn den beste tilgjengelege norske stemma
+function finnNorskStemme() {
+
+  let stemmer = speechSynthesis.getVoices();
+
+  let norske = stemmer.filter(s =>
+    /^(nb|no)(-|$)/i.test(s.lang)
+  );
+
+  // Prioriter Pernille eller Iselin
+  let prioritert = norske.find(s =>
+    /pernille|iselin/i.test(s.name)
+  );
+
+  if (prioritert) return prioritert;
+
+  // Sjå etter andre stemmer merkte som kvinnelege
+  let kvinne = norske.find(s =>
+    /female|woman|kvinne/i.test(s.name)
+  );
+
+  if (kvinne) return kvinne;
+
+  // Bruk elles ei norsk stemme
+  return norske.find(s => s.default) || norske[0] || null;
+}
+
+
+// Les opp teksten og marker orda
+function lesTekst() {
+
+  if (!("speechSynthesis" in window)) {
+    melding.textContent = "Lydopplesing er ikkje tilgjengeleg.";
+    return;
+  }
+
+  speechSynthesis.cancel();
+  fjernUtheving();
+
+  let innhald = o[i].tekst;
+
+  let tale = new SpeechSynthesisUtterance(innhald);
+
+  tale.lang = "nb-NO";
+  tale.rate = 0.72;
+  tale.pitch = 1.05;
+  tale.volume = 1;
+
+  let stemme = finnNorskStemme();
+
+  if (stemme) {
+    tale.voice = stemme;
+  }
+
+  // Marker ordet som blir lese
+  tale.onboundary = function(event) {
+
+    if (typeof event.charIndex === "number") {
+      uthevOrd(event.charIndex);
     }
 
-    function visTekstMedOrd(t) {
-      tekstEl.replaceChildren();
-      ordElementer = [];
+  };
 
-      const regex = /\S+/g;
-      let treff;
-      let sistePosisjon = 0;
+  // Fjern utheving når opplesinga er ferdig
+  tale.onend = function() {
+    fjernUtheving();
+  };
 
-      while ((treff = regex.exec(t)) !== null) {
-        if (treff.index > sistePosisjon) {
-          tekstEl.appendChild(
-            document.createTextNode(t.slice(sistePosisjon, treff.index))
-          );
-        }
+  tale.onerror = function() {
+    fjernUtheving();
+  };
 
-        const span = document.createElement("span");
-        span.className = "ord";
+  speechSynthesis.speak(tale);
+}
 
-        const originaltOrd = treff[0];
-        let vistOrd = originaltOrd;
 
-        if (visStaving) {
-          vistOrd = originaltOrd.replace(
-            /[A-Za-zÆØÅæøå]+/g,
-            ord => delOrdIStavingar(ord)
-          );
-        }
+// Last inn stemmene når dei er klare
+if ("speechSynthesis" in window) {
+  speechSynthesis.onvoiceschanged = () => {
+    speechSynthesis.getVoices();
+  };
+}
 
-        span.textContent = vistOrd;
-        tekstEl.appendChild(span);
 
-        ordElementer.push({
-          start: treff.index,
-          slutt: treff.index + originaltOrd.length,
-          element: span
-        });
+// Vis oppgåva
+function vis() {
 
-        sistePosisjon = treff.index + originaltOrd.length;
-      }
+  let q = o[i];
 
-      if (sistePosisjon < t.length) {
-        tekstEl.appendChild(
-          document.createTextNode(t.slice(sistePosisjon))
-        );
-      }
-    }
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
 
-    function fjernUtheving() {
-      ordElementer.forEach(ord => {
-        ord.element.classList.remove("aktivt");
-      });
-    }
+  fjernUtheving();
 
-    function uthevOrd(tegnPosisjon) {
-      fjernUtheving();
+  fram.textContent = `${i + 1} / ${o.length}`;
+  poeng.textContent = `Poeng: ${p}`;
 
-      const funneOrd = ordElementer.find(ord =>
-        tegnPosisjon >= ord.start && tegnPosisjon < ord.slutt
-      );
+  visTekstMedOrd(q.tekst);
 
-      if (funneOrd) {
-        funneOrd.element.classList.add("aktivt");
-      }
-    }
+  sp.textContent = q.sporsmal;
 
-    function lesTekst() {
-      if (!("speechSynthesis" in window)) {
-        melding.textContent = "Lydopplesing er ikkje tilgjengeleg.";
-        return;
-      }
+  melding.textContent = "";
+  neste.style.display = "none";
+  alt.innerHTML = "";
 
-      stoppLesing();
+  q.alternativer.forEach((a, ix) => {
 
-      const tale = new SpeechSynthesisUtterance(oppgaverListe[i].tekst);
-      tale.lang = "nb-NO";
-      tale.rate = 0.72;
-      tale.pitch = 1.05;
-      tale.volume = 1;
+    let b = document.createElement("button");
 
-      const stemme = finnNorskStemme();
-      if (stemme) tale.voice = stemme;
+    b.textContent = a;
 
-      tale.onboundary = event => {
-        if (typeof event.charIndex === "number") {
-          uthevOrd(event.charIndex);
-        }
-      };
+    b.onclick = () => {
 
-      tale.onend = fjernUtheving;
-      tale.onerror = fjernUtheving;
+      if (ix === q.riktig) {
 
-      window.speechSynthesis.speak(tale);
-    }
+        document.querySelectorAll("#alt button")
+          .forEach(x => x.disabled = true);
 
-    function veksleStaving() {
-      visStaving = !visStaving;
+        melding.textContent = "Riktig! 🎉";
 
-      const knapp = document.getElementById("stavingKnapp");
-      knapp.classList.toggle("aktiv", visStaving);
-      knapp.setAttribute("aria-pressed", String(visStaving));
+        p++;
 
-      if (oppgaverListe[i]) {
-        stoppLesing();
-        visTekstMedOrd(oppgaverListe[i].tekst);
-      }
-    }
+        poeng.textContent = `Poeng: ${p}`;
 
-    function lagSnø() {
-      const snø = document.getElementById("sno");
-      snø.replaceChildren();
+        neste.style.display = "block";
 
-      for (let n = 0; n < 22; n++) {
-        const fnugg = document.createElement("span");
-        fnugg.className = "snofnugg";
-        fnugg.textContent = "❄";
-        fnugg.style.left = Math.random() * 100 + "%";
-        fnugg.style.fontSize = (10 + Math.random() * 12) + "px";
-        fnugg.style.opacity = 0.35 + Math.random() * 0.5;
-        fnugg.style.animationDuration = (12 + Math.random() * 12) + "s";
-        fnugg.style.animationDelay = (-Math.random() * 20) + "s";
-        snø.appendChild(fnugg);
-      }
-    }
-
-    function setJuletema(på) {
-      document.body.classList.toggle("juletema", på);
-
-      const knapp = document.getElementById("juleKnapp");
-      knapp.classList.toggle("aktiv", på);
-      knapp.setAttribute("aria-pressed", String(på));
-
-      try {
-        localStorage.setItem("finnLesJuletema", på ? "på" : "av");
-      } catch (feil) {
-        // Lagring er ikkje nødvendig for at temaet skal fungere.
-      }
-    }
-
-    function veksleJuletema() {
-      setJuletema(!document.body.classList.contains("juletema"));
-    }
-
-    function vis() {
-      stoppLesing();
-
-      const q = oppgaverListe[i];
-
-      document.getElementById("oppgaveInfo").textContent =
-        "Oppgåve " + (i + 1) + " av " + oppgaverListe.length;
-
-      document.getElementById("poengInfo").textContent =
-        "Poeng: " + poeng;
-
-      document.getElementById("framdrift").style.width =
-        (i / oppgaverListe.length * 100) + "%";
-
-      visTekstMedOrd(q.tekst);
-      sp.textContent = q.sporsmal;
-      melding.textContent = "";
-      alternativerEl.replaceChildren();
-      neste.classList.add("skjul");
-      svartRiktig = false;
-
-      q.alternativer.forEach((alternativ, ix) => {
-        const knapp = document.createElement("button");
-        knapp.className = "svar-knapp";
-        knapp.type = "button";
-        knapp.textContent = alternativ;
-
-        knapp.addEventListener("click", () => {
-          if (svartRiktig) return;
-
-          if (ix === q.riktig) {
-            svartRiktig = true;
-            poeng++;
-
-            knapp.classList.add("riktig");
-            melding.textContent = "Riktig! 🎉";
-
-            Array.from(alternativerEl.children).forEach(b => {
-              b.disabled = true;
-            });
-
-            document.getElementById("poengInfo").textContent =
-              "Poeng: " + poeng;
-
-            neste.classList.remove("skjul");
-          } else {
-            knapp.classList.add("feil");
-            melding.textContent = "Feil svar. Prøv igjen! 😊";
-          }
-        });
-
-        alternativerEl.appendChild(knapp);
-      });
-    }
-
-    function visResultat() {
-      quiz.classList.add("skjul");
-      resultat.classList.remove("skjul");
-
-      document.getElementById("framdrift").style.width = "100%";
-      document.getElementById("oppgaveInfo").textContent = "Ferdig!";
-      document.getElementById("poengInfo").textContent =
-        "Poeng: " + poeng;
-
-      document.getElementById("resultatTekst").textContent =
-        "Du fekk " + poeng + " av " + oppgaverListe.length +
-        " rette svar. Bra jobba!";
-    }
-
-    function gåVidare() {
-      stoppLesing();
-      i++;
-
-      if (i < oppgaverListe.length) {
-        vis();
       } else {
-        visResultat();
+
+        melding.textContent = "Feil svar. Prøv igjen! 😊";
+
       }
-    }
+    };
 
-    function startPåNytt() {
-      stoppLesing();
+    alt.appendChild(b);
 
-      oppgaverListe = [...window.oppgaver].sort(() => Math.random() - 0.5);
-      i = 0;
-      poeng = 0;
+  });
+}
 
-      quiz.classList.remove("skjul");
-      resultat.classList.add("skjul");
 
-      vis();
-    }
+// Neste oppgåve
+neste.onclick = () => {
 
-    document.getElementById("lesTekstKnapp").addEventListener("click", lesTekst);
-    document.getElementById("stavingKnapp").addEventListener("click", veksleStaving);
-    document.getElementById("juleKnapp").addEventListener("click", veksleJuletema);
-    neste.addEventListener("click", gåVidare);
-    document.getElementById("startPåNytt").addEventListener("click", startPåNytt);
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
 
-    lagSnø();
+  fjernUtheving();
 
-    try {
-      if (localStorage.getItem("finnLesJuletema") === "på") {
-        setJuletema(true);
-      }
-    } catch (feil) {
-      // Brukaren kan framleis slå temaet på manuelt.
-    }
+  i++;
 
-    if (oppgaverListe.length === 0) {
-      quiz.innerHTML =
-        "<p>Eg fann ingen oppgåver. Kontroller at oppgaver.js er lasta inn.</p>";
-    } else {
-      vis();
-    }
-  </script>
+  if (i >= o.length) {
+
+    app.innerHTML = `
+      <h1>Ferdig! 🎉</h1>
+      <p>Du fekk ${p} av ${o.length} poeng.</p>
+    `;
+
+  } else {
+
+    vis();
+
+  }
+};
+
+
+// Start
+vis();
+
+</script>
+
 </body>
 </html>
