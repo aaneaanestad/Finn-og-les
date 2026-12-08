@@ -14,6 +14,79 @@
   --farge-hover: #174b82;
   --knapp: #e5edf6;
   --grense: #d5deea;
+  --tema-knapp: #2563a6;
+}
+
+/* JULETEMA */
+body.theme-jul {
+  --bakgrunn: #173b32;
+  --kort: #fffaf0;
+  --tekst: #253b30;
+  --farge: #a52828;
+  --farge-hover: #7e1d1d;
+  --knapp: #f3e6cf;
+  --grense: #d8c6a5;
+  --tema-knapp: #a52828;
+}
+
+/* HAV OG SOMMAR */
+body.theme-hav {
+  --bakgrunn: #dff4f7;
+  --kort: #ffffff;
+  --tekst: #164e63;
+  --farge: #087e9b;
+  --farge-hover: #075d75;
+  --knapp: #e4f6f8;
+  --grense: #a9dce5;
+  --tema-knapp: #087e9b;
+}
+
+/* ROSA OG PASTELL */
+body.theme-pastell {
+  --bakgrunn: #fff0f5;
+  --kort: #ffffff;
+  --tekst: #75445f;
+  --farge: #a94f80;
+  --farge-hover: #823b62;
+  --knapp: #fce4ef;
+  --grense: #edc3d8;
+  --tema-knapp: #c36b9b;
+}
+
+/* SKOG OG NATUR */
+body.theme-skog {
+  --bakgrunn: #e8f0e5;
+  --kort: #fafcf7;
+  --tekst: #385443;
+  --farge: #426b45;
+  --farge-hover: #2f5033;
+  --knapp: #e1eadb;
+  --grense: #bfd0b5;
+  --tema-knapp: #426b45;
+}
+
+/* NATT OG STJERNER */
+body.theme-natt {
+  --bakgrunn: #171b38;
+  --kort: #252b50;
+  --tekst: #f2edff;
+  --farge: #9285e7;
+  --farge-hover: #7567ce;
+  --knapp: #343b68;
+  --grense: #4c5689;
+  --tema-knapp: #9285e7;
+}
+
+/* SOL OG ENERGI */
+body.theme-sol {
+  --bakgrunn: #fff1d6;
+  --kort: #fffcf5;
+  --tekst: #75401e;
+  --farge: #d86b24;
+  --farge-hover: #ad4d16;
+  --knapp: #ffedc7;
+  --grense: #f0d29c;
+  --tema-knapp: #e87524;
 }
 
 * {
@@ -30,16 +103,6 @@ body {
   transition: background .4s, color .4s;
 }
 
-body.juletema {
-  --bakgrunn: #173b32;
-  --kort: #fffaf0;
-  --tekst: #253b30;
-  --farge: #a52828;
-  --farge-hover: #7e1d1d;
-  --knapp: #f3e6cf;
-  --grense: #d8c6a5;
-}
-
 #app {
   position: relative;
   z-index: 1;
@@ -49,7 +112,7 @@ body.juletema {
   background: var(--kort);
   border-radius: 18px;
   box-shadow: 0 5px 22px #00000015;
-  transition: background .4s;
+  transition: background .4s, color .4s;
 }
 
 .toppknappar {
@@ -83,13 +146,7 @@ button {
   border-radius: 9px;
 }
 
-#stavknapp {
-  width: 38px;
-  height: 38px;
-  font-size: 19px;
-  padding: 0;
-}
-
+/* DEN LILLE TEMAKNAPPEN */
 .temaknapp {
   position: absolute;
   top: 10px;
@@ -99,10 +156,10 @@ button {
   min-width: 17px;
   padding: 0;
   border-radius: 50%;
-  background: var(--knapp);
+  background: var(--tema-knapp);
   border: 1px solid var(--grense);
-  opacity: 0.45;
-  transition: opacity .2s, background .3s;
+  opacity: .55;
+  transition: opacity .2s, background .4s;
 }
 
 .temaknapp:hover,
@@ -110,10 +167,11 @@ button {
   opacity: 1;
 }
 
-.temaknapp.aktiv {
-  background: var(--farge);
-  border-color: var(--farge);
-  opacity: 1;
+#stavknapp {
+  width: 38px;
+  height: 38px;
+  font-size: 19px;
+  padding: 0;
 }
 
 #status {
@@ -135,7 +193,7 @@ button {
   height: 100%;
   width: 0;
   background: var(--farge);
-  transition: width .25s;
+  transition: width .25s, background .4s;
 }
 
 #tekst {
@@ -279,11 +337,9 @@ button {
   0% {
     transform: translateY(0) translateX(0) rotate(0deg);
   }
-
   50% {
     transform: translateY(50vh) translateX(12px) rotate(180deg);
   }
-
   100% {
     transform: translateY(110vh) translateX(-8px) rotate(360deg);
   }
@@ -433,15 +489,109 @@ button {
   const framdriftElement = document.getElementById("framdrift");
   const leseknapp = document.getElementById("leseknapp");
   const stavknapp = document.getElementById("stavknapp");
-  const juleknapp = document.getElementById("juleknapp");
+  const temaknapp = document.getElementById("juleknapp");
 
   let liste = [...oppgaver].sort(() => Math.random() - 0.5);
   let indeks = 0;
   let poeng = 0;
   let svart = false;
   let visStavingar = false;
-  let juletema = false;
   let ordElement = [];
+
+  // --------------------------------------------------
+  // TEMA – TRYKK PÅ DEN LILLE KNAPPEN FOR Å BYTTE
+  // --------------------------------------------------
+
+  const tema = [
+    {
+      namn: "Standard",
+      klasse: "",
+      sno: false
+    },
+    {
+      namn: "Jul",
+      klasse: "theme-jul",
+      sno: true
+    },
+    {
+      namn: "Hav og sommar",
+      klasse: "theme-hav",
+      sno: false
+    },
+    {
+      namn: "Rosa og pastell",
+      klasse: "theme-pastell",
+      sno: false
+    },
+    {
+      namn: "Skog og natur",
+      klasse: "theme-skog",
+      sno: false
+    },
+    {
+      namn: "Natt og stjerner",
+      klasse: "theme-natt",
+      sno: false
+    },
+    {
+      namn: "Sol og energi",
+      klasse: "theme-sol",
+      sno: false
+    }
+  ];
+
+  let temaIndeks = 0;
+
+  function visTema() {
+    const valtTema = tema[temaIndeks];
+
+    // Fjern alle tidlegare temaklassar.
+    tema.forEach(t => {
+      if (t.klasse) {
+        document.body.classList.remove(t.klasse);
+      }
+    });
+
+    // Legg på valt tema.
+    if (valtTema.klasse) {
+      document.body.classList.add(valtTema.klasse);
+    }
+
+    // Vis namnet på temaet når ein held musepeikaren over knappen.
+    temaknapp.title =
+      "Tema: " + valtTema.namn + " – trykk for neste tema";
+
+    temaknapp.setAttribute(
+      "aria-label",
+      "Tema: " + valtTema.namn + ". Trykk for neste tema."
+    );
+
+    // Snø berre i juletemaet.
+    const snoflak = document.getElementById("snoflak");
+    snoflak.innerHTML = "";
+
+    if (valtTema.sno) {
+      for (let i = 0; i < 24; i++) {
+        const flak = document.createElement("span");
+
+        flak.textContent = "❄";
+        flak.style.left = Math.random() * 100 + "%";
+        flak.style.animationDuration =
+          (12 + Math.random() * 12) + "s";
+        flak.style.animationDelay =
+          (-Math.random() * 20) + "s";
+        flak.style.fontSize =
+          (10 + Math.random() * 10) + "px";
+
+        snoflak.appendChild(flak);
+      }
+    }
+  }
+
+  temaknapp.addEventListener("click", () => {
+    temaIndeks = (temaIndeks + 1) % tema.length;
+    visTema();
+  });
 
   // --------------------------------------------------
   // STAVINGSFUNKSJON FOR NORSK BOKMÅL
@@ -450,9 +600,6 @@ button {
   function delIStavingar(ord) {
     const vokalar = "aeiouyæøå";
     const liten = ord.toLocaleLowerCase("nb-NO");
-
-    // Kvalitetssikrede ord med fast stavingsdeling.
-    // Flere ord kan legges til her etter hvert.
 
     const unntak = {
       "sentrum": ["sen", "trum"],
@@ -465,7 +612,6 @@ button {
       "vaskemaskin": ["vas", "ke", "ma", "skin"],
       "vaskemaskinen": ["vas", "ke", "ma", "ski", "nen"],
       "blomster": ["blom", "ster"],
-      "blomsterbukett": ["bloms", "ter", "bu", "kett"],
       "sykkel": ["syk", "kel"],
       "sykkelen": ["syk", "ke", "len"],
       "bursdag": ["burs", "dag"],
@@ -475,18 +621,16 @@ button {
       "norskkurs": ["norsk", "kurs"],
       "busstasjonen": ["buss", "ta", "sjo", "nen"],
       "togstasjonen": ["tog", "sta", "sjo", "nen"],
-      "vinduene": ["vin", "du", "e", "ne"],
-      "vaskemaskinen": ["vas", "ke", "ma", "ski", "nen"],
       "støvsugeren": ["støv", "su", "ge", "ren"],
       "oppvaskmaskinen": ["opp", "vask", "ma", "ski", "nen"],
-      "brødskiver": ["brøds", "ki", "ver"],
+      "brødskiver": ["brød", "ski", "ver"],
       "fotballkamp": ["fot", "ball", "kamp"],
       "fotball": ["fot", "ball"],
       "fotballen": ["fot", "ball", "en"],
       "fotballkampen": ["fot", "ball", "kam", "pen"],
       "grønnsaker": ["grønn", "sa", "ker"],
-      "jordbærsmak": ["jord", "bær", "smak"],
       "jordbær": ["jord", "bær"],
+      "jordbærsmak": ["jord", "bær", "smak"],
       "kundeservice": ["kun", "de", "ser", "vi", "ce"],
       "jakkelomma": ["jak", "ke", "lom", "ma"],
       "jakkelommen": ["jak", "ke", "lom", "men"],
@@ -506,7 +650,6 @@ button {
       "kjøkken": ["kjøk", "ken"],
       "soverommet": ["so", "ve", "rom", "met"],
       "treningssenteret": ["tre", "nings", "sen", "te", "ret"],
-      "vaskemaskin": ["vas", "ke", "ma", "skin"],
       "regnjakke": ["regn", "jak", "ke"],
       "regnjakken": ["regn", "jak", "ken"],
       "paraply": ["pa", "ra", "ply"],
@@ -530,24 +673,18 @@ button {
       "treningsstudio": ["tre", "nings", "stu", "di", "o"],
       "sykepleieren": ["sy", "ke", "plei", "e", "ren"],
       "venninnen": ["ven", "nin", "nen"],
-      "venninnen sin": ["ven", "nin", "nen"],
       "familien": ["fa", "mi", "li", "en"],
-      "familien sin": ["fa", "mi", "li", "en"],
       "informasjon": ["in", "for", "ma", "sjon"],
-      "informasjon om": ["in", "for", "ma", "sjon"],
       "komedie": ["ko", "me", "die"],
       "dokumentar": ["do", "ku", "men", "tar"],
       "spørsmål": ["spørs", "mål"],
       "spørsmålet": ["spørs", "må", "let"],
-      "kollegaene": ["kol", "le", "ga", "e", "ne"],
-      "klokka": ["klok", "ka"],
-      "sykehuset": ["sy", "ke", "hu", "set"]
+      "klokka": ["klok", "ka"]
     };
 
     if (unntak[liten]) {
       const deler = [...unntak[liten]];
 
-      // Behold stor forbokstav.
       if (ord[0] !== ord[0].toLocaleLowerCase("nb-NO")) {
         deler[0] =
           deler[0].charAt(0).toLocaleUpperCase("nb-NO") +
@@ -560,12 +697,10 @@ button {
     const bokstaver = Array.from(liten);
     const kjerner = [];
 
-    // Diftonger som normalt uttales samlet.
     const diftonger = [
       "ai", "ei", "au", "øy", "oi"
     ];
 
-    // Finn vokalkjernene.
     for (let i = 0; i < bokstaver.length; i++) {
       if (!vokalar.includes(bokstaver[i])) continue;
 
@@ -586,12 +721,10 @@ button {
       i = slutt;
     }
 
-    // Ord med én vokalkjerne deles ikke.
     if (kjerner.length <= 1) {
       return [ord];
     }
 
-    // Konsonantgrupper som kan begynne en norsk stavelse.
     const lovligeStarter = [
       "bl", "br", "dr", "fl", "fr",
       "gl", "gr", "kl", "kr",
@@ -616,11 +749,8 @@ button {
       let lengde = 0;
 
       if (gruppe.length === 1) {
-        // Én konsonant går normalt til neste stavelse.
         lengde = 1;
       } else if (gruppe.length >= 2) {
-        // Se etter en lovlig konsonantgruppe
-        // som kan begynne neste stavelse.
         for (
           let n = Math.min(3, gruppe.length);
           n >= 2;
@@ -634,8 +764,6 @@ button {
           }
         }
 
-        // Hvis gruppen ikke har en lovlig start,
-        // plasseres én konsonant i neste stavelse.
         if (lengde === 0) {
           lengde = 1;
         }
@@ -664,7 +792,6 @@ button {
       bokstaver.slice(start).join("")
     );
 
-    // Behold stor forbokstav.
     if (ord[0] !== ord[0].toLocaleLowerCase("nb-NO")) {
       resultat[0] =
         resultat[0].charAt(0).toLocaleUpperCase("nb-NO") +
@@ -900,7 +1027,7 @@ button {
   }
 
   // --------------------------------------------------
-  // SLUTT PÅ OPPGAVENE
+  // SLUTT PÅ OPPGÅVENE
   // --------------------------------------------------
 
   function visSlutt() {
@@ -942,58 +1069,14 @@ button {
   });
 
   // --------------------------------------------------
-  // JULETEMA
-  // --------------------------------------------------
-
-  juleknapp.addEventListener("click", () => {
-    juletema = !juletema;
-
-    document.body.classList.toggle("juletema", juletema);
-    juleknapp.classList.toggle("aktiv", juletema);
-
-    juleknapp.textContent = "";
-
-    juleknapp.title = juletema
-      ? "Skjul juletema"
-      : "Bytt tema";
-
-    juleknapp.setAttribute(
-      "aria-label",
-      juletema ? "Skjul juletema" : "Bytt tema"
-    );
-
-    const snoflak = document.getElementById("snoflak");
-    snoflak.innerHTML = "";
-
-    if (juletema) {
-      for (let i = 0; i < 24; i++) {
-        const flak = document.createElement("span");
-
-        flak.textContent = "❄";
-
-        flak.style.left =
-          Math.random() * 100 + "%";
-
-        flak.style.animationDuration =
-          (12 + Math.random() * 12) + "s";
-
-        flak.style.animationDelay =
-          (-Math.random() * 20) + "s";
-
-        flak.style.fontSize =
-          (10 + Math.random() * 10) + "px";
-
-        snoflak.appendChild(flak);
-      }
-    }
-  });
-
-  // --------------------------------------------------
   // KNAPPER
   // --------------------------------------------------
 
   leseknapp.addEventListener("click", lesTekst);
   nesteKnapp.addEventListener("click", nesteOppgave);
+
+  // Start med standardtema.
+  visTema();
 
   // Start programmet.
   visOppgave();
