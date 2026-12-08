@@ -3,72 +3,172 @@
 <html lang="no">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Les og finn</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finn og les</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
-  max-width: 800px;
+  max-width: 850px;
+  min-height: 100vh;
   margin: auto;
-  padding: 20px;
-  background: #f5f5f5;
+  padding: 24px 16px;
+  background-color: #f3f1e9;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(126,148,119,0.13) 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 28%, rgba(190,171,139,0.15) 0 4px, transparent 5px),
+    radial-gradient(circle at 72% 82%, rgba(126,148,119,0.10) 0 3px, transparent 4px),
+    radial-gradient(circle at 25% 76%, rgba(190,171,139,0.12) 0 3px, transparent 4px),
+    linear-gradient(135deg, #f5f3ec, #eeefe7);
+  background-size:
+    130px 130px,
+    170px 170px,
+    150px 150px,
+    180px 180px,
+    100% 100%;
 }
 
 #app {
-  background: #fff;
-  padding: 20px;
-  border-radius: 12px;
-}
-
-button {
-  display: block;
-  width: 100%;
-  padding: 16px;
-  margin: 10px 0;
-  font-size: 1.1rem;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.tekst {
-  font-size: 1.4rem;
-  line-height: 1.5;
-}
-
-.sp {
-  font-size: 1.2rem;
-  font-weight: bold;
-  margin-top: 20px;
+  background: rgba(255, 254, 250, 0.97);
+  padding: 28px;
+  border-radius: 18px;
+  border: 1px solid #e5e3d8;
+  box-shadow: 0 8px 28px rgba(67, 75, 59, 0.09);
 }
 
 #status {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 15px;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e9e8df;
+  color: #66745f;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+.tekst-rad {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 20px;
+  background: #faf9f4;
+  border: 1px solid #eeece3;
+  border-radius: 13px;
+}
+
+.tekst {
+  flex: 1;
+  min-width: 180px;
+  font-size: 1.4rem;
+  line-height: 1.65;
+  color: #30352f;
+}
+
+.lydknapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  margin: 0;
+  font-size: 1.3rem;
+  background: #e8eee3;
+  border: 1px solid #d3ddca;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.lydknapp:hover {
+  background: #dce7d5;
+}
+
+.sp {
+  font-size: 1.2rem;
+  font-weight: bold;
+  line-height: 1.5;
+  color: #414b3d;
+  margin-top: 26px;
+  margin-bottom: 14px;
+}
+
+#alt button {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin: 10px 0;
+  font-size: 1.08rem;
+  text-align: left;
+  color: #343a32;
+  background: #f2f4ed;
+  border: 1px solid #e0e5d9;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+#alt button:hover:not(:disabled) {
+  background: #e6ecdf;
+  border-color: #bdcbb4;
+}
+
+#alt button:disabled {
+  opacity: 0.7;
+  cursor: default;
 }
 
 #melding {
   font-weight: bold;
-  margin: 10px 0;
-}
-
-.lydknappar {
-  margin: 15px 0;
-}
-
-.lydknappar button {
-  background: #e8f2ff;
-  border: 1px solid #b5d4f5;
-}
-
-#stopp {
-  background: #ffe8e8;
-  border: 1px solid #f5b5b5;
+  color: #526b49;
+  margin: 18px 0;
+  min-height: 24px;
 }
 
 #neste {
-  background: #d9f5df;
+  background: #dce9d5;
+  color: #34432f;
+  border: 1px solid #c7d8bd;
+  border-radius: 10px;
+}
+
+#neste:hover {
+  background: #cedfc5;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid #91a987;
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 14px 10px;
+  }
+
+  #app {
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .tekst {
+    font-size: 1.25rem;
+  }
+
+  .tekst-rad {
+    padding: 16px;
+  }
 }
 </style>
 </head>
@@ -77,27 +177,31 @@ button {
 
 <div id="app">
 
-<div id="status">
-<span id="fram"></span>
-<span id="poeng"></span>
-</div>
+  <div id="status">
+    <span id="fram"></span>
+    <span id="poeng"></span>
+  </div>
 
-<div class="tekst" id="tekst"></div>
+  <div class="tekst-rad">
+    <div class="tekst" id="tekst"></div>
 
-<div class="lydknappar">
-<button onclick="lesTekst()">🔊 Les teksten</button>
-<button onclick="lesSporsmal()">🔊 Les spørsmålet</button>
-<button id="stopp" onclick="stoppLesing()">⏹ Stopp lyden</button>
-</div>
+    <button
+      class="lydknapp"
+      id="lesTekstKnapp"
+      aria-label="Les teksten høgt"
+      title="Les teksten høgt"
+      onclick="lesTekst()">
+      🔊
+    </button>
+  </div>
 
-<div class="sp" id="sp"></div>
+  <div class="sp" id="sp"></div>
 
-<div id="alt"></div>
-<div id="melding"></div>
+  <div id="alt"></div>
 
-<button id="neste" style="display:none">
-Neste
-</button>
+  <div id="melding"></div>
+
+  <button id="neste" style="display:none">Neste</button>
 
 </div>
 
@@ -107,40 +211,54 @@ Neste
 
 // Bland oppgåvene
 let o = [...oppgaver].sort(() => Math.random() - 0.5);
+
 let i = 0;
 let p = 0;
 
-// Finn norsk stemme
+
+// Finn den beste tilgjengelege norske stemma
 function finnNorskStemme() {
+
   let stemmer = speechSynthesis.getVoices();
 
-  return stemmer.find(s =>
-    s.lang.toLowerCase() === "nb-no"
-  ) || stemmer.find(s =>
-    s.lang.toLowerCase().startsWith("nb")
-  ) || stemmer.find(s =>
-    s.lang.toLowerCase() === "no-no"
-  ) || stemmer.find(s =>
-    s.lang.toLowerCase().startsWith("no")
+  let norske = stemmer.filter(s =>
+    /^(nb|no)(-|$)/i.test(s.lang)
   );
+
+  // Prioriter Pernille eller Iselin
+  let prioritert = norske.find(s =>
+    /pernille|iselin/i.test(s.name)
+  );
+
+  if (prioritert) return prioritert;
+
+  // Sjå etter andre stemmer merkte som kvinnelege
+  let kvinne = norske.find(s =>
+    /female|woman|kvinne/i.test(s.name)
+  );
+
+  if (kvinne) return kvinne;
+
+  // Bruk elles ei norsk stemme
+  return norske.find(s => s.default) || norske[0] || null;
 }
 
-// Les opp tekst
-function lesOpp(tekst) {
+
+// Les opp teksten
+function lesTekst() {
 
   if (!("speechSynthesis" in window)) {
-    melding.textContent =
-      "Nettlesaren støttar ikkje lydopplesing.";
+    melding.textContent = "Lydopplesing er ikkje tilgjengeleg.";
     return;
   }
 
-  stoppLesing();
+  speechSynthesis.cancel();
 
-  let tale = new SpeechSynthesisUtterance(tekst);
+  let tale = new SpeechSynthesisUtterance(o[i].tekst);
 
   tale.lang = "nb-NO";
-  tale.rate = 0.9;
-  tale.pitch = 1;
+  tale.rate = 0.85;
+  tale.pitch = 1.05;
   tale.volume = 1;
 
   let stemme = finnNorskStemme();
@@ -152,36 +270,23 @@ function lesOpp(tekst) {
   speechSynthesis.speak(tale);
 }
 
-// Stopp opplesing
-function stoppLesing() {
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-  }
-}
 
-// Les berre teksten
-function lesTekst() {
-  lesOpp(o[i].tekst);
-}
-
-// Les berre spørsmålet
-function lesSporsmal() {
-  lesOpp(o[i].sporsmal);
-}
-
-// Hent stemmer frå nettlesaren
+// Last inn stemmene når dei er klare
 if ("speechSynthesis" in window) {
   speechSynthesis.onvoiceschanged = () => {
     speechSynthesis.getVoices();
   };
 }
 
+
 // Vis oppgåva
 function vis() {
 
   let q = o[i];
 
-  stoppLesing();
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
 
   fram.textContent = `${i + 1} / ${o.length}`;
   poeng.textContent = `Poeng: ${p}`;
@@ -196,6 +301,7 @@ function vis() {
   q.alternativer.forEach((a, ix) => {
 
     let b = document.createElement("button");
+
     b.textContent = a;
 
     b.onclick = () => {
@@ -208,14 +314,14 @@ function vis() {
         melding.textContent = "Riktig! 🎉";
 
         p++;
+
         poeng.textContent = `Poeng: ${p}`;
 
         neste.style.display = "block";
 
       } else {
 
-        melding.textContent =
-          "Feil svar. Prøv igjen! 😊";
+        melding.textContent = "Feil svar. Prøv igjen! 😊";
 
       }
     };
@@ -225,10 +331,13 @@ function vis() {
   });
 }
 
+
 // Neste oppgåve
 neste.onclick = () => {
 
-  stoppLesing();
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
 
   i++;
 
@@ -245,6 +354,7 @@ neste.onclick = () => {
 
   }
 };
+
 
 // Start
 vis();
