@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Les og finn</title>
+<title>Finn og les</title>
 
 <style>
 body {
@@ -85,28 +85,31 @@ button {
 
 <div id="app">
 
-<div id="status">
-<span id="fram"></span>
-<span id="poeng"></span>
-</div>
+  <div id="status">
+    <span id="fram"></span>
+    <span id="poeng"></span>
+  </div>
 
-<div class="tekst-rad">
-  <div class="tekst" id="tekst"></div>
-  <button class="lydknapp"
-    id="lesTekstKnapp"
-    aria-label="Les teksten høgt"
-    title="Les teksten høgt"
-    onclick="lesTekst()">🔊</button>
-</div>
+  <div class="tekst-rad">
+    <div class="tekst" id="tekst"></div>
 
-<div class="sp" id="sp"></div>
+    <button
+      class="lydknapp"
+      id="lesTekstKnapp"
+      aria-label="Les teksten høgt"
+      title="Les teksten høgt"
+      onclick="lesTekst()">
+      🔊
+    </button>
+  </div>
 
-<div id="alt"></div>
-<div id="melding"></div>
+  <div class="sp" id="sp"></div>
 
-<button id="neste" style="display:none">
-Neste
-</button>
+  <div id="alt"></div>
+
+  <div id="melding"></div>
+
+  <button id="neste" style="display:none">Neste</button>
 
 </div>
 
@@ -114,31 +117,46 @@ Neste
 
 <script>
 
+// Bland oppgåvene
 let o = [...oppgaver].sort(() => Math.random() - 0.5);
+
 let i = 0;
 let p = 0;
 
-// Finn norsk stemme
+
+// Finn den beste tilgjengelege norske stemma
 function finnNorskStemme() {
+
   let stemmer = speechSynthesis.getVoices();
 
-  return stemmer.find(s =>
-    s.lang.toLowerCase() === "nb-no"
-  ) || stemmer.find(s =>
-    s.lang.toLowerCase().startsWith("nb")
-  ) || stemmer.find(s =>
-    s.lang.toLowerCase() === "no-no"
-  ) || stemmer.find(s =>
-    s.lang.toLowerCase().startsWith("no")
+  let norske = stemmer.filter(s =>
+    /^(nb|no)(-|$)/i.test(s.lang)
   );
+
+  // Prioriter Pernille eller Iselin
+  let prioritert = norske.find(s =>
+    /pernille|iselin/i.test(s.name)
+  );
+
+  if (prioritert) return prioritert;
+
+  // Sjå etter andre stemmer merkte som kvinnelege
+  let kvinne = norske.find(s =>
+    /female|woman|kvinne/i.test(s.name)
+  );
+
+  if (kvinne) return kvinne;
+
+  // Bruk elles ei norsk stemme
+  return norske.find(s => s.default) || norske[0] || null;
 }
+
 
 // Les opp teksten
 function lesTekst() {
 
   if (!("speechSynthesis" in window)) {
-    melding.textContent =
-      "Nettlesaren støttar ikkje lydopplesing.";
+    melding.textContent = "Lydopplesing er ikkje tilgjengeleg.";
     return;
   }
 
@@ -147,8 +165,8 @@ function lesTekst() {
   let tale = new SpeechSynthesisUtterance(o[i].tekst);
 
   tale.lang = "nb-NO";
-  tale.rate = 0.9;
-  tale.pitch = 1;
+  tale.rate = 0.85;
+  tale.pitch = 1.05;
   tale.volume = 1;
 
   let stemme = finnNorskStemme();
@@ -160,12 +178,14 @@ function lesTekst() {
   speechSynthesis.speak(tale);
 }
 
-// Hent stemmer
+
+// Last inn stemmene når dei er klare
 if ("speechSynthesis" in window) {
   speechSynthesis.onvoiceschanged = () => {
     speechSynthesis.getVoices();
   };
 }
+
 
 // Vis oppgåva
 function vis() {
@@ -187,6 +207,7 @@ function vis() {
   q.alternativer.forEach((a, ix) => {
 
     let b = document.createElement("button");
+
     b.textContent = a;
 
     b.onclick = () => {
@@ -199,14 +220,14 @@ function vis() {
         melding.textContent = "Riktig! 🎉";
 
         p++;
+
         poeng.textContent = `Poeng: ${p}`;
 
         neste.style.display = "block";
 
       } else {
 
-        melding.textContent =
-          "Feil svar. Prøv igjen! 😊";
+        melding.textContent = "Feil svar. Prøv igjen! 😊";
 
       }
     };
@@ -215,6 +236,7 @@ function vis() {
 
   });
 }
+
 
 // Neste oppgåve
 neste.onclick = () => {
@@ -236,6 +258,7 @@ neste.onclick = () => {
 
   }
 };
+
 
 // Start
 vis();
