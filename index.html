@@ -58,7 +58,7 @@ body.juletema {
   justify-content: center;
   align-items: center;
   gap: 18px;
-  margin: 8px 0 10px;
+  margin: 10px 0 14px;
 }
 
 button {
@@ -72,13 +72,13 @@ button {
 
 /* Lydknapp */
 .ikonknapp {
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 21px;
+  font-size: 23px;
   background: var(--knapp);
   color: var(--tekst);
   border: 1px solid var(--grense);
@@ -87,9 +87,9 @@ button {
 
 /* Stavingknapp */
 #stavknapp {
-  width: 34px;
-  height: 34px;
-  font-size: 17px;
+  width: 38px;
+  height: 38px;
+  font-size: 19px;
   padding: 0;
 }
 
@@ -123,6 +123,7 @@ button {
 #status {
   text-align: center;
   font-weight: bold;
+  font-size: 23px;
   margin: 8px 0 12px;
 }
 
@@ -131,7 +132,7 @@ button {
   background: var(--knapp);
   border-radius: 20px;
   overflow: hidden;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 #framdrift {
@@ -143,10 +144,10 @@ button {
 
 /* Leseteksten */
 #tekst {
-  font-size: clamp(21px, 4.5vw, 27px);
-  line-height: 1.55;
+  font-size: clamp(24px, 4.8vw, 29px);
+  line-height: 1.6;
   margin: 8px 0 5px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   background: var(--knapp);
   border-radius: 12px;
   transition: background .4s;
@@ -183,13 +184,14 @@ button {
 }
 
 #sporsmal {
-  font-size: 21px;
-  margin: 8px 0;
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 10px 0;
 }
 
 #alternativer {
   display: grid;
-  gap: 7px;
+  gap: 9px;
 }
 
 .svar {
@@ -198,8 +200,8 @@ button {
   background: var(--knapp);
   color: var(--tekst);
   border: 2px solid var(--grense);
-  font-size: 17px;
-  padding: 10px 12px;
+  font-size: 19px;
+  padding: 12px 14px;
   transition: background .2s;
 }
 
@@ -221,10 +223,11 @@ button {
 }
 
 #tilbakemelding {
-  min-height: 22px;
+  min-height: 24px;
   font-weight: bold;
   text-align: center;
-  margin: 7px 0;
+  margin: 8px 0;
+  font-size: 17px;
 }
 
 #neste {
@@ -232,9 +235,9 @@ button {
   width: 100%;
   background: var(--farge);
   color: white;
-  font-size: 18px;
-  margin-top: 8px;
-  padding: 10px 12px;
+  font-size: 20px;
+  margin-top: 10px;
+  padding: 12px;
 }
 
 #neste:hover {
@@ -244,7 +247,8 @@ button {
 #poeng {
   text-align: center;
   font-weight: bold;
-  margin-top: 8px;
+  font-size: 22px;
+  margin-top: 10px;
 }
 
 .slutt {
@@ -293,39 +297,71 @@ button {
   }
 }
 
-/* Tilpassing for iPhone og små skjermar */
+/* Tilpassing for iPhone */
 @media (max-width: 500px) {
   body {
     padding: 10px 7px;
   }
 
   #app {
-    padding: 17px 11px 12px;
+    padding: 18px 11px 14px;
+  }
+
+  #status {
+    font-size: 23px;
+    margin: 8px 0 14px;
   }
 
   #tekst {
-    font-size: clamp(18px, 4.2vw, 23px);
-    line-height: 1.45;
-    padding: 9px 10px;
+    font-size: clamp(25px, 6vw, 28px);
+    line-height: 1.55;
+    padding: 12px 13px;
+    margin: 8px 0 5px;
+  }
+
+  .toppknappar {
+    gap: 20px;
+    margin: 10px 0 14px;
+  }
+
+  .ikonknapp {
+    width: 46px;
+    height: 46px;
+    font-size: 23px;
+  }
+
+  #stavknapp {
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
   }
 
   #sporsmal {
-    font-size: 18px;
-    margin: 6px 0;
+    font-size: 22px;
+    line-height: 1.3;
+    margin: 10px 0;
   }
 
   .svar {
-    padding: 9px 10px;
-    font-size: 16px;
+    padding: 12px 13px;
+    font-size: 19px;
   }
 
   #tilbakemelding {
-    margin: 5px 0;
-    min-height: 20px;
+    margin: 7px 0;
+    min-height: 22px;
+    font-size: 17px;
+  }
+
+  #neste {
+    font-size: 20px;
+    padding: 12px;
+    margin-top: 9px;
   }
 
   #poeng {
-    margin-top: 5px;
+    font-size: 22px;
+    margin-top: 9px;
   }
 }
 </style>
@@ -351,9 +387,7 @@ button {
 
   <div id="tekst" aria-live="polite"></div>
 
-  <!-- Lyd og staving er no under leseteksten -->
   <div class="toppknappar">
-
     <button id="leseknapp"
             class="ikonknapp"
             type="button"
@@ -365,7 +399,6 @@ button {
             type="button"
             aria-label="Vis stavingar"
             title="Vis stavingar">✂️</button>
-
   </div>
 
   <h2 id="sporsmal"></h2>
