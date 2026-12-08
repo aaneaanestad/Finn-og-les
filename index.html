@@ -67,8 +67,20 @@ body {
   flex: 1;
   min-width: 180px;
   font-size: 1.4rem;
-  line-height: 1.65;
+  line-height: 1.85;
   color: #30352f;
+  white-space: pre-wrap;
+}
+
+.ord {
+  border-radius: 4px;
+  transition: background-color 0.12s ease;
+}
+
+.ord.aktivt {
+  background: #dcebd3;
+  box-shadow: 0 0 0 2px #dcebd3;
+  color: #263c25;
 }
 
 .lydknapp {
@@ -133,10 +145,18 @@ body {
 }
 
 #neste {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  padding: 16px 24px;
+  margin-top: 20px;
+  font-size: 1.25rem;
+  font-weight: bold;
   background: #dce9d5;
   color: #34432f;
   border: 1px solid #c7d8bd;
-  border-radius: 10px;
+  border-radius: 12px;
+  cursor: pointer;
 }
 
 #neste:hover {
@@ -168,6 +188,11 @@ button:focus-visible {
 
   .tekst-rad {
     padding: 16px;
+  }
+
+  #neste {
+    min-height: 64px;
+    font-size: 1.3rem;
   }
 }
 </style>
@@ -214,6 +239,81 @@ let o = [...oppgaver].sort(() => Math.random() - 0.5);
 
 let i = 0;
 let p = 0;
+let ordElementer = [];
+
+
+// Vis teksten som ord med eigne element
+function visTekstMedOrd(t) {
+
+  tekst.innerHTML = "";
+  ordElementer = [];
+
+  let sistePosisjon = 0;
+  let treff;
+  let regex = /\S+/g;
+
+  while ((treff = regex.exec(t)) !== null) {
+
+    // Legg inn mellomrom og linjeskift
+    if (treff.index > sistePosisjon) {
+      tekst.appendChild(
+        document.createTextNode(
+          t.slice(sistePosisjon, treff.index)
+        )
+      );
+    }
+
+    // Lag eit element for kvart ord
+    let span = document.createElement("span");
+
+    span.className = "ord";
+    span.textContent = treff[0];
+
+    tekst.appendChild(span);
+
+    ordElementer.push({
+      start: treff.index,
+      slutt: treff.index + treff[0].length,
+      element: span
+    });
+
+    sistePosisjon = treff.index + treff[0].length;
+  }
+
+  // Ta med eventuell tekst etter siste ord
+  if (sistePosisjon < t.length) {
+    tekst.appendChild(
+      document.createTextNode(t.slice(sistePosisjon))
+    );
+  }
+}
+
+
+// Fjern utheving frå alle ord
+function fjernUtheving() {
+
+  ordElementer.forEach(ord => {
+    ord.element.classList.remove("aktivt");
+  });
+
+}
+
+
+// Uthev ordet som blir lese opp
+function uthevOrd(tegnPosisjon) {
+
+  fjernUtheving();
+
+  let ord = ordElementer.find(ord =>
+    tegnPosisjon >= ord.start &&
+    tegnPosisjon < ord.slutt
+  );
+
+  if (ord) {
+    ord.element.classList.add("aktivt");
+  }
+
+}
 
 
 // Finn den beste tilgjengelege norske stemma
@@ -244,7 +344,7 @@ function finnNorskStemme() {
 }
 
 
-// Les opp teksten
+// Les opp teksten og marker orda
 function lesTekst() {
 
   if (!("speechSynthesis" in window)) {
@@ -253,11 +353,14 @@ function lesTekst() {
   }
 
   speechSynthesis.cancel();
+  fjernUtheving();
 
-  let tale = new SpeechSynthesisUtterance(o[i].tekst);
+  let innhald = o[i].tekst;
+
+  let tale = new SpeechSynthesisUtterance(innhald);
 
   tale.lang = "nb-NO";
-  tale.rate = 0.85;
+  tale.rate = 0.72;
   tale.pitch = 1.05;
   tale.volume = 1;
 
@@ -266,6 +369,24 @@ function lesTekst() {
   if (stemme) {
     tale.voice = stemme;
   }
+
+  // Marker ordet som blir lese
+  tale.onboundary = function(event) {
+
+    if (typeof event.charIndex === "number") {
+      uthevOrd(event.charIndex);
+    }
+
+  };
+
+  // Fjern utheving når opplesinga er ferdig
+  tale.onend = function() {
+    fjernUtheving();
+  };
+
+  tale.onerror = function() {
+    fjernUtheving();
+  };
 
   speechSynthesis.speak(tale);
 }
@@ -288,10 +409,13 @@ function vis() {
     speechSynthesis.cancel();
   }
 
+  fjernUtheving();
+
   fram.textContent = `${i + 1} / ${o.length}`;
   poeng.textContent = `Poeng: ${p}`;
 
-  tekst.textContent = q.tekst;
+  visTekstMedOrd(q.tekst);
+
   sp.textContent = q.sporsmal;
 
   melding.textContent = "";
@@ -338,6 +462,8 @@ neste.onclick = () => {
   if ("speechSynthesis" in window) {
     speechSynthesis.cancel();
   }
+
+  fjernUtheving();
 
   i++;
 
