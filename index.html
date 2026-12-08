@@ -15,8 +15,6 @@
   --farge-hover: #174b82;
   --knapp: #e5edf6;
   --grense: #d5deea;
-  --gronn: #d9f4df;
-  --raud: #ffe0e0;
 }
 
 * {
@@ -30,7 +28,7 @@ body {
   background: var(--bakgrunn);
   color: var(--tekst);
   font-family: Arial, sans-serif;
-  transition: background .3s, color .3s;
+  transition: background .4s, color .4s;
 }
 
 body.juletema {
@@ -41,17 +39,18 @@ body.juletema {
   --farge-hover: #7e1d1d;
   --knapp: #f3e6cf;
   --grense: #d8c6a5;
-  --gronn: #d9f4df;
-  --raud: #ffe0e0;
 }
 
 #app {
+  position: relative;
+  z-index: 1;
   max-width: 850px;
   margin: 0 auto;
   padding: 25px;
   background: var(--kort);
   border-radius: 18px;
   box-shadow: 0 5px 22px #00000015;
+  transition: background .4s;
 }
 
 h1 {
@@ -64,14 +63,13 @@ h1 {
 .undertittel {
   text-align: center;
   margin: 0 0 20px;
-  color: var(--tekst);
 }
 
 .toppknappar {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 9px;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 20px;
 }
 
@@ -84,14 +82,43 @@ button {
   touch-action: manipulation;
 }
 
-.verktøy {
+/* Små ikonknappar */
+.ikonknapp {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
   background: var(--knapp);
   color: var(--tekst);
   border: 1px solid var(--grense);
+  border-radius: 9px;
 }
 
-.verktøy.aktiv {
-  outline: 3px solid var(--farge);
+.ikonknapp:hover {
+  filter: brightness(.96);
+}
+
+/* Staving-knappen */
+#stavknapp {
+  font-size: 18px;
+}
+
+/* Diskret, liten temaknapp utan tekst */
+.temaknapp {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--knapp);
+  border: 1px solid var(--grense);
+}
+
+.temaknapp.aktiv {
+  background: var(--farge);
+  border-color: var(--farge);
 }
 
 #status {
@@ -101,7 +128,7 @@ button {
 }
 
 .framdrift {
-  height: 9px;
+  height: 8px;
   background: var(--knapp);
   border-radius: 20px;
   overflow: hidden;
@@ -122,6 +149,7 @@ button {
   padding: 17px;
   background: var(--knapp);
   border-radius: 12px;
+  transition: background .4s;
 }
 
 .ord {
@@ -135,20 +163,9 @@ button {
   color: #202020;
 }
 
-.staving {
-  white-space: nowrap;
-}
-
 #leseknapp {
-  background: var(--farge);
-  color: white;
-  font-size: 17px;
-  margin-bottom: 20px;
-}
-
-#leseknapp:hover,
-#neste:hover {
-  background: var(--farge-hover);
+  display: flex;
+  margin: 0 auto 20px;
 }
 
 #sporsmal {
@@ -169,6 +186,7 @@ button {
   border: 2px solid var(--grense);
   font-size: 18px;
   padding: 15px;
+  transition: background .2s;
 }
 
 .svar:disabled {
@@ -177,13 +195,13 @@ button {
 }
 
 .svar.riktig {
-  background: var(--gronn);
+  background: #d9f4df;
   border-color: #399653;
   color: #174c27;
 }
 
 .svar.feil {
-  background: var(--raud);
+  background: #ffe0e0;
   border-color: #d45a5a;
   color: #762222;
 }
@@ -204,6 +222,10 @@ button {
   margin-top: 15px;
 }
 
+#neste:hover {
+  background: var(--farge-hover);
+}
+
 #poeng {
   text-align: center;
   font-weight: bold;
@@ -219,26 +241,38 @@ button {
   color: var(--farge);
 }
 
+#startigjen {
+  background: var(--farge);
+  color: white;
+  font-size: 18px;
+}
+
+/* Snøen fell roleg utan å liggje over leseområdet */
 #snoflak {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 5;
+  z-index: 0;
 }
 
 .snoflak span {
   position: absolute;
-  top: -30px;
-  color: white;
-  font-size: 18px;
+  top: -25px;
+  color: #dcecf5;
   opacity: .8;
   animation: snofall linear infinite;
 }
 
 @keyframes snofall {
-  to {
-    transform: translateY(110vh) rotate(360deg);
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(50vh) translateX(12px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(110vh) translateX(-8px) rotate(360deg);
   }
 }
 
@@ -251,8 +285,8 @@ button {
     padding: 17px 13px;
   }
 
-  button {
-    padding: 12px;
+  .svar {
+    padding: 14px;
   }
 }
 </style>
@@ -267,12 +301,17 @@ button {
   <p class="undertittel">Les teksten og finn det rette svaret!</p>
 
   <div class="toppknappar">
-    <button id="stavknapp" class="verktøy" type="button">
-      ✂️ Vis stavingar
-    </button>
-    <button id="juleknapp" class="verktøy" type="button">
-      🎄 Juletema
-    </button>
+    <button id="stavknapp"
+            class="ikonknapp"
+            type="button"
+            aria-label="Vis stavingar"
+            title="Vis stavingar">✂️</button>
+
+    <button id="juleknapp"
+            class="temaknapp"
+            type="button"
+            aria-label="Bytt tema"
+            title="Bytt tema"></button>
   </div>
 
   <div id="status">Oppgåve 1</div>
@@ -283,7 +322,11 @@ button {
 
   <div id="tekst" aria-live="polite"></div>
 
-  <button id="leseknapp" type="button">🔊 Les teksten</button>
+  <button id="leseknapp"
+          class="ikonknapp"
+          type="button"
+          aria-label="Les teksten"
+          title="Les teksten">🔊</button>
 
   <h2 id="sporsmal"></h2>
 
@@ -302,16 +345,16 @@ button {
 (function () {
   const app = document.getElementById("app");
 
-  // Kontroller at oppgåvefila er lasta inn.
-  if (typeof oppgaver === "undefined" || !Array.isArray(oppgaver) || oppgaver.length === 0) {
+  if (typeof oppgaver === "undefined" ||
+      !Array.isArray(oppgaver) ||
+      oppgaver.length === 0) {
     app.innerHTML = `
       <h1>Finn og les</h1>
       <p style="text-align:center;color:#b00020;font-size:18px">
         Eg fann ikkje oppgåvene.
       </p>
       <p style="text-align:center">
-        Kontroller at fila heiter <strong>oppgaver.js</strong>
-        og ligg i same mappe som index.html.
+        Kontroller at oppgaver.js ligg i same mappe som index.html.
       </p>
     `;
     return;
@@ -338,7 +381,6 @@ button {
   let ordElement = [];
 
   function delIStavingar(ord) {
-    // Enkel omtrentlig stavedeling for norske ord.
     const vokalar = "aeiouyæøåAEIOUYÆØÅ";
     const bokstavar = ord.split("");
     const delar = [];
@@ -351,15 +393,17 @@ button {
         continue;
       }
 
-      // Finn slutten på vokalgruppa.
-      while (i + 1 < bokstavar.length && vokalar.includes(bokstavar[i + 1])) {
+      while (i + 1 < bokstavar.length &&
+             vokalar.includes(bokstavar[i + 1])) {
         i++;
       }
 
       if (i + 1 >= bokstavar.length) break;
 
       let nesteVokal = i + 1;
-      while (nesteVokal < bokstavar.length && !vokalar.includes(bokstavar[nesteVokal])) {
+
+      while (nesteVokal < bokstavar.length &&
+             !vokalar.includes(bokstavar[nesteVokal])) {
         nesteVokal++;
       }
 
@@ -402,14 +446,18 @@ button {
       const span = document.createElement("span");
       span.className = "ord";
 
-      const ordUtanTeikn = del.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+      const ordUtanTeikn = del.replace(
+        /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,
+        ""
+      );
+
       const start = del.indexOf(ordUtanTeikn);
       const slutt = start + ordUtanTeikn.length;
 
       if (visStavingar && ordUtanTeikn.length > 2) {
         span.textContent =
           del.slice(0, start) +
-          delUtanTeiknMedStrek(ordUtanTeikn) +
+          delIStavingar(ordUtanTeikn) +
           del.slice(slutt);
       } else {
         span.textContent = del;
@@ -420,12 +468,10 @@ button {
     });
   }
 
-  function delUtanTeiknMedStrek(ord) {
-    return delIStavingar(ord);
-  }
-
   function visOppgave() {
-    window.speechSynthesis?.cancel();
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
 
     svart = false;
     const oppgave = liste[indeks];
@@ -448,7 +494,11 @@ button {
       knapp.className = "svar";
       knapp.type = "button";
       knapp.textContent = alternativ;
-      knapp.addEventListener("click", () => velSvar(nummer, knapp));
+
+      knapp.addEventListener("click", function () {
+        velSvar(nummer, knapp);
+      });
+
       alternativerElement.appendChild(knapp);
     });
 
@@ -500,6 +550,7 @@ button {
     tale.rate = 0.85;
 
     const stemmer = window.speechSynthesis.getVoices();
+
     const norskStemme = stemmer.find(stemme =>
       stemme.lang.toLowerCase().startsWith("nb") ||
       stemme.lang.toLowerCase().startsWith("no")
@@ -512,7 +563,9 @@ button {
     tale.onboundary = function (event) {
       if (event.name !== "word") return;
 
-      ordElement.forEach(element => element.classList.remove("lest"));
+      ordElement.forEach(element =>
+        element.classList.remove("lest")
+      );
 
       const tekst = liste[indeks].tekst;
       const før = tekst.slice(0, event.charIndex);
@@ -524,14 +577,19 @@ button {
     };
 
     tale.onend = function () {
-      ordElement.forEach(element => element.classList.remove("lest"));
+      ordElement.forEach(element =>
+        element.classList.remove("lest")
+      );
     };
 
     window.speechSynthesis.speak(tale);
   }
 
   function nesteOppgave() {
-    window.speechSynthesis?.cancel();
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+
     indeks++;
 
     if (indeks >= liste.length) {
@@ -548,50 +606,66 @@ button {
       <div class="slutt">
         <h1>🎉 Flott jobba!</h1>
         <h2>Du er ferdig!</h2>
-        <p>Du fekk <strong>${poeng}</strong> av <strong>${liste.length}</strong> poeng.</p>
+        <p>Du fekk <strong>${poeng}</strong> av
+           <strong>${liste.length}</strong> poeng.</p>
         <p>Vil du prøve ein gong til?</p>
-        <button id="startigjen" style="background:var(--farge);color:white">
-          🔄 Start på nytt
-        </button>
+        <button id="startigjen">🔄 Start på nytt</button>
       </div>
     `;
 
     document.getElementById("startigjen").addEventListener("click", () => {
-      liste = [...oppgaver].sort(() => Math.random() - 0.5);
-      indeks = 0;
-      poeng = 0;
-      visOppgave();
+      window.location.reload();
     });
   }
 
   stavknapp.addEventListener("click", () => {
     visStavingar = !visStavingar;
+
     stavknapp.classList.toggle("aktiv", visStavingar);
-    stavknapp.textContent = visStavingar
-      ? "✂️ Skjul stavingar"
-      : "✂️ Vis stavingar";
+    stavknapp.textContent = "✂️";
+    stavknapp.title = visStavingar
+      ? "Skjul stavingar"
+      : "Vis stavingar";
+    stavknapp.setAttribute(
+      "aria-label",
+      visStavingar ? "Skjul stavingar" : "Vis stavingar"
+    );
+
     visTekst();
   });
 
   juleknapp.addEventListener("click", () => {
     juletema = !juletema;
+
     document.body.classList.toggle("juletema", juletema);
     juleknapp.classList.toggle("aktiv", juletema);
-    juleknapp.textContent = juletema
-      ? "🎄 Skjul juletema"
-      : "🎄 Juletema";
+
+    juleknapp.textContent = "";
+    juleknapp.title = juletema
+      ? "Skjul juletema"
+      : "Bytt tema";
+
+    juleknapp.setAttribute(
+      "aria-label",
+      juletema ? "Skjul juletema" : "Bytt tema"
+    );
 
     const snoflak = document.getElementById("snoflak");
     snoflak.innerHTML = "";
 
     if (juletema) {
-      for (let i = 0; i < 35; i++) {
+      for (let i = 0; i < 24; i++) {
         const flak = document.createElement("span");
         flak.textContent = "❄";
+
         flak.style.left = Math.random() * 100 + "%";
-        flak.style.animationDuration = (5 + Math.random() * 8) + "s";
-        flak.style.animationDelay = (-Math.random() * 10) + "s";
-        flak.style.fontSize = (12 + Math.random() * 15) + "px";
+        flak.style.animationDuration =
+          (12 + Math.random() * 12) + "s";
+        flak.style.animationDelay =
+          (-Math.random() * 20) + "s";
+        flak.style.fontSize =
+          (10 + Math.random() * 10) + "px";
+
         snoflak.appendChild(flak);
       }
     }
