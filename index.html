@@ -936,38 +936,47 @@ button {
   function velSvar(val, valdKnapp) {
     if (svart) return;
 
-    svart = true;
-
     const oppgave = liste[indeks];
-    const knappar = alternativerElement.querySelectorAll("button");
-
-    knappar.forEach((knapp, nummer) => {
-      knapp.disabled = true;
-
-      if (nummer === oppgave.riktig) {
-        knapp.classList.add("riktig");
-      }
-    });
 
     if (val === oppgave.riktig) {
+      // Eleven har svart rett.
+      svart = true;
+
+      const knappar =
+        alternativerElement.querySelectorAll("button");
+
+      knappar.forEach((knapp, nummer) => {
+        knapp.disabled = true;
+
+        if (nummer === oppgave.riktig) {
+          knapp.classList.add("riktig");
+        }
+      });
+
       poeng++;
 
       tilbakemeldingElement.textContent =
         "👏 Riktig! Veldig bra!";
 
       tilbakemeldingElement.style.color = "#23823b";
+
+      poengElement.textContent = "Poeng: " + poeng;
+      nesteKnapp.hidden = false;
+
     } else {
+      // Eleven har svart feil.
+      // Berre dette alternativet blir deaktivert.
       valdKnapp.classList.add("feil");
+      valdKnapp.disabled = true;
 
       tilbakemeldingElement.textContent =
-        "Prøv igjen neste gong! Rett svar er: " +
-        oppgave.alternativer[oppgave.riktig];
+        "❌ Feil. Prøv igjen!";
 
       tilbakemeldingElement.style.color = "#b32626";
-    }
 
-    poengElement.textContent = "Poeng: " + poeng;
-    nesteKnapp.hidden = false;
+      // Eleven får ikkje gå vidare før svaret er rett.
+      nesteKnapp.hidden = true;
+    }
   }
 
   // --------------------------------------------------
