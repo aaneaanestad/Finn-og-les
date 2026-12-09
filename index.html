@@ -71,11 +71,22 @@ button{
 }
 .temaknapp:hover,.temaknapp:focus{opacity:1}
 
-/* MINDRE DIKTATKNAPP */
+/* DIKTATKNAPP */
+.moduslinje{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  min-height:25px;
+  margin:0 25px 10px 0;
+}
 #diktatknapp{
-  position:absolute;top:9px;right:35px;padding:4px 9px;
-  font-size:11px;background:var(--knapp);color:var(--tekst);
-  border:1px solid var(--grense);border-radius:7px;
+  padding:5px 10px;
+  font-size:12px;
+  background:var(--knapp);
+  color:var(--tekst);
+  border:1px solid var(--grense);
+  border-radius:7px;
+  line-height:1.2;
 }
 
 .toppknappar{
@@ -162,10 +173,6 @@ button{
   background:var(--farge);color:white;font-size:18px;
 }
 #diktatKontroller button:disabled{opacity:.5;cursor:default}
-#tilbakeDiktat{
-  background:var(--knapp)!important;color:var(--tekst)!important;
-  border:1px solid var(--grense);
-}
 #diktatTilbakemelding{
   min-height:30px;font-size:19px;font-weight:bold;margin:15px 0;
 }
@@ -193,7 +200,10 @@ button{
 <main id="app">
   <button id="juleknapp" class="temaknapp" type="button"
           aria-label="Bytt tema" title="Bytt tema"></button>
-  <button id="diktatknapp" type="button">Diktat</button>
+
+  <div class="moduslinje">
+    <button id="diktatknapp" type="button">Diktat →</button>
+  </div>
 
   <div id="leseinnhold">
     <div id="tekst" aria-live="polite"></div>
@@ -241,7 +251,6 @@ button{
     <div id="diktatKontroller">
       <button id="sjekkDiktat" type="button">Sjekk svaret</button>
       <button id="nesteOrd" type="button" hidden>Neste ord →</button>
-      <button id="tilbakeDiktat" type="button">← Tilbake til Finn og les</button>
     </div>
     <p id="diktatStatus"></p>
   </div>
@@ -255,6 +264,15 @@ button{
 
 const leseinnhold=document.getElementById("leseinnhold");
 const diktatPanel=document.getElementById("diktatPanel");
+const diktatKnapp=document.getElementById("diktatknapp");
+
+/* Felles funksjon for å starte tale med 0,5 sekund pause */
+function snakkMedPause(tale){
+  window.speechSynthesis.cancel();
+  setTimeout(()=>{
+    window.speechSynthesis.speak(tale);
+  },500);
+}
 
 const tema=[
   {namn:"Standard",klasse:"",sno:false},
@@ -474,7 +492,7 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
       if(ordElement[nummer])ordElement[nummer].classList.add("lest");
     };
     tale.onend=()=>ordElement.forEach(e=>e.classList.remove("lest"));
-    window.speechSynthesis.speak(tale);
+    snakkMedPause(tale);
   }
 
   function nesteOppgave(){
@@ -500,9 +518,7 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
   visOppgave();
 }
 
-/* DIKTATORD – A1, BOKMÅL
-   Unike ord. Fleire kvardagslege tema. */
-
+/* DIKTATORD – A1, BOKMÅL */
 const diktatOrd=[
 /* Vanlege ord */
 "arbeid","arbeider","barn","barna","begynne","behov","beskjed",
@@ -624,10 +640,21 @@ const sjekkDiktat=document.getElementById("sjekkDiktat");
 const nesteOrd=document.getElementById("nesteOrd");
 
 function startDiktat(){
+  window.speechSynthesis?.cancel();
+  leseinnhold.hidden=true;
+  diktatPanel.hidden=false;
+  diktatKnapp.textContent="← Finn og les";
+
   diktatListe=[...unikeDiktatOrd].sort(()=>Math.random()-.5);
   diktatIndeks=0;
-  leseinnhold.hidden=true;diktatPanel.hidden=false;
   visDiktatOrd();
+}
+
+function tilbakeTilLesing(){
+  window.speechSynthesis?.cancel();
+  diktatPanel.hidden=true;
+  leseinnhold.hidden=false;
+  diktatKnapp.textContent="Diktat →";
 }
 
 function visDiktatOrd(){
@@ -645,14 +672,13 @@ function lesDiktatOrd(){
   if(!("speechSynthesis"in window)){
     diktatTilbakemelding.textContent="Nettleseren støtter ikke opplesing.";return;
   }
-  window.speechSynthesis.cancel();
   const tale=new SpeechSynthesisUtterance(diktatListe[diktatIndeks]);
   tale.lang="nb-NO";tale.rate=.8;
   const stemme=window.speechSynthesis.getVoices().find(s=>
     s.lang.toLowerCase().startsWith("nb")||s.lang.toLowerCase().startsWith("no")
   );
   if(stemme)tale.voice=stemme;
-  window.speechSynthesis.speak(tale);
+  snakkMedPause(tale);
 }
 
 function sjekkDiktatSvar(){
@@ -691,7 +717,14 @@ function gåTilNesteDiktatOrd(){
   visDiktatOrd();
 }
 
-document.getElementById("diktatknapp").addEventListener("click",startDiktat);
+diktatKnapp.addEventListener("click",()=>{
+  if(diktatPanel.hidden){
+    startDiktat();
+  }else{
+    tilbakeTilLesing();
+  }
+});
+
 spillOrd.addEventListener("click",lesDiktatOrd);
 sjekkDiktat.addEventListener("click",sjekkDiktatSvar);
 nesteOrd.addEventListener("click",gåTilNesteDiktatOrd);
@@ -701,11 +734,6 @@ diktatSvar.addEventListener("keydown",event=>{
     if(diktatFerdig)gåTilNesteDiktatOrd();
     else sjekkDiktatSvar();
   }
-});
-
-document.getElementById("tilbakeDiktat").addEventListener("click",()=>{
-  window.speechSynthesis?.cancel();
-  diktatPanel.hidden=true;leseinnhold.hidden=false;
 });
 
 visTema();
