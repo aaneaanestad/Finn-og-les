@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="no">
 <head>
@@ -237,10 +238,30 @@ button {
   color: #202020;
 }
 
+/* SPØRSMÅL OG NY STAVINGSKNAPP */
+.sporsmal-rad {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0;
+}
+
 #sporsmal {
   font-size: 23px;
   line-height: 1.3;
-  margin: 10px 0;
+  margin: 0;
+}
+
+#sporsmalStavknapp {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0;
+  font-size: 17px;
+  background: var(--knapp);
+  color: var(--tekst);
+  border: 1px solid var(--grense);
+  border-radius: 8px;
 }
 
 #alternativer {
@@ -398,7 +419,6 @@ button {
   #sporsmal {
     font-size: 22px;
     line-height: 1.3;
-    margin: 10px 0;
   }
 
   .svar {
@@ -457,7 +477,15 @@ button {
             title="Vis stavingar">✂️</button>
   </div>
 
-  <h2 id="sporsmal"></h2>
+  <!-- SPØRSMÅL MED EIGEN STAVINGSKNAPP -->
+  <div class="sporsmal-rad">
+    <h2 id="sporsmal"></h2>
+
+    <button id="sporsmalStavknapp"
+            type="button"
+            aria-label="Vis stavingar"
+            title="Vis stavingar">✂️</button>
+  </div>
 
   <div id="alternativer"></div>
 
@@ -507,6 +535,8 @@ button {
   const framdriftElement = document.getElementById("framdrift");
   const leseknapp = document.getElementById("leseknapp");
   const stavknapp = document.getElementById("stavknapp");
+  const sporsmalStavknapp =
+    document.getElementById("sporsmalStavknapp");
   const temaknapp = document.getElementById("juleknapp");
 
   let liste = [...oppgaver].sort(() => Math.random() - 0.5);
@@ -514,6 +544,7 @@ button {
   let poeng = 0;
   let svart = false;
   let visStavingar = false;
+  let visSporsmalStavingar = false;
   let ordElement = [];
 
   // --------------------------------------------------
@@ -563,19 +594,16 @@ button {
   function visTema() {
     const valtTema = tema[temaIndeks];
 
-    // Fjern alle tidlegare temaklassar.
     tema.forEach(t => {
       if (t.klasse) {
         document.body.classList.remove(t.klasse);
       }
     });
 
-    // Legg på valt tema.
     if (valtTema.klasse) {
       document.body.classList.add(valtTema.klasse);
     }
 
-    // Vis namnet på temaet når ein held musepeikaren over knappen.
     temaknapp.title =
       "Tema: " + valtTema.namn + " – trykk for neste tema";
 
@@ -584,7 +612,6 @@ button {
       "Tema: " + valtTema.namn + ". Trykk for neste tema."
     );
 
-    // Snø berre i juletemaet.
     const snoflak = document.getElementById("snoflak");
     snoflak.innerHTML = "";
 
@@ -820,6 +847,18 @@ button {
   }
 
   // --------------------------------------------------
+  // DEL SPØRSMÅL OG SVARALTERNATIV I STAVINGAR
+  // --------------------------------------------------
+
+  function delTekstIStavingar(tekst) {
+    return tekst.replace(/\p{L}+/gu, ord => {
+      if (ord.length <= 2) return ord;
+
+      return delIStavingar(ord).join("·");
+    });
+  }
+
+  // --------------------------------------------------
   // VIS TEKST OG STAVINGER
   // --------------------------------------------------
 
@@ -888,7 +927,7 @@ button {
   }
 
   // --------------------------------------------------
-  // VIS OPPGAVE
+  // VIS OPPGÅVE
   // --------------------------------------------------
 
   function visOppgave() {
@@ -907,17 +946,27 @@ button {
 
     visTekst();
 
-    sporsmalElement.textContent = oppgave.sporsmal;
+    // Vis spørsmålet med eller utan stavingar.
+    sporsmalElement.textContent =
+      visSporsmalStavingar
+        ? delTekstIStavingar(oppgave.sporsmal)
+        : oppgave.sporsmal;
+
     alternativerElement.innerHTML = "";
     tilbakemeldingElement.textContent = "";
     nesteKnapp.hidden = true;
 
+    // Vis svaralternativa med same stavingsinnstilling.
     oppgave.alternativer.forEach((alternativ, nummer) => {
       const knapp = document.createElement("button");
 
       knapp.className = "svar";
       knapp.type = "button";
-      knapp.textContent = alternativ;
+
+      knapp.textContent =
+        visSporsmalStavingar
+          ? delTekstIStavingar(alternativ)
+          : alternativ;
 
       knapp.addEventListener("click", function () {
         velSvar(nummer, knapp);
@@ -939,7 +988,6 @@ button {
     const oppgave = liste[indeks];
 
     if (val === oppgave.riktig) {
-      // Eleven har svart rett.
       svart = true;
 
       const knappar =
@@ -964,8 +1012,6 @@ button {
       nesteKnapp.hidden = false;
 
     } else {
-      // Eleven har svart feil.
-      // Berre dette alternativet blir deaktivert.
       valdKnapp.classList.add("feil");
       valdKnapp.disabled = true;
 
@@ -974,7 +1020,6 @@ button {
 
       tilbakemeldingElement.style.color = "#b32626";
 
-      // Eleven får ikkje gå vidare før svaret er rett.
       nesteKnapp.hidden = true;
     }
   }
@@ -1036,7 +1081,7 @@ button {
   }
 
   // --------------------------------------------------
-  // NESTE OPPGAVE
+  // NESTE OPPGÅVE
   // --------------------------------------------------
 
   function nesteOppgave() {
@@ -1074,7 +1119,7 @@ button {
   }
 
   // --------------------------------------------------
-  // STAVINGSKNAPP
+  // GAMMAL STAVINGSKNAPP – LESeteksten
   // --------------------------------------------------
 
   stavknapp.addEventListener("click", () => {
@@ -1093,6 +1138,27 @@ button {
     );
 
     visTekst();
+  });
+
+  // --------------------------------------------------
+  // NY STAVINGSKNAPP – SPØRSMÅL OG SVARALTERNATIV
+  // --------------------------------------------------
+
+  sporsmalStavknapp.addEventListener("click", () => {
+    visSporsmalStavingar = !visSporsmalStavingar;
+
+    sporsmalStavknapp.title = visSporsmalStavingar
+      ? "Skjul stavingar"
+      : "Vis stavingar";
+
+    sporsmalStavknapp.setAttribute(
+      "aria-label",
+      visSporsmalStavingar
+        ? "Skjul stavingar"
+        : "Vis stavingar"
+    );
+
+    visOppgave();
   });
 
   // --------------------------------------------------
