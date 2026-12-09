@@ -42,27 +42,33 @@ body.theme-sol {
   --farge:#d86b24;--farge-hover:#ad4d16;
   --knapp:#ffedc7;--grense:#f0d29c;--tema-knapp:#e87524;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;padding:20px 12px;min-height:100vh;
   background:var(--bakgrunn);color:var(--tekst);
   font-family:Arial,sans-serif;transition:background .4s,color .4s;
 }
+
 #app{
   position:relative;z-index:1;max-width:850px;margin:0 auto;
   padding:25px;background:var(--kort);border-radius:18px;
   box-shadow:0 5px 22px #00000015;
 }
+
 button{
   font:inherit;cursor:pointer;border:0;border-radius:10px;
   padding:12px 16px;touch-action:manipulation;
 }
+
 .ikonknapp{
   width:46px;height:46px;padding:0;display:inline-flex;
   align-items:center;justify-content:center;font-size:23px;
   background:var(--knapp);color:var(--tekst);
   border:1px solid var(--grense);border-radius:9px;
 }
+
 .temaknapp{
   position:absolute;top:10px;right:10px;width:17px;height:17px;
   min-width:17px;padding:0;border-radius:50%;
@@ -71,21 +77,15 @@ button{
 }
 .temaknapp:hover,.temaknapp:focus{opacity:1}
 
-/* DIKTATKNAPP */
 .moduslinje{
-  display:flex;
-  justify-content:flex-end;
-  align-items:center;
-  min-height:25px;
-  margin:0 25px 10px 0;
+  display:flex;justify-content:flex-end;align-items:center;
+  min-height:25px;margin:0 25px 10px 0;
 }
+
 #diktatknapp{
-  padding:5px 10px;
-  font-size:12px;
-  background:var(--knapp);
-  color:var(--tekst);
-  border:1px solid var(--grense);
-  border-radius:7px;
+  padding:5px 10px;font-size:12px;
+  background:var(--knapp);color:var(--tekst);
+  border:1px solid var(--grense);border-radius:7px;
   line-height:1.2;
 }
 
@@ -93,24 +93,31 @@ button{
   display:flex;justify-content:center;align-items:center;
   gap:18px;margin:10px 0 14px;
 }
+
 #tekst{
   font-size:clamp(26px,5vw,31px);line-height:1.6;
   margin:8px 0 5px;padding:12px 14px;
   background:var(--knapp);border-radius:12px;
 }
+
 .ord{display:inline;border-radius:4px;padding:1px 2px}
 .staving{font-weight:600}
 .staving.blå{color:#2878c8}
 .staving.oransje{color:#c66a08}
 .stavingsskilje{color:var(--tekst);opacity:.65}
 .ord.lest{background:#ffe58a;color:#202020}
+
 .sporsmal-rad{display:flex;align-items:center;gap:9px;margin:10px 0}
 #sporsmal{font-size:23px;line-height:1.3;margin:0}
+
 #sporsmalStavknapp{
   width:34px;height:34px;min-width:34px;padding:0;font-size:17px;
-  background:var(--knapp);color:var(--tekst);border:1px solid var(--grense);
+  background:var(--knapp);color:var(--tekst);
+  border:1px solid var(--grense);
 }
+
 #alternativer{display:grid;gap:9px}
+
 .svar{
   width:100%;text-align:left;background:var(--knapp);color:var(--tekst);
   border:2px solid var(--grense);font-size:19px;padding:12px 14px;
@@ -118,15 +125,18 @@ button{
 .svar:disabled{opacity:1;cursor:default}
 .svar.riktig{background:#d9f4df;border-color:#399653;color:#174c27}
 .svar.feil{background:#ffe0e0;border-color:#d45a5a;color:#762222}
+
 #tilbakemelding{
   min-height:24px;font-weight:bold;text-align:center;
   margin:8px 0;font-size:17px;
 }
+
 #neste{
   display:block;width:100%;background:var(--farge);color:white;
   font-size:20px;margin-top:10px;padding:12px;
 }
 #neste:hover{background:var(--farge-hover)}
+
 .bunninfo{
   display:flex;justify-content:space-between;align-items:center;
   gap:12px;margin-top:12px;
@@ -138,6 +148,7 @@ button{
 #framdrift{height:100%;width:0;background:var(--farge);transition:width .25s}
 .slutt{text-align:center;padding:20px 5px}
 #startigjen{background:var(--farge);color:white;font-size:18px}
+
 #snoflak{
   position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;
 }
@@ -154,30 +165,102 @@ button{
 /* DIKTAT */
 #diktatPanel{text-align:center;padding:25px 5px}
 #diktatPanel h2{font-size:27px}
+
 #diktatPanel .lydknapp{
   width:90px;height:90px;border-radius:50%;font-size:40px;
   background:var(--knapp);color:var(--tekst);
   border:2px solid var(--grense);margin:20px;
 }
+
+/* FARTSREGULERING */
+.fartboks{
+  max-width:390px;margin:5px auto 22px;padding:13px 17px;
+  background:var(--knapp);border:1px solid var(--grense);
+  border-radius:13px;
+}
+
+.fartoverskrift{
+  font-size:14px;font-weight:bold;
+  margin:0 0 12px;opacity:.85;
+}
+
+.fartjustering{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:12px;
+}
+
+.fartikon{font-size:29px;line-height:1;flex-shrink:0}
+.fartmidt{flex:1;min-width:0}
+
+#fartSlider{
+  width:100%;height:7px;cursor:pointer;
+  accent-color:var(--farge);display:block;
+  margin:7px 0;touch-action:pan-y;
+}
+
+.fartetiketter{
+  display:flex;justify-content:space-between;
+  font-size:11px;opacity:.7;margin-top:5px;
+}
+
+#fartBeskrivelse{
+  font-size:12px;margin:10px 0 0;
+  opacity:.8;min-height:15px;
+}
+
 #diktatSvar{
-  display:block;width:100%;max-width:430px;margin:20px auto 10px;
-  padding:15px;font-size:23px;text-align:center;
+  display:block;width:100%;max-width:430px;
+  margin:20px auto 10px;padding:15px;
+  font-size:23px;text-align:center;
   border:2px solid var(--grense);border-radius:10px;
   background:var(--kort);color:var(--tekst);
 }
+
 #diktatKontroller{
   display:flex;flex-direction:column;gap:10px;
   max-width:430px;margin:15px auto;
 }
+
 #diktatKontroller button{
   background:var(--farge);color:white;font-size:18px;
 }
 #diktatKontroller button:disabled{opacity:.5;cursor:default}
+
+/* LETTERE SKRIFT I DIKTAT-TILBAKEMELDING */
 #diktatTilbakemelding{
-  min-height:30px;font-size:19px;font-weight:bold;margin:15px 0;
+  min-height:30px;font-size:18px;
+  font-weight:400;margin:15px 0;
 }
+
 #diktatStatus{font-size:14px;opacity:.7}
 #diktatPanel[hidden],#leseinnhold[hidden]{display:none}
+
+/* FYRVERKERI */
+#fyrverkeri{
+  position:fixed;inset:0;
+  pointer-events:none;overflow:hidden;
+  z-index:100;
+}
+
+.fyrgnist{
+  position:absolute;
+  width:9px;height:9px;
+  border-radius:50%;
+  opacity:0;
+  animation:fyrverkeri .9s ease-out forwards;
+}
+
+@keyframes fyrverkeri{
+  0%{
+    opacity:1;
+    transform:translate(0,0) scale(1);
+  }
+  75%{opacity:1}
+  100%{
+    opacity:0;
+    transform:translate(var(--x),var(--y)) scale(.15);
+  }
+}
 
 @media(max-width:500px){
   body{padding:10px 7px}
@@ -190,14 +273,17 @@ button{
   #neste{font-size:20px;padding:12px}
   #poeng{font-size:22px}
   .framdrift{width:55px}
+  .fartboks{margin:5px 5px 20px}
 }
 </style>
 </head>
 
 <body>
 <div id="snoflak" aria-hidden="true"></div>
+<div id="fyrverkeri" aria-hidden="true"></div>
 
 <main id="app">
+
   <button id="juleknapp" class="temaknapp" type="button"
           aria-label="Bytt tema" title="Bytt tema"></button>
 
@@ -234,12 +320,41 @@ button{
     </div>
   </div>
 
+  <!-- DIKTATDEL -->
   <div id="diktatPanel" hidden>
+
     <h2>Diktat</h2>
     <p>Trykk på høyttaleren og skriv ordet du hører.</p>
 
     <button class="lydknapp" id="spillOrd" type="button"
             aria-label="Spill av ordet">🔊</button>
+
+    <div class="fartboks">
+
+      <p class="fartoverskrift">Hvor fort vil du høre ordet?</p>
+
+      <div class="fartjustering">
+        <span class="fartikon" aria-hidden="true">🐢</span>
+
+        <div class="fartmidt">
+          <input type="range" id="fartSlider"
+            min="0.5" max="1.2" step="0.1" value="0.8"
+            aria-label="Juster opplesingsfarten"
+            title="Dra mot skilpadden for saktere opplesing og mot kaninen for raskere opplesing">
+
+          <div class="fartetiketter">
+            <span>Saktere</span>
+            <span>Raskere</span>
+          </div>
+        </div>
+
+        <span class="fartikon" aria-hidden="true">🐇</span>
+      </div>
+
+      <p id="fartBeskrivelse" aria-live="polite">
+        Passe rolig fart
+      </p>
+    </div>
 
     <input id="diktatSvar" type="text"
            placeholder="Skriv ordet her"
@@ -252,7 +367,9 @@ button{
       <button id="sjekkDiktat" type="button">Sjekk svaret</button>
       <button id="nesteOrd" type="button" hidden>Neste ord →</button>
     </div>
+
     <p id="diktatStatus"></p>
+
   </div>
 </main>
 
@@ -274,6 +391,45 @@ function snakkMedPause(tale){
   },500);
 }
 
+/* FYRVERKERI VED RIKTIG SVAR */
+function visFyrverkeri(){
+  const område=document.getElementById("fyrverkeri");
+  const farger=[
+    "#ff3b3b","#ffcc00","#35c759",
+    "#2196f3","#bd5cff","#ff69b4",
+    "#ff8c00","#00c9a7"
+  ];
+
+  /* To fyrverkeri-bomber på tilfeldige steder */
+  for(let runde=0;runde<2;runde++){
+
+    const sentrumX=20+Math.random()*60;
+    const sentrumY=20+Math.random()*45;
+
+    for(let i=0;i<28;i++){
+      const gnist=document.createElement("span");
+      gnist.className="fyrgnist";
+
+      const vinkel=(Math.PI*2*i)/28;
+      const avstand=55+Math.random()*65;
+
+      const x=Math.cos(vinkel)*avstand;
+      const y=Math.sin(vinkel)*avstand;
+
+      gnist.style.left=sentrumX+"%";
+      gnist.style.top=sentrumY+"%";
+      gnist.style.setProperty("--x",x+"px");
+      gnist.style.setProperty("--y",y+"px");
+      gnist.style.backgroundColor=
+        farger[Math.floor(Math.random()*farger.length)];
+
+      område.appendChild(gnist);
+
+      setTimeout(()=>gnist.remove(),1000);
+    }
+  }
+}
+
 const tema=[
   {namn:"Standard",klasse:"",sno:false},
   {namn:"Jul",klasse:"theme-jul",sno:true},
@@ -283,11 +439,16 @@ const tema=[
   {namn:"Natt og stjerner",klasse:"theme-natt",sno:false},
   {namn:"Sol og energi",klasse:"theme-sol",sno:false}
 ];
+
 let temaIndeks=0;
 
 function visTema(){
   const valt=tema[temaIndeks];
-  tema.forEach(t=>{if(t.klasse)document.body.classList.remove(t.klasse)});
+
+  tema.forEach(t=>{
+    if(t.klasse)document.body.classList.remove(t.klasse);
+  });
+
   if(valt.klasse)document.body.classList.add(valt.klasse);
 
   const knapp=document.getElementById("juleknapp");
@@ -296,6 +457,7 @@ function visTema(){
 
   const snoflak=document.getElementById("snoflak");
   snoflak.innerHTML="";
+
   if(valt.sno){
     for(let i=0;i<24;i++){
       const flak=document.createElement("span");
@@ -308,14 +470,17 @@ function visTema(){
     }
   }
 }
+
 document.getElementById("juleknapp").addEventListener("click",()=>{
-  temaIndeks=(temaIndeks+1)%tema.length;visTema();
+  temaIndeks=(temaIndeks+1)%tema.length;
+  visTema();
 });
 
 /* STAVINGSFUNKSJON */
 function delIStavingar(ord){
   const vokalar="aeiouyæøå";
   const liten=ord.toLocaleLowerCase("nb-NO");
+
   const unntak={
     "sentrum":["sen","trum"],
     "bibliotek":["bib","li","o","tek"],
@@ -343,46 +508,79 @@ function delIStavingar(ord){
     "familien":["fa","mi","li","en"],
     "informasjon":["in","for","ma","sjon"]
   };
+
   if(unntak[liten]){
     const deler=[...unntak[liten]];
+
     if(ord[0]!==ord[0].toLocaleLowerCase("nb-NO"))
       deler[0]=deler[0].charAt(0).toLocaleUpperCase("nb-NO")+deler[0].slice(1);
+
     return deler;
   }
 
   const bokstaver=Array.from(liten),kjerner=[];
   const diftonger=["ai","ei","au","øy","oi"];
+
   for(let i=0;i<bokstaver.length;i++){
     if(!vokalar.includes(bokstaver[i]))continue;
+
     let slutt=i;
-    if(i+1<bokstaver.length&&diftonger.includes(bokstaver[i]+bokstaver[i+1]))slutt=i+1;
-    kjerner.push({start:i,slutt});i=slutt;
+
+    if(i+1<bokstaver.length&&diftonger.includes(bokstaver[i]+bokstaver[i+1]))
+      slutt=i+1;
+
+    kjerner.push({start:i,slutt});
+    i=slutt;
   }
+
   if(kjerner.length<=1)return[ord];
 
-  const lovligeStarter=["bl","br","dr","fl","fr","gl","gr","kl","kr","pl","pr","sk","sl","sm","sn","sp","st","sv","tr","tj","kv","gn","kn","fj","spr","str","skr","spl","skv","skl"];
+  const lovligeStarter=[
+    "bl","br","dr","fl","fr","gl","gr","kl","kr","pl","pr",
+    "sk","sl","sm","sn","sp","st","sv","tr","tj","kv",
+    "gn","kn","fj","spr","str","skr","spl","skv","skl"
+  ];
+
   const grenser=[];
+
   for(let i=0;i<kjerner.length-1;i++){
     const forrige=kjerner[i],neste=kjerner[i+1];
     const gruppe=bokstaver.slice(forrige.slutt+1,neste.start).join("");
+
     let lengde=0;
+
     if(gruppe.length===1)lengde=1;
     else if(gruppe.length>=2){
       for(let n=Math.min(3,gruppe.length);n>=2;n--){
-        if(lovligeStarter.includes(gruppe.slice(-n))){lengde=n;break}
+        if(lovligeStarter.includes(gruppe.slice(-n))){
+          lengde=n;
+          break;
+        }
       }
       if(lengde===0)lengde=1;
     }
+
     const grense=neste.start-lengde;
-    if(grense>0&&grense<bokstaver.length)grenser.push(grense);
+
+    if(grense>0&&grense<bokstaver.length)
+      grenser.push(grense);
   }
-  const resultat=[];let start=0;
+
+  const resultat=[];
+  let start=0;
+
   for(const grense of grenser){
-    if(grense>start){resultat.push(bokstaver.slice(start,grense).join(""));start=grense}
+    if(grense>start){
+      resultat.push(bokstaver.slice(start,grense).join(""));
+      start=grense;
+    }
   }
+
   resultat.push(bokstaver.slice(start).join(""));
+
   if(ord[0]!==ord[0].toLocaleLowerCase("nb-NO"))
     resultat[0]=resultat[0].charAt(0).toLocaleUpperCase("nb-NO")+resultat[0].slice(1);
+
   return resultat;
 }
 
@@ -392,8 +590,11 @@ function delTekstIStavingar(tekst){
 
 /* LES OPPGÅVER */
 if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0){
+
   leseinnhold.innerHTML='<p style="text-align:center;color:#b00020">Oppgåvene kunne ikkje lastast. Kontroller oppgaver.js.</p>';
+
 }else{
+
   const tekstElement=document.getElementById("tekst");
   const sporsmalElement=document.getElementById("sporsmal");
   const alternativerElement=document.getElementById("alternativer");
@@ -412,114 +613,199 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
 
   function visTekst(){
     const tekst=liste[indeks].tekst;
-    tekstElement.innerHTML="";ordElement=[];
+    tekstElement.innerHTML="";
+    ordElement=[];
+
     const ord=tekst.match(/\S+|\s+/g)||[];
+
     ord.forEach(del=>{
-      if(/^\s+$/.test(del)){tekstElement.appendChild(document.createTextNode(del));return}
-      const span=document.createElement("span");span.className="ord";
+      if(/^\s+$/.test(del)){
+        tekstElement.appendChild(document.createTextNode(del));
+        return;
+      }
+
+      const span=document.createElement("span");
+      span.className="ord";
+
       const ordUtanTeikn=del.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"");
-      const start=del.indexOf(ordUtanTeikn),slutt=start+ordUtanTeikn.length;
+      const start=del.indexOf(ordUtanTeikn);
+      const slutt=start+ordUtanTeikn.length;
+
       if(visStavingar&&ordUtanTeikn.length>2){
         span.appendChild(document.createTextNode(del.slice(0,start)));
+
         delIStavingar(ordUtanTeikn).forEach((staving,nummer,alle)=>{
           const s=document.createElement("span");
           s.className="staving "+(nummer%2===0?"blå":"oransje");
-          s.textContent=staving;span.appendChild(s);
+          s.textContent=staving;
+          span.appendChild(s);
+
           if(nummer<alle.length-1){
             const skilje=document.createElement("span");
-            skilje.className="stavingsskilje";skilje.textContent="·";span.appendChild(skilje);
+            skilje.className="stavingsskilje";
+            skilje.textContent="·";
+            span.appendChild(skilje);
           }
         });
+
         span.appendChild(document.createTextNode(del.slice(slutt)));
-      }else span.textContent=del;
-      tekstElement.appendChild(span);ordElement.push(span);
+      }else{
+        span.textContent=del;
+      }
+
+      tekstElement.appendChild(span);
+      ordElement.push(span);
     });
   }
 
   function visOppgave(){
-    if("speechSynthesis"in window)window.speechSynthesis.cancel();
-    svart=false;const oppgave=liste[indeks];
+    if("speechSynthesis"in window)
+      window.speechSynthesis.cancel();
+
+    svart=false;
+    const oppgave=liste[indeks];
+
     statusElement.textContent=(indeks+1)+"/"+liste.length;
     framdriftElement.style.width=(indeks/liste.length*100)+"%";
+
     visTekst();
-    sporsmalElement.textContent=visSporsmalStavingar?delTekstIStavingar(oppgave.sporsmal):oppgave.sporsmal;
+
+    sporsmalElement.textContent=visSporsmalStavingar
+      ?delTekstIStavingar(oppgave.sporsmal)
+      :oppgave.sporsmal;
+
     alternativerElement.innerHTML="";
-    tilbakemeldingElement.textContent="";nesteKnapp.hidden=true;
+
+    tilbakemeldingElement.textContent="";
+    nesteKnapp.hidden=true;
+
     oppgave.alternativer.forEach((alternativ,nummer)=>{
       const knapp=document.createElement("button");
-      knapp.className="svar";knapp.type="button";
-      knapp.textContent=visSporsmalStavingar?delTekstIStavingar(alternativ):alternativ;
+      knapp.className="svar";
+      knapp.type="button";
+      knapp.textContent=visSporsmalStavingar
+        ?delTekstIStavingar(alternativ)
+        :alternativ;
+
       knapp.addEventListener("click",()=>velSvar(nummer,knapp));
       alternativerElement.appendChild(knapp);
     });
+
     poengElement.textContent="Poeng: "+poeng;
   }
 
   function velSvar(val,valdKnapp){
     if(svart)return;
+
     const oppgave=liste[indeks];
+
     if(val===oppgave.riktig){
       svart=true;
+
       alternativerElement.querySelectorAll("button").forEach((knapp,nummer)=>{
         knapp.disabled=true;
-        if(nummer===oppgave.riktig)knapp.classList.add("riktig");
+
+        if(nummer===oppgave.riktig)
+          knapp.classList.add("riktig");
       });
-      poeng++;tilbakemeldingElement.textContent="👏 Riktig! Veldig bra!";
+
+      poeng++;
+      tilbakemeldingElement.textContent="👏 Riktig! Veldig bra!";
       tilbakemeldingElement.style.color="#23823b";
-      poengElement.textContent="Poeng: "+poeng;nesteKnapp.hidden=false;
+      poengElement.textContent="Poeng: "+poeng;
+      nesteKnapp.hidden=false;
+
+      /* Fyrverkeri når eleven svarer riktig */
+      visFyrverkeri();
+
     }else{
-      valdKnapp.classList.add("feil");valdKnapp.disabled=true;
+      valdKnapp.classList.add("feil");
+      valdKnapp.disabled=true;
       tilbakemeldingElement.textContent="❌ Feil. Prøv igjen!";
-      tilbakemeldingElement.style.color="#b32626";nesteKnapp.hidden=true;
+      tilbakemeldingElement.style.color="#b32626";
+      nesteKnapp.hidden=true;
     }
   }
 
   function lesTekst(){
     if(!("speechSynthesis"in window)){
-      tilbakemeldingElement.textContent="Nettlesaren støttar ikkje høgtlesing.";return;
+      tilbakemeldingElement.textContent="Nettlesaren støttar ikkje høgtlesing.";
+      return;
     }
+
     window.speechSynthesis.cancel();
+
     const tale=new SpeechSynthesisUtterance(liste[indeks].tekst);
-    tale.lang="nb-NO";tale.rate=.85;
+    tale.lang="nb-NO";
+    tale.rate=.85;
+
     const stemmer=window.speechSynthesis.getVoices();
-    const norsk=stemmer.find(s=>s.lang.toLowerCase().startsWith("nb")||s.lang.toLowerCase().startsWith("no"));
+
+    const norsk=stemmer.find(s=>
+      s.lang.toLowerCase().startsWith("nb")||
+      s.lang.toLowerCase().startsWith("no")
+    );
+
     if(norsk)tale.voice=norsk;
+
     tale.onboundary=event=>{
       if(event.name!=="word")return;
+
       ordElement.forEach(e=>e.classList.remove("lest"));
+
       const før=liste[indeks].tekst.slice(0,event.charIndex);
       const nummer=(før.match(/\S+/g)||[]).length;
-      if(ordElement[nummer])ordElement[nummer].classList.add("lest");
+
+      if(ordElement[nummer])
+        ordElement[nummer].classList.add("lest");
     };
+
     tale.onend=()=>ordElement.forEach(e=>e.classList.remove("lest"));
+
     snakkMedPause(tale);
   }
 
   function nesteOppgave(){
-    if("speechSynthesis"in window)window.speechSynthesis.cancel();
+    if("speechSynthesis"in window)
+      window.speechSynthesis.cancel();
+
     indeks++;
+
     if(indeks>=liste.length){
       framdriftElement.style.width="100%";
-      leseinnhold.innerHTML='<div class="slutt"><p><strong>'+poeng+' av '+liste.length+'</strong></p><button id="startigjen">Start på nytt</button></div>';
+
+      leseinnhold.innerHTML=
+        '<div class="slutt"><p><strong>'+poeng+' av '+liste.length+'</strong></p><button id="startigjen">Start på nytt</button></div>';
+
       document.getElementById("startigjen").addEventListener("click",()=>location.reload());
-    }else visOppgave();
+
+    }else{
+      visOppgave();
+    }
   }
 
   stavknapp.addEventListener("click",()=>{
-    visStavingar=!visStavingar;visTekst();
+    visStavingar=!visStavingar;
+    visTekst();
+
     stavknapp.title=visStavingar?"Skjul stavingar":"Vis stavingar";
     stavknapp.setAttribute("aria-label",stavknapp.title);
   });
+
   sporsmalStavknapp.addEventListener("click",()=>{
-    visSporsmalStavingar=!visSporsmalStavingar;visOppgave();
+    visSporsmalStavingar=!visSporsmalStavingar;
+    visOppgave();
   });
+
   leseknapp.addEventListener("click",lesTekst);
   nesteKnapp.addEventListener("click",nesteOppgave);
+
   visOppgave();
 }
 
 /* DIKTATORD – A1, BOKMÅL */
 const diktatOrd=[
+
 /* Vanlege ord */
 "arbeid","arbeider","barn","barna","begynne","behov","beskjed",
 "besøke","betale","betyr","bil","biler","blant","blomst","blomster",
@@ -623,6 +909,7 @@ const diktatOrd=[
 "torsdag","fredag","lørdag","søndag","mor","mamma",
 "far","pappa","bror","søster","bestemor","bestefar",
 "familie","foreldre","sønn","datter","venn","venner"
+
 ];
 
 /* Fjern eventuelle duplikater automatisk */
@@ -632,6 +919,7 @@ const unikeDiktatOrd=[...new Set(
 
 let diktatListe=[],diktatIndeks=0,diktatFeil=0,diktatFerdig=false;
 
+/* DIKTAT-ELEMENTER */
 const diktatSvar=document.getElementById("diktatSvar");
 const diktatTilbakemelding=document.getElementById("diktatTilbakemelding");
 const diktatStatus=document.getElementById("diktatStatus");
@@ -639,19 +927,43 @@ const spillOrd=document.getElementById("spillOrd");
 const sjekkDiktat=document.getElementById("sjekkDiktat");
 const nesteOrd=document.getElementById("nesteOrd");
 
+/* FARTSGLIDER */
+const fartSlider=document.getElementById("fartSlider");
+const fartBeskrivelse=document.getElementById("fartBeskrivelse");
+
+function oppdaterFart(){
+  const fart=Number(fartSlider.value);
+
+  if(fart<=0.6){
+    fartBeskrivelse.textContent="Veldig rolig tempo 🐢";
+  }else if(fart<=0.8){
+    fartBeskrivelse.textContent="Rolig tempo";
+  }else if(fart<=1.0){
+    fartBeskrivelse.textContent="Passe raskt tempo";
+  }else{
+    fartBeskrivelse.textContent="Raskt tempo 🐇";
+  }
+}
+
+fartSlider.addEventListener("input",oppdaterFart);
+oppdaterFart();
+
 function startDiktat(){
   window.speechSynthesis?.cancel();
+
   leseinnhold.hidden=true;
   diktatPanel.hidden=false;
   diktatKnapp.textContent="← Finn og les";
 
   diktatListe=[...unikeDiktatOrd].sort(()=>Math.random()-.5);
   diktatIndeks=0;
+
   visDiktatOrd();
 }
 
 function tilbakeTilLesing(){
   window.speechSynthesis?.cancel();
+
   diktatPanel.hidden=true;
   leseinnhold.hidden=false;
   diktatKnapp.textContent="Diktat →";
@@ -659,64 +971,110 @@ function tilbakeTilLesing(){
 
 function visDiktatOrd(){
   window.speechSynthesis?.cancel();
-  diktatFeil=0;diktatFerdig=false;
-  diktatSvar.value="";diktatSvar.disabled=false;
+
+  diktatFeil=0;
+  diktatFerdig=false;
+
+  diktatSvar.value="";
+  diktatSvar.disabled=false;
+
   diktatTilbakemelding.textContent="";
   diktatStatus.textContent=(diktatIndeks+1)+" / "+diktatListe.length;
-  sjekkDiktat.hidden=false;sjekkDiktat.disabled=false;
-  nesteOrd.hidden=true;spillOrd.disabled=false;
+
+  sjekkDiktat.hidden=false;
+  sjekkDiktat.disabled=false;
+
+  nesteOrd.hidden=true;
+  spillOrd.disabled=false;
+
   diktatSvar.focus();
 }
 
 function lesDiktatOrd(){
   if(!("speechSynthesis"in window)){
-    diktatTilbakemelding.textContent="Nettleseren støtter ikke opplesing.";return;
+    diktatTilbakemelding.textContent="Nettleseren støtter ikke opplesing.";
+    return;
   }
+
   const tale=new SpeechSynthesisUtterance(diktatListe[diktatIndeks]);
-  tale.lang="nb-NO";tale.rate=.8;
+
+  tale.lang="nb-NO";
+  tale.rate=Number(fartSlider.value);
+
   const stemme=window.speechSynthesis.getVoices().find(s=>
-    s.lang.toLowerCase().startsWith("nb")||s.lang.toLowerCase().startsWith("no")
+    s.lang.toLowerCase().startsWith("nb")||
+    s.lang.toLowerCase().startsWith("no")
   );
+
   if(stemme)tale.voice=stemme;
+
   snakkMedPause(tale);
 }
 
 function sjekkDiktatSvar(){
   if(diktatFerdig)return;
+
   const skrevet=diktatSvar.value.trim().normalize("NFC").toLocaleLowerCase("nb-NO");
+
   const riktig=diktatListe[diktatIndeks].normalize("NFC").toLocaleLowerCase("nb-NO");
 
   if(skrevet===riktig){
+
     diktatFerdig=true;
+
     diktatTilbakemelding.textContent="👏 Riktig! Veldig bra!";
     diktatTilbakemelding.style.color="#23823b";
-    diktatSvar.disabled=true;sjekkDiktat.hidden=true;nesteOrd.hidden=false;
+
+    diktatSvar.disabled=true;
+    sjekkDiktat.hidden=true;
+    nesteOrd.hidden=false;
+
+    /* Fyrverkeri også ved riktig svar i diktaten */
+    visFyrverkeri();
+
   }else{
+
     diktatFeil++;
+
     if(diktatFeil<3){
-      diktatTilbakemelding.textContent="❌ Ikke helt riktig. Prøv igjen! ("+diktatFeil+" av 3 forsøk)";
+
+      /* Kort og enkel feilmelding uten antall forsøk */
+      diktatTilbakemelding.textContent="Ikkje riktig! Prøv igjen.";
       diktatTilbakemelding.style.color="#b32626";
+
       diktatSvar.select();
+
     }else{
+
       diktatFerdig=true;
+
       diktatTilbakemelding.textContent="Riktig svar er: "+diktatListe[diktatIndeks];
       diktatTilbakemelding.style.color="#b32626";
-      diktatSvar.disabled=true;sjekkDiktat.hidden=true;nesteOrd.hidden=false;
+
+      diktatSvar.disabled=true;
+      sjekkDiktat.hidden=true;
+      nesteOrd.hidden=false;
     }
   }
 }
 
 function gåTilNesteDiktatOrd(){
   if(!diktatFerdig)return;
+
   diktatIndeks++;
+
   if(diktatIndeks>=diktatListe.length){
+
     diktatListe.sort(()=>Math.random()-.5);
     diktatIndeks=0;
+
     diktatTilbakemelding.textContent="🎉 Du har øvd på alle ordene! Vi starter en ny runde.";
   }
+
   visDiktatOrd();
 }
 
+/* BYTTE MELLOM LESEDEL OG DIKTAT */
 diktatKnapp.addEventListener("click",()=>{
   if(diktatPanel.hidden){
     startDiktat();
@@ -725,19 +1083,24 @@ diktatKnapp.addEventListener("click",()=>{
   }
 });
 
+/* DIKTATKNAPPER */
 spillOrd.addEventListener("click",lesDiktatOrd);
 sjekkDiktat.addEventListener("click",sjekkDiktatSvar);
 nesteOrd.addEventListener("click",gåTilNesteDiktatOrd);
 
 diktatSvar.addEventListener("keydown",event=>{
   if(event.key==="Enter"){
-    if(diktatFerdig)gåTilNesteDiktatOrd();
-    else sjekkDiktatSvar();
+    if(diktatFerdig)
+      gåTilNesteDiktatOrd();
+    else
+      sjekkDiktatSvar();
   }
 });
 
 visTema();
+
 })();
 </script>
+
 </body>
 </html>
