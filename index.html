@@ -169,54 +169,70 @@ button{
 }
 #diktatPanel h2{
   font-size:25px;
-  margin:4px 0 8px;
+  margin:4px 0 6px;
 }
 
-/* LYD OG FARTSKONTROLL – MEIR PLASS */
-.lydOgFart{
+/* LYD OG FART – KOMPAKT OG PÅ PLASS */
+#diktatPanel .lydOgFart{
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:12px;
-  margin:16px auto 26px;
+  gap:2px;
+  margin:5px auto 9px;
+  width:100%;
 }
 
 #diktatPanel .lydknapp{
-  width:72px;
-  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:56px;
+  height:56px;
   flex-shrink:0;
   border-radius:50%;
-  font-size:34px;
+  font-size:29px;
   background:var(--knapp);
   color:var(--tekst);
   border:1px solid var(--grense);
   margin:0;
 }
 
-.fartjustering{
+/* Skilpadde, glidebrytar og hare skal alltid stå på éi linje */
+#diktatPanel .fartjustering{
   display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
   align-items:center;
   justify-content:center;
-  gap:12px;
-  width:260px;
-  height:34px;
+  gap:7px;
+  width:100%;
+  max-width:245px;
+  height:29px;
+  margin:0 auto;
+  white-space:nowrap;
 }
 
-.fartikon{
+#diktatPanel .fartikon{
+  display:block;
+  flex:0 0 20px;
+  width:20px;
   font-size:17px;
   line-height:1;
-  display:block;
+  text-align:center;
 }
 
-/* Større og tydelegare tempobar */
-#fartSlider{
-  appearance:none;
-  -webkit-appearance:none;
-  width:205px;
-  height:30px;
+/* Glidebrytaren får bruke plassen mellom dyra */
+#diktatPanel #fartSlider{
+  display:block;
+  flex:1 1 0;
+  min-width:0;
+  width:auto;
+  height:29px;
   padding:0;
   margin:0;
+  appearance:none;
+  -webkit-appearance:none;
   cursor:pointer;
   background:transparent;
   accent-color:var(--farge);
@@ -232,9 +248,9 @@ button{
 #fartSlider::-webkit-slider-thumb{
   -webkit-appearance:none;
   appearance:none;
-  width:22px;
-  height:22px;
-  margin-top:-7.5px;
+  width:20px;
+  height:20px;
+  margin-top:-6.5px;
   border-radius:50%;
   background:var(--farge);
   border:3px solid var(--kort);
@@ -248,20 +264,27 @@ button{
 }
 
 #fartSlider::-moz-range-thumb{
-  width:17px;
-  height:17px;
+  width:15px;
+  height:15px;
   border-radius:50%;
   background:var(--farge);
   border:3px solid var(--kort);
   box-shadow:0 0 0 1px var(--farge);
 }
 
-#diktatSvar{
-  display:block;width:100%;max-width:430px;
-  margin:9px auto 8px;padding:12px;
-  font-size:22px;text-align:center;
-  border:2px solid var(--grense);border-radius:10px;
-  background:var(--kort);color:var(--tekst);
+/* Skrivefeltet kjem rett etter lyd og fart */
+#diktatPanel #diktatSvar{
+  display:block;
+  width:100%;
+  max-width:430px;
+  margin:0 auto 8px;
+  padding:12px;
+  font-size:22px;
+  text-align:center;
+  border:2px solid var(--grense);
+  border-radius:10px;
+  background:var(--kort);
+  color:var(--tekst);
 }
 
 #diktatKontroller{
@@ -322,30 +345,35 @@ button{
   .framdrift{width:55px}
 
   #diktatPanel{padding:3px 2px 0}
-  #diktatPanel h2{font-size:23px;margin:2px 0 6px}
+  #diktatPanel h2{font-size:23px;margin:2px 0 5px}
 
-  .lydOgFart{
-    gap:10px;
-    margin:13px auto 22px;
+  #diktatPanel .lydOgFart{
+    gap:2px;
+    margin:4px auto 8px;
   }
 
   #diktatPanel .lydknapp{
-    width:66px;
-    height:66px;
-    font-size:31px;
+    width:54px;
+    height:54px;
+    font-size:28px;
   }
 
-  .fartjustering{
-    width:250px;
-    gap:10px;
+  #diktatPanel .fartjustering{
+    max-width:235px;
+    gap:6px;
+    height:28px;
   }
 
-  #fartSlider{width:195px}
+  #diktatPanel .fartikon{
+    flex-basis:19px;
+    width:19px;
+    font-size:16px;
+  }
 
-  #diktatSvar{
+  #diktatPanel #diktatSvar{
     font-size:20px;
-    padding:11px;
-    margin:7px auto;
+    padding:10px;
+    margin:0 auto 7px;
   }
 
   #diktatKontroller{gap:7px;margin:8px auto}
@@ -357,20 +385,21 @@ button{
 @media(max-height:700px){
   body{padding-top:6px;padding-bottom:6px}
   #app{padding-top:15px;padding-bottom:12px}
-  #diktatPanel h2{margin:1px 0 5px}
+  #diktatPanel h2{margin:1px 0 4px}
 
-  .lydOgFart{
-    gap:9px;
-    margin:10px auto 20px;
+  #diktatPanel .lydOgFart{
+    gap:1px;
+    margin:3px auto 7px;
   }
 
   #diktatPanel .lydknapp{
-    width:62px;
-    height:62px;
+    width:50px;
+    height:50px;
+    font-size:26px;
   }
 
-  .fartjustering{height:32px}
-  #diktatSvar{margin:6px auto;padding:10px}
+  #diktatPanel .fartjustering{height:26px}
+  #diktatPanel #diktatSvar{margin:0 auto 6px;padding:9px}
   #diktatKontroller{margin:6px auto;gap:6px}
   #diktatKontroller button{padding:8px 12px}
   #diktatTilbakemelding{margin:4px 0}
