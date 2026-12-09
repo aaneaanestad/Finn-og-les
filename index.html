@@ -166,46 +166,89 @@ button{
 #diktatPanel{text-align:center;padding:25px 5px}
 #diktatPanel h2{font-size:27px}
 
+/* MINIMALISTISK DIKTATKONTROLL */
+.lydOgFart{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  margin:22px auto;
+}
+
 #diktatPanel .lydknapp{
-  width:90px;height:90px;border-radius:50%;font-size:40px;
-  background:var(--knapp);color:var(--tekst);
-  border:2px solid var(--grense);margin:20px;
-}
-
-/* FARTSREGULERING */
-.fartboks{
-  max-width:390px;margin:5px auto 22px;padding:13px 17px;
-  background:var(--knapp);border:1px solid var(--grense);
-  border-radius:13px;
-}
-
-.fartoverskrift{
-  font-size:14px;font-weight:bold;
-  margin:0 0 12px;opacity:.85;
+  width:76px;
+  height:76px;
+  flex-shrink:0;
+  border-radius:50%;
+  font-size:35px;
+  background:var(--knapp);
+  color:var(--tekst);
+  border:1px solid var(--grense);
+  margin:0;
 }
 
 .fartjustering{
-  display:flex;align-items:center;
-  justify-content:space-between;gap:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  width:32px;
+  height:100px;
 }
 
-.fartikon{font-size:29px;line-height:1;flex-shrink:0}
-.fartmidt{flex:1;min-width:0}
+.fartikon{
+  font-size:17px;
+  line-height:1;
+  display:block;
+}
 
+/* Loddrett tempobar: opp = raskare, ned = langsamare */
 #fartSlider{
-  width:100%;height:7px;cursor:pointer;
-  accent-color:var(--farge);display:block;
-  margin:7px 0;touch-action:pan-y;
+  appearance:none;
+  -webkit-appearance:none;
+  writing-mode:vertical-lr;
+  direction:rtl;
+  width:8px;
+  height:65px;
+  padding:0;
+  margin:0;
+  cursor:pointer;
+  background:transparent;
+  accent-color:var(--farge);
+  touch-action:pan-y;
 }
 
-.fartetiketter{
-  display:flex;justify-content:space-between;
-  font-size:11px;opacity:.7;margin-top:5px;
+#fartSlider::-webkit-slider-runnable-track{
+  width:5px;
+  background:var(--grense);
+  border-radius:10px;
 }
 
-#fartBeskrivelse{
-  font-size:12px;margin:10px 0 0;
-  opacity:.8;min-height:15px;
+#fartSlider::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:var(--farge);
+  border:2px solid var(--kort);
+  box-shadow:0 0 0 1px var(--farge);
+}
+
+#fartSlider::-moz-range-track{
+  width:5px;
+  background:var(--grense);
+  border-radius:10px;
+}
+
+#fartSlider::-moz-range-thumb{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--farge);
+  border:2px solid var(--kort);
+  box-shadow:0 0 0 1px var(--farge);
 }
 
 #diktatSvar{
@@ -226,7 +269,6 @@ button{
 }
 #diktatKontroller button:disabled{opacity:.5;cursor:default}
 
-/* LETTERE SKRIFT I DIKTAT-TILBAKEMELDING */
 #diktatTilbakemelding{
   min-height:30px;font-size:18px;
   font-weight:400;margin:15px 0;
@@ -251,15 +293,9 @@ button{
 }
 
 @keyframes fyrverkeri{
-  0%{
-    opacity:1;
-    transform:translate(0,0) scale(1);
-  }
+  0%{opacity:1;transform:translate(0,0) scale(1)}
   75%{opacity:1}
-  100%{
-    opacity:0;
-    transform:translate(var(--x),var(--y)) scale(.15);
-  }
+  100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.15)}
 }
 
 @media(max-width:500px){
@@ -273,7 +309,6 @@ button{
   #neste{font-size:20px;padding:12px}
   #poeng{font-size:22px}
   .framdrift{width:55px}
-  .fartboks{margin:5px 5px 20px}
 }
 </style>
 </head>
@@ -322,38 +357,20 @@ button{
 
   <!-- DIKTATDEL -->
   <div id="diktatPanel" hidden>
-
     <h2>Diktat</h2>
-    <p>Trykk på høyttaleren og skriv ordet du hører.</p>
 
-    <button class="lydknapp" id="spillOrd" type="button"
-            aria-label="Spill av ordet">🔊</button>
-
-    <div class="fartboks">
-
-      <p class="fartoverskrift">Hvor fort vil du høre ordet?</p>
+    <div class="lydOgFart">
+      <button class="lydknapp" id="spillOrd" type="button"
+              aria-label="Spill av ordet">🔊</button>
 
       <div class="fartjustering">
-        <span class="fartikon" aria-hidden="true">🐢</span>
-
-        <div class="fartmidt">
-          <input type="range" id="fartSlider"
-            min="0.5" max="1.2" step="0.1" value="0.8"
-            aria-label="Juster opplesingsfarten"
-            title="Dra mot skilpadden for saktere opplesing og mot kaninen for raskere opplesing">
-
-          <div class="fartetiketter">
-            <span>Saktere</span>
-            <span>Raskere</span>
-          </div>
-        </div>
-
         <span class="fartikon" aria-hidden="true">🐇</span>
+        <input type="range" id="fartSlider"
+          min="0.3" max="1.5" step="0.1" value="0.6"
+          aria-label="Juster opplesingsfarten"
+          title="Dra opp for raskare opplesing og ned for sakte opplesing">
+        <span class="fartikon" aria-hidden="true">🐢</span>
       </div>
-
-      <p id="fartBeskrivelse" aria-live="polite">
-        Passe rolig fart
-      </p>
     </div>
 
     <input id="diktatSvar" type="text"
@@ -369,7 +386,6 @@ button{
     </div>
 
     <p id="diktatStatus"></p>
-
   </div>
 </main>
 
@@ -383,7 +399,7 @@ const leseinnhold=document.getElementById("leseinnhold");
 const diktatPanel=document.getElementById("diktatPanel");
 const diktatKnapp=document.getElementById("diktatknapp");
 
-/* Felles funksjon for å starte tale med 0,5 sekund pause */
+/* Felles funksjon for å starte tale med pause */
 function snakkMedPause(tale){
   window.speechSynthesis.cancel();
   setTimeout(()=>{
@@ -400,9 +416,7 @@ function visFyrverkeri(){
     "#ff8c00","#00c9a7"
   ];
 
-  /* To fyrverkeri-bomber på tilfeldige steder */
   for(let runde=0;runde<2;runde++){
-
     const sentrumX=20+Math.random()*60;
     const sentrumY=20+Math.random()*45;
 
@@ -424,7 +438,6 @@ function visFyrverkeri(){
         farger[Math.floor(Math.random()*farger.length)];
 
       område.appendChild(gnist);
-
       setTimeout(()=>gnist.remove(),1000);
     }
   }
@@ -608,6 +621,8 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
   const sporsmalStavknapp=document.getElementById("sporsmalStavknapp");
 
   let liste=[...oppgaver].sort(()=>Math.random()-.5);
+  const totaltAntall=liste.length;
+
   let indeks=0,poeng=0,svart=false;
   let visStavingar=false,visSporsmalStavingar=false,ordElement=[];
 
@@ -665,8 +680,8 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
     svart=false;
     const oppgave=liste[indeks];
 
-    statusElement.textContent=(indeks+1)+"/"+liste.length;
-    framdriftElement.style.width=(indeks/liste.length*100)+"%";
+    statusElement.textContent=(indeks+1)+"/"+totaltAntall;
+    framdriftElement.style.width=(indeks/totaltAntall*100)+"%";
 
     visTekst();
 
@@ -675,7 +690,6 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
       :oppgave.sporsmal;
 
     alternativerElement.innerHTML="";
-
     tilbakemeldingElement.textContent="";
     nesteKnapp.hidden=true;
 
@@ -715,7 +729,6 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
       poengElement.textContent="Poeng: "+poeng;
       nesteKnapp.hidden=false;
 
-      /* Fyrverkeri når eleven svarer riktig */
       visFyrverkeri();
 
     }else{
@@ -771,11 +784,11 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
 
     indeks++;
 
-    if(indeks>=liste.length){
+    if(indeks>=totaltAntall){
       framdriftElement.style.width="100%";
 
       leseinnhold.innerHTML=
-        '<div class="slutt"><p><strong>'+poeng+' av '+liste.length+'</strong></p><button id="startigjen">Start på nytt</button></div>';
+        '<div class="slutt"><p><strong>'+poeng+' av '+totaltAntall+'</strong></p><button id="startigjen">Start på nytt</button></div>';
 
       document.getElementById("startigjen").addEventListener("click",()=>location.reload());
 
@@ -929,24 +942,6 @@ const nesteOrd=document.getElementById("nesteOrd");
 
 /* FARTSGLIDER */
 const fartSlider=document.getElementById("fartSlider");
-const fartBeskrivelse=document.getElementById("fartBeskrivelse");
-
-function oppdaterFart(){
-  const fart=Number(fartSlider.value);
-
-  if(fart<=0.6){
-    fartBeskrivelse.textContent="Veldig rolig tempo 🐢";
-  }else if(fart<=0.8){
-    fartBeskrivelse.textContent="Rolig tempo";
-  }else if(fart<=1.0){
-    fartBeskrivelse.textContent="Passe raskt tempo";
-  }else{
-    fartBeskrivelse.textContent="Raskt tempo 🐇";
-  }
-}
-
-fartSlider.addEventListener("input",oppdaterFart);
-oppdaterFart();
 
 function startDiktat(){
   window.speechSynthesis?.cancel();
@@ -999,7 +994,9 @@ function lesDiktatOrd(){
   const tale=new SpeechSynthesisUtterance(diktatListe[diktatIndeks]);
 
   tale.lang="nb-NO";
-  tale.rate=Number(fartSlider.value);
+
+  /* Brukar heile det utvida fartsområdet */
+  tale.rate=Math.max(0.3,Math.min(1.5,Number(fartSlider.value)));
 
   const stemme=window.speechSynthesis.getVoices().find(s=>
     s.lang.toLowerCase().startsWith("nb")||
@@ -1015,11 +1012,9 @@ function sjekkDiktatSvar(){
   if(diktatFerdig)return;
 
   const skrevet=diktatSvar.value.trim().normalize("NFC").toLocaleLowerCase("nb-NO");
-
   const riktig=diktatListe[diktatIndeks].normalize("NFC").toLocaleLowerCase("nb-NO");
 
   if(skrevet===riktig){
-
     diktatFerdig=true;
 
     diktatTilbakemelding.textContent="👏 Riktig! Veldig bra!";
@@ -1029,23 +1024,17 @@ function sjekkDiktatSvar(){
     sjekkDiktat.hidden=true;
     nesteOrd.hidden=false;
 
-    /* Fyrverkeri også ved riktig svar i diktaten */
     visFyrverkeri();
 
   }else{
-
     diktatFeil++;
 
     if(diktatFeil<3){
-
-      /* Kort og enkel feilmelding uten antall forsøk */
       diktatTilbakemelding.textContent="Ikkje riktig! Prøv igjen.";
       diktatTilbakemelding.style.color="#b32626";
-
       diktatSvar.select();
 
     }else{
-
       diktatFerdig=true;
 
       diktatTilbakemelding.textContent="Riktig svar er: "+diktatListe[diktatIndeks];
@@ -1064,7 +1053,6 @@ function gåTilNesteDiktatOrd(){
   diktatIndeks++;
 
   if(diktatIndeks>=diktatListe.length){
-
     diktatListe.sort(()=>Math.random()-.5);
     diktatIndeks=0;
 
