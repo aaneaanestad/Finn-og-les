@@ -70,11 +70,14 @@ button{
   opacity:.55;
 }
 .temaknapp:hover,.temaknapp:focus{opacity:1}
+
+/* MINDRE DIKTATKNAPP */
 #diktatknapp{
-  position:absolute;top:8px;right:36px;padding:6px 11px;
-  font-size:13px;background:var(--knapp);color:var(--tekst);
-  border:1px solid var(--grense);border-radius:8px;
+  position:absolute;top:9px;right:35px;padding:4px 9px;
+  font-size:11px;background:var(--knapp);color:var(--tekst);
+  border:1px solid var(--grense);border-radius:7px;
 }
+
 .toppknappar{
   display:flex;justify-content:center;align-items:center;
   gap:18px;margin:10px 0 14px;
@@ -250,7 +253,6 @@ button{
 (function(){
 "use strict";
 
-const app=document.getElementById("app");
 const leseinnhold=document.getElementById("leseinnhold");
 const diktatPanel=document.getElementById("diktatPanel");
 
@@ -498,8 +500,11 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
   visOppgave();
 }
 
-/* DIKTATORD – MODERNE BOKMÅL */
+/* DIKTATORD – A1, BOKMÅL
+   Unike ord. Fleire kvardagslege tema. */
+
 const diktatOrd=[
+/* Vanlege ord */
 "arbeid","arbeider","barn","barna","begynne","behov","beskjed",
 "besøke","betale","betyr","bil","biler","blant","blomst","blomster",
 "borte","bruke","butikk","dag","dager","datter","dele","derfor",
@@ -517,8 +522,97 @@ const diktatOrd=[
 "prøve","riktig","sammen","samme","skole","skrive","spørsmål",
 "sted","stor","student","sykehus","søndag","tid","tilbake",
 "trenger","under","ut","vanskelig","vanlig","viktig",
-"virkelig","vite","være","åpen","ønsker"
+"virkelig","vite","være","åpen","ønsker",
+
+/* Frukt og bær */
+"eple","epler","pære","pærer","banan","bananer","appelsin",
+"appelsiner","sitron","lime","druer","jordbær","blåbær",
+"bringebær","bringebærsyltetøy","melon","vannmelon","kiwi",
+"mango","ananas","plomme","plommer","fersken","kirsebær",
+"avokado","kokos","frukt","bær",
+
+/* Grønnsaker */
+"gulrot","gulrøtter","potet","poteter","tomat","tomater",
+"agurk","paprika","løk","hvitløk","brokkoli","blomkål",
+"kål","salat","mais","erter","bønner","spinat","purre",
+"sopp","reddik","selleri","gresskar","grønnsaker",
+
+/* Klær og sko */
+"bukse","bukser","genser","gensere","skjorte","skjorter",
+"t-skjorte","jakke","jakker","kåpe","kjole","kjoler",
+"skjørt","sokker","strømper","sko","støvler","sandaler",
+"lue","votter","hansker","skjerf","undertøy","pysjamas",
+"shorts","belte","lommebok","sekk","veske","caps",
+"regnjakke","regnbukse","badetøy","klær","størrelse",
+
+/* Helse og kropp */
+"feber","blod","hoste","forkjølelse","hodepine","vondt",
+"smerte","smerter","mage","magen","hals","halsen","øre",
+"øret","ører","øynene","øye","øyne","nese","munn","tenner",
+"tann","hånd","hender","fot","føtter","bein","arm","rygg",
+"bryst","hjerte","hud","hår","kropp","helse","lege",
+"sykepleier","apotek","medisin","tablett","tabletter",
+"resept","time","undersøkelse","syk","frisk","sliten",
+"svimmel","kvalm","allergi","sår","blødning","puste",
+"pust","influensa","vaksine","temperatur","termometer",
+"ambulanse","pasient","sykehus","behandling","skade",
+"skadet","tørst","sulten","hvile","søvn","søvnen",
+
+/* Hvitevarer og apparater */
+"kjøleskap","fryser","komfyr","stekeovn","mikrobølgeovn",
+"oppvaskmaskin","vaskemaskin","tørketrommel","støvsuger",
+"kaffetrakter","vannkoker","brødrister","mikser","blender",
+"jern","strykejern","hårtørker","vifte","varmeovn",
+"hvitevarer","fjernkontroll","lampe","telefon","mobil",
+"datamaskin","skjerm","radio","TV",
+
+/* Rom i huset */
+"stue","kjøkken","soverom","bad","baderom","gang",
+"entré","toalett","vaskerom","kjeller","loft","garasje",
+"balkong","terrasse","hage","barnerom","gjesterom",
+"spisestue","rom","leilighet","hus","hjem",
+
+/* Møbler og ting i hjemmet */
+"bord","stol","sofa","lenestol","seng","madrass",
+"pute","dyne","teppe","gardin","speil","skap","hylle",
+"skuff","dør","vindu","gulv","vegg","tak","lampe",
+"klokke","bilde","nøkkel","håndkle","såpe","sjampo",
+"tannbørste","tannkrem","toalettpapir","søppelbøtte",
+"vask","oppvask","gryte","panne","tallerken","kopp",
+"glass","bestikk","kniv","gaffel","skje","kasserolle",
+"stekepanne","flaske","boks","pose","kurv","duk",
+"vase","blomsterpotte","stearinlys","fjernkontroll",
+
+/* Mat og drikke */
+"brød","smør","ost","melk","vann","juice","kaffe","te",
+"egg","kjøtt","fisk","kylling","ris","pasta","suppe",
+"middag","frokost","lunsj","matpakke","yoghurt","fløte",
+"sukker","salt","pepper","mel","havregryn","potetmos",
+"pizza","pølse","skinke","syltetøy","honning","sjokolade",
+
+/* Transport og steder */
+"buss","tog","trikk","fly","båt","sykkel","bil",
+"holdeplass","stasjon","flyplass","vei","gate","bro",
+"butikk","marked","skole","barnehage","bibliotek",
+"bank","postkontor","restaurant","kafé","park","kirke",
+
+/* Vær og natur */
+"sol","regn","snø","vind","sky","vær","varme","kulde",
+"sommer","vinter","vår","høst","tre","skog","fjell",
+"hav","sjø","elv","blomst","gress","stein","strand",
+
+/* Tid og familie */
+"morgen","formiddag","ettermiddag","natt","uke","måned",
+"år","minutt","time","mandag","tirsdag","onsdag",
+"torsdag","fredag","lørdag","søndag","mor","mamma",
+"far","pappa","bror","søster","bestemor","bestefar",
+"familie","foreldre","sønn","datter","venn","venner"
 ];
+
+/* Fjern eventuelle duplikater automatisk */
+const unikeDiktatOrd=[...new Set(
+  diktatOrd.map(ord=>ord.normalize("NFC").toLocaleLowerCase("nb-NO"))
+)];
 
 let diktatListe=[],diktatIndeks=0,diktatFeil=0,diktatFerdig=false;
 
@@ -530,7 +624,7 @@ const sjekkDiktat=document.getElementById("sjekkDiktat");
 const nesteOrd=document.getElementById("nesteOrd");
 
 function startDiktat(){
-  diktatListe=[...diktatOrd].sort(()=>Math.random()-.5);
+  diktatListe=[...unikeDiktatOrd].sort(()=>Math.random()-.5);
   diktatIndeks=0;
   leseinnhold.hidden=true;diktatPanel.hidden=false;
   visDiktatOrd();
