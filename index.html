@@ -163,24 +163,31 @@ button{
 }
 
 /* DIKTAT */
-#diktatPanel{text-align:center;padding:25px 5px}
-#diktatPanel h2{font-size:27px}
+#diktatPanel{
+  text-align:center;
+  padding:5px 5px 0;
+}
+#diktatPanel h2{
+  font-size:25px;
+  margin:4px 0 8px;
+}
 
-/* MINIMALISTISK DIKTATKONTROLL */
+/* LYD OG FARTSKONTROLL */
 .lydOgFart{
   display:flex;
+  flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:18px;
-  margin:22px auto;
+  gap:5px;
+  margin:8px auto 12px;
 }
 
 #diktatPanel .lydknapp{
-  width:76px;
-  height:76px;
+  width:62px;
+  height:62px;
   flex-shrink:0;
   border-radius:50%;
-  font-size:35px;
+  font-size:30px;
   background:var(--knapp);
   color:var(--tekst);
   border:1px solid var(--grense);
@@ -189,38 +196,35 @@ button{
 
 .fartjustering{
   display:flex;
-  flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:3px;
-  width:32px;
-  height:100px;
+  gap:7px;
+  width:190px;
+  height:25px;
 }
 
 .fartikon{
-  font-size:17px;
+  font-size:14px;
   line-height:1;
   display:block;
 }
 
-/* Loddrett tempobar: opp = raskare, ned = langsamare */
+/* Vassrett tempobar */
 #fartSlider{
   appearance:none;
   -webkit-appearance:none;
-  writing-mode:vertical-lr;
-  direction:rtl;
-  width:8px;
-  height:65px;
+  width:145px;
+  height:20px;
   padding:0;
   margin:0;
   cursor:pointer;
   background:transparent;
   accent-color:var(--farge);
-  touch-action:pan-y;
+  touch-action:pan-x;
 }
 
 #fartSlider::-webkit-slider-runnable-track{
-  width:5px;
+  height:5px;
   background:var(--grense);
   border-radius:10px;
 }
@@ -228,8 +232,9 @@ button{
 #fartSlider::-webkit-slider-thumb{
   -webkit-appearance:none;
   appearance:none;
-  width:15px;
-  height:15px;
+  width:16px;
+  height:16px;
+  margin-top:-5.5px;
   border-radius:50%;
   background:var(--farge);
   border:2px solid var(--kort);
@@ -237,14 +242,14 @@ button{
 }
 
 #fartSlider::-moz-range-track{
-  width:5px;
+  height:5px;
   background:var(--grense);
   border-radius:10px;
 }
 
 #fartSlider::-moz-range-thumb{
-  width:11px;
-  height:11px;
+  width:12px;
+  height:12px;
   border-radius:50%;
   background:var(--farge);
   border:2px solid var(--kort);
@@ -253,28 +258,33 @@ button{
 
 #diktatSvar{
   display:block;width:100%;max-width:430px;
-  margin:20px auto 10px;padding:15px;
-  font-size:23px;text-align:center;
+  margin:9px auto 8px;padding:12px;
+  font-size:22px;text-align:center;
   border:2px solid var(--grense);border-radius:10px;
   background:var(--kort);color:var(--tekst);
 }
 
 #diktatKontroller{
-  display:flex;flex-direction:column;gap:10px;
-  max-width:430px;margin:15px auto;
+  display:flex;flex-direction:column;gap:8px;
+  max-width:430px;margin:9px auto;
 }
 
 #diktatKontroller button{
-  background:var(--farge);color:white;font-size:18px;
+  background:var(--farge);color:white;font-size:17px;
+  padding:10px 14px;
 }
 #diktatKontroller button:disabled{opacity:.5;cursor:default}
 
 #diktatTilbakemelding{
-  min-height:30px;font-size:18px;
-  font-weight:400;margin:15px 0;
+  min-height:24px;font-size:17px;
+  font-weight:400;margin:7px 0;
 }
 
-#diktatStatus{font-size:14px;opacity:.7}
+#diktatStatus{
+  font-size:13px;
+  opacity:.7;
+  margin:6px 0 0;
+}
 #diktatPanel[hidden],#leseinnhold[hidden]{display:none}
 
 /* FYRVERKERI */
@@ -299,16 +309,38 @@ button{
 }
 
 @media(max-width:500px){
-  body{padding:10px 7px}
-  #app{padding:18px 11px 14px}
-  #tekst{font-size:clamp(26px,6.2vw,30px);line-height:1.55;padding:12px 13px}
-  .toppknappar{gap:20px}
-  #sporsmal{font-size:22px}
-  .svar{padding:12px 13px;font-size:19px}
-  #tilbakemelding{margin:7px 0;min-height:22px}
-  #neste{font-size:20px;padding:12px}
-  #poeng{font-size:22px}
+  body{padding:8px 7px}
+  #app{padding:15px 11px 12px}
+  #tekst{font-size:clamp(25px,6.2vw,30px);line-height:1.5;padding:10px 12px}
+  .toppknappar{gap:20px;margin:8px 0 11px}
+  #sporsmal{font-size:21px}
+  .sporsmal-rad{margin:8px 0}
+  .svar{padding:10px 12px;font-size:18px}
+  #tilbakemelding{margin:6px 0;min-height:21px}
+  #neste{font-size:19px;padding:10px}
+  #poeng{font-size:20px}
   .framdrift{width:55px}
+  #diktatPanel{padding:3px 2px 0}
+  #diktatPanel h2{font-size:23px;margin:2px 0 6px}
+  .lydOgFart{gap:4px;margin:6px auto 9px}
+  #diktatPanel .lydknapp{width:56px;height:56px;font-size:27px}
+  #diktatSvar{font-size:20px;padding:11px;margin:7px auto}
+  #diktatKontroller{gap:7px;margin:8px auto}
+  #diktatKontroller button{padding:9px 12px}
+  #diktatTilbakemelding{margin:6px 0;min-height:22px}
+}
+
+/* Små skjermar med låg høgd */
+@media(max-height:700px){
+  body{padding-top:6px;padding-bottom:6px}
+  #app{padding-top:15px;padding-bottom:12px}
+  #diktatPanel h2{margin:1px 0 5px}
+  .lydOgFart{margin:5px auto 7px}
+  #diktatPanel .lydknapp{width:52px;height:52px}
+  #diktatSvar{margin:6px auto;padding:10px}
+  #diktatKontroller{margin:6px auto;gap:6px}
+  #diktatKontroller button{padding:8px 12px}
+  #diktatTilbakemelding{margin:4px 0}
 }
 </style>
 </head>
@@ -364,12 +396,12 @@ button{
               aria-label="Spill av ordet">🔊</button>
 
       <div class="fartjustering">
-        <span class="fartikon" aria-hidden="true">🐇</span>
-        <input type="range" id="fartSlider"
-          min="0.3" max="1.5" step="0.1" value="0.6"
-          aria-label="Juster opplesingsfarten"
-          title="Dra opp for raskare opplesing og ned for sakte opplesing">
         <span class="fartikon" aria-hidden="true">🐢</span>
+        <input type="range" id="fartSlider"
+          min="0.3" max="1.5" step="0.1" value="0.8"
+          aria-label="Juster opplesingsfarten"
+          title="Juster opplesingsfarten">
+        <span class="fartikon" aria-hidden="true">🐇</span>
       </div>
     </div>
 
@@ -399,12 +431,73 @@ const leseinnhold=document.getElementById("leseinnhold");
 const diktatPanel=document.getElementById("diktatPanel");
 const diktatKnapp=document.getElementById("diktatknapp");
 
-/* Felles funksjon for å starte tale med pause */
+/* AUTOMATISK VAL AV BEST TILGJENGELEG NORSK STEMME */
+function velgNorskStemme(){
+  if(!("speechSynthesis" in window))return null;
+
+  const stemmer=window.speechSynthesis.getVoices();
+
+  const norske=stemmer.filter(stemme=>{
+    const språk=(stemme.lang||"").toLowerCase();
+    return språk.startsWith("nb")||språk.startsWith("no");
+  });
+
+  if(norske.length===0)return null;
+
+  /* Prioriter norsk bokmål framfor andre norske variantar */
+  norske.sort((a,b)=>{
+    const score=stemme=>{
+      const språk=(stemme.lang||"").toLowerCase();
+      let poeng=0;
+
+      if(språk==="nb-no")poeng+=5;
+      else if(språk.startsWith("nb"))poeng+=4;
+      else if(språk==="no-no")poeng+=3;
+      else if(språk.startsWith("no"))poeng+=2;
+
+      if(stemme.localService)poeng+=1;
+
+      return poeng;
+    };
+
+    return score(b)-score(a);
+  });
+
+  return norske[0];
+}
+
+/* HENT STEMMER OGSÅ NÅR NETTLESAREN LASTAR DEI SEINT */
+if("speechSynthesis" in window){
+  window.speechSynthesis.getVoices();
+
+  window.speechSynthesis.addEventListener?.("voiceschanged",()=>{
+    window.speechSynthesis.getVoices();
+  });
+}
+
+/* FELLES FUNKSJON FOR TALE */
+function lagTale(tekst){
+  const tale=new SpeechSynthesisUtterance(tekst);
+
+  tale.lang="nb-NO";
+  tale.pitch=1.12;
+  tale.volume=1;
+
+  const stemme=velgNorskStemme();
+  if(stemme)tale.voice=stemme;
+
+  return tale;
+}
+
+/* START TALE MED KORT PAUSE */
 function snakkMedPause(tale){
+  if(!("speechSynthesis" in window))return;
+
   window.speechSynthesis.cancel();
+
   setTimeout(()=>{
     window.speechSynthesis.speak(tale);
-  },500);
+  },150);
 }
 
 /* FYRVERKERI VED RIKTIG SVAR */
@@ -748,18 +841,8 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
 
     window.speechSynthesis.cancel();
 
-    const tale=new SpeechSynthesisUtterance(liste[indeks].tekst);
-    tale.lang="nb-NO";
-    tale.rate=.85;
-
-    const stemmer=window.speechSynthesis.getVoices();
-
-    const norsk=stemmer.find(s=>
-      s.lang.toLowerCase().startsWith("nb")||
-      s.lang.toLowerCase().startsWith("no")
-    );
-
-    if(norsk)tale.voice=norsk;
+    const tale=lagTale(liste[indeks].tekst);
+    tale.rate=.9;
 
     tale.onboundary=event=>{
       if(event.name!=="word")return;
@@ -991,19 +1074,10 @@ function lesDiktatOrd(){
     return;
   }
 
-  const tale=new SpeechSynthesisUtterance(diktatListe[diktatIndeks]);
+  const tale=lagTale(diktatListe[diktatIndeks]);
 
-  tale.lang="nb-NO";
-
-  /* Brukar heile det utvida fartsområdet */
+  /* Brukar farten eleven har valt */
   tale.rate=Math.max(0.3,Math.min(1.5,Number(fartSlider.value)));
-
-  const stemme=window.speechSynthesis.getVoices().find(s=>
-    s.lang.toLowerCase().startsWith("nb")||
-    s.lang.toLowerCase().startsWith("no")
-  );
-
-  if(stemme)tale.voice=stemme;
 
   snakkMedPause(tale);
 }
