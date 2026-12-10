@@ -953,12 +953,174 @@ function visAutoLyd(){
 /* Teller som stoppar ei rekkje stavingar dersom noko anna blir sagt
    eller avbrote (cancel() blir rekna med for alle eksisterande kall). */
 let taleNr=0,taleTimer=null;
+
+/* =====================================================
+   LYDFILER – ferdig innspelt, god norsk stemme (mappa «lyd»)
+   Appen brukar fila når ho finst, og elles stemma i eininga.
+   Filnamn = kontrollsum av teksten, så feil tekst aldri får feil lyd.
+   ===================================================== */
+const LYD_MAPPE="lyd/";
+let lydListe=null;
+const PRIS=["Bra!","Supert!","Flott!","Veldig bra!","Bra jobba!"];
+
+function lydNokkel(tekst){
+  const t=String(tekst).normalize("NFC").trim().toLocaleLowerCase("nb-NO");
+  let h1=0xdeadbeef,h2=0x41c6ce57;
+  for(let i=0;i<t.length;i++){
+    const c=t.charCodeAt(i);
+    h1=Math.imul(h1^c,2654435761);
+    h2=Math.imul(h2^c,1597334677);
+  }
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (h2>>>0).toString(16).padStart(8,"0")+(h1>>>0).toString(16).padStart(8,"0");
+}
+
+function lydFinst(tekst){
+  return !!(lydListe&&tekst&&lydListe.has(lydNokkel(tekst)));
+}
+
+/* Les lista over ferdige lydfiler (finst ho ikkje, brukar appen stemma i eininga) */
+(function(){
+  try{
+    const sk=document.createElement("script");
+    sk.src=LYD_MAPPE+"liste.js";
+    sk.onload=()=>{
+      if(Array.isArray(window.LYD_LISTE))lydListe=new Set(window.LYD_LISTE);
+    };
+    sk.onerror=()=>{};
+    document.head.appendChild(sk);
+  }catch(e){}
+})();
+
+const lydEl=new Audio();
+lydEl.preload="auto";
+try{
+  lydEl.preservesPitch=true;
+  lydEl.webkitPreservesPitch=true;
+  lydEl.mozPreservesPitch=true;
+}catch(e){}
+let lydAvbrutt=null;
+
+function stoppLyd(){
+  const a=lydAvbrutt;
+  lydAvbrutt=null;
+  try{lydEl.pause();}catch(e){}
+  lydEl.onended=lydEl.onerror=lydEl.ontimeupdate=lydEl.onplaying=null;
+  if(a)a();
+}
+
+/* Spel éi lydfil. val: start, slutt, feil (før start), bound (ordgrenser), tekst */
+function spillFil(tekst,rate,val){
+  val=val||{};
+  stoppLyd();
+
+  let starta=false,ferdig=false;
+  const rydd=()=>{
+    lydAvbrutt=null;
+    lydEl.onended=lydEl.onerror=lydEl.ontimeupdate=lydEl.onplaying=null;
+  };
+  const avslutt=ok=>{
+    if(ferdig)return;
+    ferdig=true;
+    rydd();
+    if(ok||starta){if(val.slutt)val.slutt();}
+    else if(val.feil)val.feil();
+  };
+  lydAvbrutt=()=>{
+    if(ferdig)return;
+    ferdig=true;
+    if(val.slutt)val.slutt();
+  };
+
+  /* Ordgrenser (omtrentleg) til markering mens teksten blir lesen */
+  let delar=[],totalt=0,sistOrd=-1;
+  if(val.bound&&val.tekst){
+    const re=/\S+/g;let m;
+    while((m=re.exec(val.tekst))){
+      delar.push({i:m.index,fra:totalt});
+      totalt+=m[0].length+1;
+    }
+  }
+  const grense=f=>{
+    if(!delar.length)return;
+    const pos=f*totalt;
+    let nr=0;
+    for(let k=0;k<delar.length;k++){if(delar[k].fra<=pos)nr=k;}
+    if(nr!==sistOrd){
+      sistOrd=nr;
+      val.bound({name:"word",charIndex:delar[nr].i});
+    }
+  };
+
+  lydEl.src=LYD_MAPPE+lydNokkel(tekst)+".mp3";
+  lydEl.defaultPlaybackRate=rate;
+  lydEl.playbackRate=rate;
+
+  lydEl.onplaying=()=>{
+    if(starta)return;
+    starta=true;
+    if(val.start)val.start();
+    grense(0);
+  };
+  lydEl.ontimeupdate=()=>{
+    if(lydEl.duration>0)grense(Math.min(.999,lydEl.currentTime/lydEl.duration));
+  };
+  lydEl.onended=()=>avslutt(true);
+  lydEl.onerror=()=>avslutt(false);
+
+  try{
+    const lofte=lydEl.play();
+    if(lofte&&lofte.catch)lofte.catch(e=>{
+      if(e&&e.name==="AbortError")return;
+      avslutt(false);
+    });
+  }catch(e){avslutt(false);}
+}
+
+/* Stopp alt som blir sagt (lydfil og stemma i eininga) */
+function stoppAlt(){
+  if("speechSynthesis" in window&&window.speechSynthesis){
+    window.speechSynthesis.cancel();
+  }else{
+    taleNr++;
+    clearTimeout(taleTimer);
+    stoppLyd();
+  }
+}
+
+/* Kort «Bra!» ved rett svar (kan slåast av med 🔕) */
+function spillPris(){
+  if(!autoLyd||!lydListe)return false;
+  const mulige=PRIS.filter(lydFinst);
+  if(!mulige.length)return false;
+  stoppAlt();
+  spillFil(mulige[Math.floor(Math.random()*mulige.length)],1,{});
+  return true;
+}
+
+/* Lås opp lyd på mobil ved første trykk (iPhone/iPad krev dette) */
+(function(){
+  const STILLE="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  let gjort=false;
+  document.addEventListener("pointerdown",()=>{
+    if(gjort)return;
+    gjort=true;
+    try{
+      if(lydEl.src)return;
+      lydEl.src=STILLE;
+      const l=lydEl.play();
+      if(l&&l.then)l.then(()=>{if(lydEl.src===STILLE)lydEl.pause();}).catch(()=>{});
+    }catch(e){}
+  },{capture:true,once:false});
+})();
 if("speechSynthesis" in window){
   try{
     const opprinneleg=window.speechSynthesis.cancel.bind(window.speechSynthesis);
     window.speechSynthesis.cancel=function(){
       taleNr++;
       clearTimeout(taleTimer);
+      stoppLyd();
       opprinneleg();
     };
   }catch(e){}
@@ -1011,6 +1173,7 @@ if("speechSynthesis" in window){
 /* FELLES FUNKSJON FOR TALE */
 function lagTale(tekst){
   const tale=new SpeechSynthesisUtterance(tekst);
+  tale.__tekst=tekst;
 
   tale.lang="nb-NO";
   tale.pitch=1.12;
@@ -1023,7 +1186,7 @@ function lagTale(tekst){
 }
 
 /* START TALE MED KORT PAUSE */
-function snakkMedPause(tale){
+function snakkTts(tale){
   if(!("speechSynthesis" in window))return;
 
   window.speechSynthesis.cancel();
@@ -1033,10 +1196,60 @@ function snakkMedPause(tale){
   },150);
 }
 
+/* Bruker ferdig lydfil når ho finst, elles stemma i eininga */
+function snakkMedPause(tale){
+  const t=tale.__tekst;
+  const rate=tale.rate||1;
+
+  if(t&&rate>=.5&&lydFinst(t)){
+    stoppAlt();
+    spillFil(t,rate,{
+      tekst:t,
+      bound:tale.onboundary,
+      start:()=>{if(tale.onstart)tale.onstart();},
+      slutt:()=>{if(tale.onend)tale.onend();},
+      feil:()=>snakkTts(tale)
+    });
+    return;
+  }
+
+  snakkTts(tale);
+}
+
 /* LES STAVINGAR EIN OG EIN, DEIRETTER HEILE ORDET */
 function snakkStavingar(deler,heleOrdet,val){
   if(!("speechSynthesis" in window))return;
   val=val||{};
+
+  /* Ferdige lydfiler: alle stavingane og heile ordet må finnast */
+  const fartFil=val.rate||.8;
+  if(fartFil>=.5){
+    const nok=deler.length>1
+      ?deler.map(d=>d+"@"+heleOrdet).concat([heleOrdet])
+      :[heleOrdet];
+    if(nok.every(lydFinst)){
+      stoppAlt();
+      const mittFil=taleNr;
+      let k=0;
+      const nesteFil=()=>{
+        if(mittFil!==taleNr||k>=nok.length){
+          if(val.ferdig)val.ferdig();
+          return;
+        }
+        const sistFil=k===nok.length-1;
+        const forste=k===0;
+        const t=nok[k];
+        k++;
+        spillFil(t,fartFil,{
+          start:forste?val.start:null,
+          slutt:()=>setTimeout(nesteFil,sistFil?0:250),
+          feil:()=>setTimeout(nesteFil,0)
+        });
+      };
+      nesteFil();
+      return;
+    }
+  }
 
   window.speechSynthesis.cancel();
   const mitt=taleNr;
@@ -1428,6 +1641,7 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
       poeng++;
       tilbakemeldingElement.textContent="👏 Riktig!";
       tilbakemeldingElement.style.color="#23823b";
+      spillPris();
       poengElement.textContent="⭐ "+poeng;
       nesteKnapp.hidden=false;
 
@@ -1704,6 +1918,7 @@ function sjekkDiktatSvar(){
 
     diktatTilbakemelding.textContent="👏 Riktig!";
     diktatTilbakemelding.style.color="#23823b";
+    spillPris();
 
     diktatSvar.disabled=true;
     sjekkDiktat.hidden=true;
@@ -2042,6 +2257,12 @@ function sjFlytt(id,plassNr){
     if(lagd){
       const tale=lagTale(lagd.tekst);
       tale.rate=.8;
+      /* Rette stavingar har eiga lydfil saman med ordet (same stemme) */
+      const ordetNo=sjListe[sjIndeks];
+      if(ordetNo&&lagd.id<ordetNo.deler.length){
+        const kn=lagd.tekst+"@"+sjOrdet(ordetNo);
+        if(lydFinst(kn))tale.__tekst=kn;
+      }
       snakkMedPause(tale);
     }
   }
@@ -2505,7 +2726,40 @@ const SE_NIVA1=[
   "Pappa kjøper brød","Jeg trenger hjelp","Eplet er rødt","Bilen er stor",
   "Hunden er liten","Jeg er glad","Hun er trøtt","Vi bor i et hus",
   "Jeg vil ha melk","Søsteren min heter Kari","Huset har tre soverom",
-  "Katten sover på sofaen","Vi har to barn","Læreren heter Per","Jeg lærer norsk"
+  "Katten sover på sofaen","Vi har to barn","Læreren heter Per","Jeg lærer norsk",
+  /* Familie */
+  "Jeg er student","Hun er læreren min","Han er faren min","Hun er moren min",
+  "Jeg har en bror","Vi er en familie","Bestemor bor her","Mannen min heter Ali",
+  "Jeg har to barn",
+  /* Språk og hjelp */
+  "Jeg snakker norsk","Jeg forstår ikke","Takk for maten","Takk for hjelpen",
+  /* Mat */
+  "Jeg spiser brød","Jeg liker ost","Barna drikker melk","Vi drikker te",
+  "Hun lager suppe","Han spiser en banan","Jeg kjøper tomater","Eplene er gode",
+  "Suppen er varm","Kaffen er varm","Jeg spiser frokost","Vi spiser lunsj",
+  "Jeg kjøper melk","Brødet koster ti kroner",
+  /* Hus */
+  "Huset er stort","Stuen er liten","Jeg sover på soverommet",
+  "Vi spiser på kjøkkenet","Bordet er rundt","Lampen står på bordet",
+  "Boka ligger på bordet",
+  /* Skole */
+  "Læreren er snill","Jeg har en blyant","Jeg skriver et ord","Vi leser en tekst",
+  "Eleven har en bok",
+  /* Helse */
+  "Hun har feber","Jeg er syk","Jeg trenger en lege",
+  /* Vær */
+  "Det regner i dag","Det er kaldt ute","Det er varmt ute",
+  /* Reise og klær */
+  "Jeg tar bussen","Bussen er sen","Jeg sykler til skolen","Vi reiser med tog",
+  "Jakka er blå","Buksen er for stor","Jeg trenger nye sko",
+  /* Tid og fritid */
+  "Klokka er åtte","I dag er det mandag","Jeg liker å svømme","Hun liker å lese",
+  "Han spiller fotball","Jeg liker musikk","Vi går en tur",
+  /* Spørsmål (med spørsmålsteikn) */
+  "Hva heter du?","Hvor bor du?","Hvor kommer du fra?","Hvordan har du det?",
+  "Hva er klokka?","Har du barn?","Liker du kaffe?","Snakker du norsk?",
+  "Hva koster brødet?","Hvor er toalettet?","Hvor er bussen?","Hva liker du?",
+  "Kan du hjelpe meg?","Hva gjør du?"
 ];
 
 /* Nivå ⭐⭐: lengre setningar (5–6 ord) + [setning, ekstra ord].
@@ -2513,43 +2767,72 @@ const SE_NIVA1=[
    ord i setninga og gi ei anna rett setning. */
 const SE_NIVA2=[
   ["Jeg bor i en leilighet","av"],
-  ["Han drikker kaffe med melk","på"],
+  ["Han drikker kaffe med melk","og"],
   ["Jeg har en liten katt","to"],
-  ["Mamma kjøper brød i butikken","med"],
+  ["Mamma kjøper brød i butikken","av"],
   ["Pappa lager middag til oss","ut"],
-  ["Jeg vil ha en kopp kaffe","og"],
+  ["Jeg vil ha en kopp kaffe","av"],
   ["Hun har vondt i hodet","av"],
-  ["Jeg tar bussen til jobben","med"],
-  ["Vi har en stor stue","og"],
+  ["Jeg tar bussen til jobben","og"],
+  ["Vi har en stor stue","av"],
   ["Læreren skriver et ord på tavlen","i"],
-  ["Jeg har en mobil i vesken","med"],
+  ["Jeg har en mobil i vesken","av"],
   ["Bananen er en gul frukt","på"],
-  ["Jeg ser en fugl i treet","med"],
-  ["Datteren min er syv år","og"],
-  ["Jeg vil kjøpe en ny jakke","til"],
-  ["Han har en rød lue","på"],
-  ["Jeg liker å lese bøker","ikke"],
-  ["Jeg trenger en ny sykkel","og"],
-  ["Hun jobber på et sykehus","og"],
-  ["Det er fire elever i klassen","og"],
-  ["Jeg kommer fra et annet land","og"]
+  ["Jeg ser en fugl i treet","av"],
+  ["Datteren min er syv år","av"],
+  ["Jeg vil kjøpe en ny jakke","av"],
+  ["Han har en rød lue","av"],
+  ["Jeg liker å lese bøker","til"],
+  ["Jeg trenger en ny sykkel","av"],
+  ["Hun jobber på et sykehus","av"],
+  ["Det er fire elever i klassen","av"],
+  ["Jeg kommer fra et annet land","av"],
+  ["Jeg spiser frokost klokka sju","og"],
+  ["Jeg står opp klokka sju","ut"],
+  ["Vi spiser lunsj klokka tolv","og"],
+  ["Jeg har vondt i magen","til"],
+  ["Han har vondt i ryggen","til"],
+  ["Jeg tar bussen til skolen","og"],
+  ["Vi reiser med tog til Oslo","av"],
+  ["Mannen min jobber på sykehuset","og"],
+  ["Pappa leser en bok i sofaen","til"],
+  ["Katten ligger i sengen min","av"],
+  ["Vi kjøper brød i butikken","ut"],
+  ["Jeg liker å spise frukt","til"],
+  ["Hun liker å drikke te","og"],
+  ["Han spiller fotball med vennene sine","av"],
+  ["Det regner mye i dag","til"],
+  ["Klokka er ti over åtte","og"],
+  ["Hun har en blå jakke","av"],
+  ["Jeg trenger et glass vann","ut"],
+  ["Barna spiser frokost på skolen","og"],
+  ["Jeg bor sammen med familien min","av"],
+  ["Hun kjøper en ny veske","og"],
+  ["Jeg vasker hendene før maten","til"],
+  ["Vi går en tur i parken","og"],
+  ["Mamma lager middag til barna","på"],
+  ["Jeg trenger hjelp med norsk","ut"]
 ];
 
 let seNivaa=1,seListe=[],seIndeks=0,seStjerner=0;
 let seBrikker=[],sePlassar=[],seFerdig=false,seForsok=0;
 
-function seLagListe(nivaa){
-  const kjelde=nivaa===2?SE_NIVA2:SE_NIVA1;
-  return sjStokk(kjelde).map(x=>{
-    const medEkstra=Array.isArray(x);
-    return{
-      ord:(medEkstra?x[0]:x).split(" "),
-      ekstra:medEkstra?x[1]:null
-    };
-  });
+/* «Hva heter du?» gir ?-teikn, elles punktum */
+function seTolk(tekst,ekstra){
+  const m=tekst.match(/[.?!]$/);
+  return{
+    ord:(m?tekst.slice(0,-1):tekst).split(" "),
+    punkt:m?m[0]:".",
+    ekstra:ekstra||null
+  };
 }
 
-function seSetning(o){return o.ord.join(" ")+"."}
+function seLagListe(nivaa){
+  const kjelde=nivaa===2?SE_NIVA2:SE_NIVA1;
+  return sjStokk(kjelde).map(x=>Array.isArray(x)?seTolk(x[0],x[1]):seTolk(x));
+}
+
+function seSetning(o){return o.ord.join(" ")+(o.punkt||".")}
 
 function seMeld(tekst,farge){
   seTilbakemeldingEl.textContent=tekst;
@@ -2654,7 +2937,7 @@ function seTegn(){
 
       const punktum=document.createElement("span");
       punktum.className="sePunktum";
-      punktum.textContent=".";
+      punktum.textContent=(seListe[seIndeks]&&seListe[seIndeks].punkt)||".";
       punktum.setAttribute("aria-hidden","true");
       siste.appendChild(punktum);
 
@@ -2886,6 +3169,37 @@ seNivaaBytt.addEventListener("click",seVisValg);
 document.querySelectorAll(".seNivaaKnapp").forEach(knapp=>{
   knapp.addEventListener("click",()=>seStartNivaa(Number(knapp.dataset.niva)));
 });
+
+/* =====================================================
+   OVERSIKT TIL LYDGENERATOREN: alle tekstar som kan få lydfil
+   ===================================================== */
+const DIKTAT_SNAKK={"tv":"TV","t-skjorte":"T-skjorte"};
+window.__lydOversikt=function(){
+  const ut=[],sett=new Set();
+  function leggTil(tekst,gruppe,prio,snakk){
+    const k=lydNokkel(tekst);
+    if(sett.has(k))return;
+    sett.add(k);
+    ut.push({k,t:snakk||tekst,g:gruppe||k,p:prio});
+  }
+  PRIS.forEach(t=>leggTil(t,null,1));
+  HV_ORD.forEach(w=>leggTil(w,null,2));
+  unikeDiktatOrd.filter(o=>DIKTAT_LETT.has(o)).forEach(o=>leggTil(o,null,2,DIKTAT_SNAKK[o]));
+  SE_NIVA1.concat(SE_NIVA2.map(x=>x[0])).forEach(t=>leggTil(seSetning(seTolk(t)),null,3));
+  unikeDiktatOrd.filter(o=>!DIKTAT_LETT.has(o)).forEach(o=>leggTil(o,null,4,DIKTAT_SNAKK[o]));
+  const oppg=(typeof oppgaver!=="undefined")?oppgaver:[];
+  oppg.forEach(op=>leggTil(op.tekst,null,5));
+  SJ_NIVAAR.flat().forEach(w=>{
+    const d=w.split("-"),ord=d.join("");
+    d.forEach(st=>leggTil(st+"@"+ord,lydNokkel(ord),6,st));
+  });
+  SJ_ALLE.forEach(st=>leggTil(st,null,6));
+  oppg.forEach(op=>(op.tekst.match(/\S+/g)||[]).forEach(del=>{
+    const o=del.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"");
+    if(o)leggTil(o,null,7);
+  }));
+  return ut;
+};
 
 /* =====================================================
    NAVIGASJON: FRAMSIDE ↔ MODULAR
