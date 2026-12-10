@@ -375,7 +375,8 @@ button:focus-visible,input:focus-visible{
 #hvPanel,#sePanel{text-align:center;padding:10px 5px 0}
 #hvPanel[hidden],#sePanel[hidden],#hvValg[hidden],#hvSpel[hidden],
 #seValg[hidden],#seSpel[hidden],#hvNivaaBytt[hidden],#seNivaaBytt[hidden]{display:none}
-#hvNivaaBytt,#seNivaaBytt{
+#dkNivaaBytt[hidden]{display:none}
+#dkNivaaBytt,#hvNivaaBytt,#seNivaaBytt{
   min-width:44px;height:44px;padding:0 12px;font-size:18px;
   background:var(--knapp);color:var(--tekst);
   border:1px solid var(--grense);border-radius:10px;
@@ -658,8 +659,10 @@ button:focus-visible,input:focus-visible{
 
   <div id="moduslinje" class="moduslinje" hidden>
     <button id="hjemknapp" type="button"
-            aria-label="Til framsida" title="Til framsida">🏠</button>
+            aria-label="Til forsiden" title="Til forsiden">🏠</button>
     <button id="sjNivaaBytt" type="button" hidden
+            aria-label="Bytt nivå" title="Bytt nivå">⭐</button>
+    <button id="dkNivaaBytt" type="button" hidden
             aria-label="Bytt nivå" title="Bytt nivå">⭐</button>
     <button id="hvNivaaBytt" type="button" hidden
             aria-label="Bytt nivå" title="Bytt nivå">⭐</button>
@@ -671,7 +674,6 @@ button:focus-visible,input:focus-visible{
 
   <!-- FRAMSIDE -->
   <div id="framside">
-    <h1>Finn og les</h1>
     <div class="valgrutenett">
       <button class="valgknapp" type="button" data-side="les">
         <span class="valgikon" aria-hidden="true">📖</span>
@@ -683,11 +685,11 @@ button:focus-visible,input:focus-visible{
       </button>
       <button class="valgknapp" type="button" data-side="hoyr">
         <span class="valgikon" aria-hidden="true">👂</span>
-        <span>Høyr og velg</span>
+        <span>Hør og velg</span>
       </button>
       <button class="valgknapp" type="button" data-side="setning">
         <span class="valgikon" aria-hidden="true">💬</span>
-        <span>Sett saman setning</span>
+        <span>Sett sammen setning</span>
       </button>
       <button class="valgknapp" type="button" data-side="diktat">
         <span class="valgikon" aria-hidden="true">✏️</span>
@@ -703,19 +705,19 @@ button:focus-visible,input:focus-visible{
       <button id="leseknapp" class="ikonknapp" type="button"
               aria-label="Les teksten" title="Les teksten">🔊</button>
       <button id="stavknapp" class="ikonknapp" type="button"
-              aria-label="Vis stavingar" title="Vis stavingar">✂️</button>
+              aria-label="Vis stavelser" title="Vis stavelser">✂️</button>
     </div>
 
     <div class="sporsmal-rad">
       <h2 id="sporsmal"></h2>
       <button id="sporsmalStavknapp" type="button"
-              aria-label="Vis stavingar" title="Vis stavingar">✂️</button>
+              aria-label="Vis stavelser" title="Vis stavelser">✂️</button>
     </div>
 
     <div id="alternativer"></div>
     <div id="tilbakemelding" aria-live="polite"></div>
     <button id="neste" type="button" hidden
-            aria-label="Neste oppgåve" title="Neste oppgåve">→</button>
+            aria-label="Neste oppgave" title="Neste oppgave">→</button>
 
     <div class="bunninfo">
       <div id="poeng">⭐ 0</div>
@@ -768,7 +770,7 @@ button:focus-visible,input:focus-visible{
         <button class="valgknapp sjNivaaKnapp" type="button" data-niva="1"
                 aria-label="Lett" title="Lett">⭐</button>
         <button class="valgknapp sjNivaaKnapp" type="button" data-niva="2"
-                aria-label="Vanskeleg" title="Vanskeleg">⭐⭐</button>
+                aria-label="Vanskelig" title="Vanskelig">⭐⭐</button>
       </div>
     </div>
 
@@ -777,13 +779,13 @@ button:focus-visible,input:focus-visible{
         <div id="sjMal"></div>
         <div class="sjLydRad">
           <button id="sjLyd" class="ikonknapp" type="button"
-                  aria-label="Høyr ordet" title="Høyr ordet">🔊</button>
+                  aria-label="Hør ordet" title="Hør ordet">🔊</button>
           <button id="sjLydStav" class="ikonknapp" type="button"
-                  aria-label="Høyr stavingane" title="Høyr stavingane">👏</button>
+                  aria-label="Hør stavelsene" title="Hør stavelsene">👏</button>
         </div>
       </div>
 
-      <div id="sjPlassar" aria-label="Plassar for stavingane"></div>
+      <div id="sjPlassar" aria-label="Plasser for stavelsene"></div>
       <div id="sjBrikker" aria-label="Brikkesamling"></div>
 
       <div id="sjTilbakemelding" aria-live="polite"></div>
@@ -809,14 +811,14 @@ button:focus-visible,input:focus-visible{
         <button class="valgknapp hvNivaaKnapp" type="button" data-niva="1"
                 aria-label="Lett" title="Lett">⭐</button>
         <button class="valgknapp hvNivaaKnapp" type="button" data-niva="2"
-                aria-label="Vanskeleg" title="Vanskeleg">⭐⭐</button>
+                aria-label="Vanskelig" title="Vanskelig">⭐⭐</button>
       </div>
     </div>
 
     <div id="hvSpel" hidden>
       <div class="sjLydRad">
         <button id="hvLyd" class="ikonknapp" type="button"
-                aria-label="Høyr ordet" title="Høyr ordet">🔊</button>
+                aria-label="Hør ordet" title="Hør ordet">🔊</button>
       </div>
 
       <div id="hvKort"></div>
@@ -839,17 +841,17 @@ button:focus-visible,input:focus-visible{
         <button class="valgknapp seNivaaKnapp" type="button" data-niva="1"
                 aria-label="Lett" title="Lett">⭐</button>
         <button class="valgknapp seNivaaKnapp" type="button" data-niva="2"
-                aria-label="Vanskeleg" title="Vanskeleg">⭐⭐</button>
+                aria-label="Vanskelig" title="Vanskelig">⭐⭐</button>
       </div>
     </div>
 
     <div id="seSpel" hidden>
       <div class="sjLydRad">
         <button id="seLyd" class="ikonknapp" type="button"
-                aria-label="Høyr setninga" title="Høyr setninga">🔊</button>
+                aria-label="Hør setningen" title="Hør setningen">🔊</button>
       </div>
 
-      <div id="sePlassar" aria-label="Plassar for orda"></div>
+      <div id="sePlassar" aria-label="Plasser for ordene"></div>
       <div id="seBrikker" aria-label="Ordsamling"></div>
 
       <div id="seTilbakemelding" aria-live="polite"></div>
@@ -1228,7 +1230,7 @@ function delTekstIStavingar(tekst){
 /* LES OPPGÅVER */
 if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0){
 
-  leseinnhold.innerHTML='<p style="text-align:center;color:#b00020">Oppgåvene kunne ikkje lastast. Kontroller oppgaver.js.</p>';
+  leseinnhold.innerHTML='<p style="text-align:center;color:#b00020">Oppgavene kunne ikke lastes. Kontroller oppgaver.js.</p>';
 
 }else{
 
@@ -1393,7 +1395,7 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
 
   function lesTekst(){
     if(!("speechSynthesis"in window)){
-      tilbakemeldingElement.textContent="Nettlesaren støttar ikkje høgtlesing.";
+      tilbakemeldingElement.textContent="Nettleseren støtter ikke høytlesing.";
       return;
     }
 
@@ -1442,7 +1444,7 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
     visStavingar=!visStavingar;
     visTekst();
 
-    stavknapp.title=visStavingar?"Skjul stavingar":"Vis stavingar";
+    stavknapp.title=visStavingar?"Skjul stavelser":"Vis stavelser";
     stavknapp.setAttribute("aria-label",stavknapp.title);
   });
 
@@ -1566,12 +1568,20 @@ const diktatOrd=[
 
 ];
 
+const DIKTAT_LETT=new Set(["barn","bil","dag","far","mor","mat","ord","sol","snø","vind","tre","hav","elv","bro","hus","bad","rom","gang","hage","stue","bord","stol","sofa","seng","pute","dyne","glass","kopp","gryte","panne","brød","smør","ost","melk","vann","kaffe","te","egg","fisk","ris","pasta","suppe","salt","mel","buss","tog","båt","fly","bank","park","mamma","pappa","bror","søster","venn","uke","natt","år","eple","pære","banan","lime","mango","plomme","kål","salat","mais","løk","sopp","bukse","sko","lue","veske","sokker","hånd","fot","arm","nese","munn","øre","mage","hals","hår","syk","frisk","glad","god","liten","stor","lang","gammel","ikke","inn","ut","over","under","kveld","morgen","lampe","klokke","bilde","speil","skap","vask","flaske","pose","mobil","radio","telefon","mandag","lørdag","søndag","sommer","vinter","høst","vår","regn"]);
+
 /* Fjern eventuelle duplikater automatisk */
 const unikeDiktatOrd=[...new Set(
   diktatOrd.map(ord=>ord.normalize("NFC").toLocaleLowerCase("nb-NO"))
 )];
 
 let diktatListe=[],diktatIndeks=0,diktatFeil=0,diktatFerdig=false;
+let dkNivaa=hentVal("dkNivaa")==="2"?2:1;
+const dkNivaaBytt=document.getElementById("dkNivaaBytt");
+function dkOppdaterKnapp(){
+  dkNivaaBytt.textContent=dkNivaa===2?"⭐⭐":"⭐";
+  dkNivaaBytt.title=dkNivaa===2?"Vanskelig":"Lett";
+}
 
 /* DIKTAT-ELEMENTER */
 const diktatSvar=document.getElementById("diktatSvar");
@@ -1587,8 +1597,11 @@ const fartSlider=document.getElementById("fartSlider");
 function startDiktat(){
   window.speechSynthesis?.cancel();
 
-  diktatListe=[...unikeDiktatOrd].sort(()=>Math.random()-.5);
+  const kjelde=unikeDiktatOrd.filter(o=>dkNivaa===1?DIKTAT_LETT.has(o):!DIKTAT_LETT.has(o));
+  diktatListe=kjelde.sort(()=>Math.random()-.5);
   diktatIndeks=0;
+  dkOppdaterKnapp();
+  dkNivaaBytt.hidden=false;
 
   visDiktatOrd();
 }
@@ -1686,6 +1699,11 @@ function gåTilNesteDiktatOrd(){
 }
 
 /* DIKTATKNAPPER */
+dkNivaaBytt.addEventListener("click",()=>{
+  dkNivaa=dkNivaa===1?2:1;
+  lagreVal("dkNivaa",dkNivaa);
+  startDiktat();
+});
 spillOrd.addEventListener("click",lesDiktatOrd);
 sjekkDiktat.addEventListener("click",sjekkDiktatSvar);
 nesteOrd.addEventListener("click",gåTilNesteDiktatOrd);
@@ -1851,7 +1869,7 @@ function sjStartNivaa(nivaa){
 
   sjNivaaBytt.hidden=false;
   sjNivaaBytt.textContent=nivaa===2?"⭐⭐":"⭐";
-  sjNivaaBytt.title=nivaa===2?"Vanskeleg":"Lett";
+  sjNivaaBytt.title=nivaa===2?"Vanskelig":"Lett";
   sjNivaaBytt.setAttribute("aria-label","Bytt nivå");
   lagreVal("sjNivaa",nivaa);
 
@@ -2303,7 +2321,7 @@ function hvStartNivaa(nivaa){
 
   hvNivaaBytt.hidden=false;
   hvNivaaBytt.textContent=nivaa===2?"⭐⭐":"⭐";
-  hvNivaaBytt.title=nivaa===2?"Vanskeleg":"Lett";
+  hvNivaaBytt.title=nivaa===2?"Vanskelig":"Lett";
   lagreVal("hvNivaa",nivaa);
 
   hvListe=sjStokk(HV_ORD);
@@ -2505,7 +2523,7 @@ function seStartNivaa(nivaa){
 
   seNivaaBytt.hidden=false;
   seNivaaBytt.textContent=nivaa===2?"⭐⭐":"⭐";
-  seNivaaBytt.title=nivaa===2?"Vanskeleg":"Lett";
+  seNivaaBytt.title=nivaa===2?"Vanskelig":"Lett";
   lagreVal("seNivaa",nivaa);
 
   seListe=seLagListe(nivaa);
@@ -2837,6 +2855,7 @@ function visSide(navn){
   sjNivaaBytt.hidden=true;
   hvNivaaBytt.hidden=true;
   seNivaaBytt.hidden=true;
+  dkNivaaBytt.hidden=true;
   autoLydKnapp.hidden=!["diktat","stavelse","hoyr","setning"].includes(navn);
 
   if(navn==="diktat")startDiktat();
