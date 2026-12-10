@@ -20,7 +20,7 @@ const nyeOppgaver = [
   {tekst:"Olav lager senga si hver morgen. Etterpå åpner han vinduet.",sporsmal:"Hva gjør Olav først?",alternativer:["Han lager senga","Han spiser frokost","Han går ut"],riktig:0},
   {tekst:"Thea har en blå kopp. Hun drikker vann fra koppen.",sporsmal:"Hva drikker Thea?",alternativer:["Melk","Kaffe","Vann"],riktig:2},
   {tekst:"Eirik har tre stoler rundt bordet. En stol er rød.",sporsmal:"Hvor mange stoler er det?",alternativer:["To","Tre","Fire"],riktig:1},
-  {tekst:"Hanne legger et teppe på gulvet. Teppe er mykt.",sporsmal:"Hvor legger Hanne teppet?",alternativer:["På gulvet","På bordet","I skapet"],riktig:0},
+  {tekst:"Hanne legger et teppe på gulvet. Teppet er mykt.",sporsmal:"Hvor legger Hanne teppet?",alternativer:["På gulvet","På bordet","I skapet"],riktig:0},
 
   // Mat og drikke
   {tekst:"Noah spiser et eple til frokost. Han drikker også melk.",sporsmal:"Hva spiser Noah?",alternativer:["En banan","Et eple","En appelsin"],riktig:1},
@@ -109,7 +109,7 @@ const nyeOppgaver = [
   {tekst:"Siri går i skogen. Hun ser mange høye trær.",sporsmal:"Hvor går Siri?",alternativer:["På stranden","I skogen","På torget"],riktig:1},
   {tekst:"Det er kaldt om vinteren. Amir bruker en varm jakke.",sporsmal:"Når er det kaldt?",alternativer:["Om vinteren","Om sommeren","Om våren"],riktig:0},
   {tekst:"Blomstene vokser i hagen. De er rosa og hvite.",sporsmal:"Hvilke farger har blomstene?",alternativer:["Røde og blå","Gule og grønne","Rosa og hvite"],riktig:2},
-  {tekst:"Mikkel går langs stranden. Han finner en stor stein.",sporsmal:"Hva finner Mikkel?",alternativer:["En skjell","En stor stein","En flaske"],riktig:1},
+  {tekst:"Mikkel går langs stranden. Han finner en stor stein.",sporsmal:"Hva finner Mikkel?",alternativer:["Et skjell","En stor stein","En flaske"],riktig:1},
   {tekst:"Det er varmt i dag. Barna leker med vann i hagen.",sporsmal:"Hva leker barna med?",alternativer:["Vann","Sand","Snø"],riktig:0},
   {tekst:"Månen er stor på himmelen. Det er natt.",sporsmal:"Når ser vi månen?",alternativer:["Om morgenen","Midt på dagen","Om natten"],riktig:2},
   {tekst:"En hund løper på gresset. Den har en pinne i munnen.",sporsmal:"Hva har hunden i munnen?",alternativer:["En ball","En pinne","En sko"],riktig:1},
@@ -153,7 +153,7 @@ const nyeOppgaver = [
 
   // Enkle ting og praktiske situasjoner
   {tekst:"Lena finner en nøkkel under matta. Hun åpner døra med nøkkelen.",sporsmal:"Hvor finner Lena nøkkelen?",alternativer:["Under matta","På bordet","I veska"],riktig:0},
-  {tekst:"Marius kjøper en ny kopp. Koppen er hvit med blå prikker.",sporsmal:"Hvilken farge har koppene?",alternativer:["Grønn","Rød","Hvit med blå prikker"],riktig:2},
+  {tekst:"Marius kjøper en ny kopp. Koppen er hvit med blå prikker.",sporsmal:"Hvilken farge har koppen?",alternativer:["Grønn","Rød","Hvit med blå prikker"],riktig:2},
   {tekst:"Rita legger telefonen på nattbordet. Så går hun og legger seg.",sporsmal:"Hvor legger Rita telefonen?",alternativer:["I veska","På nattbordet","På kjøkkenet"],riktig:1},
   {tekst:"Kjetil finner en femkroning på gulvet. Han legger den i lomma.",sporsmal:"Hva finner Kjetil?",alternativer:["En femkroning","En nøkkel","En knapp"],riktig:0},
   {tekst:"Sofie kjøper en konvolutt på butikken. Hun skal sende et kort.",sporsmal:"Hva kjøper Sofie?",alternativer:["Et frimerke","En avis","En konvolutt"],riktig:2},
