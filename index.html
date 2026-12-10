@@ -60,9 +60,12 @@ button{
   font:inherit;cursor:pointer;border:0;border-radius:10px;
   padding:12px 16px;touch-action:manipulation;
 }
+button:focus-visible,input:focus-visible{
+  outline:3px solid var(--farge);outline-offset:2px;
+}
 
 .ikonknapp{
-  width:46px;height:46px;padding:0;display:inline-flex;
+  width:52px;height:52px;padding:0;display:inline-flex;
   align-items:center;justify-content:center;font-size:23px;
   background:var(--knapp);color:var(--tekst);
   border:1px solid var(--grense);border-radius:9px;
@@ -78,7 +81,7 @@ button{
 
 .moduslinje{
   display:flex;justify-content:flex-start;align-items:center;
-  min-height:25px;margin:0 25px 10px 0;
+  gap:10px;min-height:25px;margin:0 25px 10px 0;
 }
 .moduslinje[hidden]{display:none}
 
@@ -133,7 +136,7 @@ button{
 #sporsmal{font-size:23px;line-height:1.3;margin:0}
 
 #sporsmalStavknapp{
-  width:34px;height:34px;min-width:34px;padding:0;font-size:17px;
+  width:44px;height:44px;min-width:44px;padding:0;font-size:20px;
   background:var(--knapp);color:var(--tekst);
   border:1px solid var(--grense);
 }
@@ -155,7 +158,7 @@ button{
 
 #neste{
   display:block;width:100%;background:var(--farge);color:white;
-  font-size:20px;margin-top:10px;padding:12px;
+  font-size:30px;margin-top:10px;padding:8px;min-height:58px;
 }
 #neste:hover{background:var(--farge-hover)}
 
@@ -169,7 +172,7 @@ button{
 .framdrift{width:65px;height:5px;background:var(--knapp);border-radius:20px;overflow:hidden}
 #framdrift{height:100%;width:0;background:var(--farge);transition:width .25s}
 .slutt{text-align:center;padding:20px 5px}
-#startigjen{background:var(--farge);color:white;font-size:18px}
+#startigjen{background:var(--farge);color:white;font-size:30px;padding:8px 28px;min-height:58px}
 
 #snoflak{
   position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;
@@ -190,7 +193,7 @@ button{
   padding:5px 5px 0;
 }
 #diktatPanel h2{
-  font-size:25px;
+  font-size:34px;
   margin:4px 0 6px;
 }
 
@@ -310,19 +313,20 @@ button{
 }
 
 #diktatKontroller{
-  display:flex;flex-direction:column;gap:8px;
+  display:flex;flex-direction:row;justify-content:center;gap:14px;
   max-width:430px;margin:9px auto;
 }
 
 #diktatKontroller button{
-  background:var(--farge);color:white;font-size:17px;
-  padding:10px 14px;
+  background:var(--farge);color:white;font-size:30px;
+  min-width:96px;height:60px;padding:0 22px;border-radius:14px;
+  box-shadow:0 3px 0 #00000030;
 }
 #diktatKontroller button:disabled{opacity:.5;cursor:default}
 
 #diktatTilbakemelding{
-  min-height:24px;font-size:17px;
-  font-weight:400;margin:7px 0;
+  min-height:28px;font-size:22px;
+  font-weight:700;margin:7px 0;
 }
 
 #diktatStatus{
@@ -353,13 +357,43 @@ button{
   100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.15)}
 }
 
+/* LESEHJELP: trykk på eit ord for å høyre det */
+#tekst .ord{cursor:pointer}
+#tekst .ord:hover{background:#ffe58a66}
+
+/* AUTO-LYD-KNAPP */
+#autoLydKnapp{
+  width:44px;height:44px;padding:0;font-size:22px;margin-left:auto;
+  background:var(--knapp);color:var(--tekst);
+  border:1px solid var(--grense);border-radius:10px;
+}
+#autoLydKnapp[hidden]{display:none}
+
 /* STAVELSESJAKT (ny modul – alle namn startar med «sj») */
+.sjLydRad{display:flex;justify-content:center;gap:14px}
+#sjStjerner{
+  min-height:30px;font-size:22px;line-height:1.3;
+  margin-top:8px;word-break:break-all;
+}
+#sjNivaaBytt{
+  min-width:44px;height:44px;padding:0 12px;font-size:18px;
+  background:var(--knapp);color:var(--tekst);
+  border:1px solid var(--grense);border-radius:10px;
+}
+#sjNivaaBytt[hidden],#sjValg[hidden],#sjSpel[hidden]{display:none}
+#sjValg{padding:20px 0 10px}
+.sjNivaaKnapp{
+  justify-content:center;text-align:center;
+  font-size:clamp(38px,11vw,54px);padding:24px 20px;
+}
+.sjNivaaKnapp[data-niva="1"]{background:#b5e48c}
+.sjNivaaKnapp[data-niva="2"]{background:#ffd166}
 #sjPanel{text-align:center;padding:10px 5px 0}
 #sjPanel[hidden]{display:none}
 
 .sjMalRad{
-  display:flex;align-items:center;justify-content:center;
-  gap:12px;margin:6px 0 4px;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;margin:6px 0 6px;
 }
 #sjMal{
   font-size:clamp(34px,9vw,48px);font-weight:700;letter-spacing:3px;
@@ -435,12 +469,12 @@ button{
   .sporsmal-rad{margin:8px 0}
   .svar{padding:10px 12px;font-size:18px}
   #tilbakemelding{margin:6px 0;min-height:21px}
-  #neste{font-size:19px;padding:10px}
+  #neste{font-size:28px;padding:8px}
   #poeng{font-size:20px}
   .framdrift{width:55px}
 
   #diktatPanel{padding:3px 2px 0}
-  #diktatPanel h2{font-size:23px;margin:2px 0 5px}
+  #diktatPanel h2{font-size:30px;margin:2px 0 5px}
 
   #diktatPanel .lydOgFart{
     gap:2px;
@@ -522,6 +556,10 @@ button{
   <div id="moduslinje" class="moduslinje" hidden>
     <button id="hjemknapp" type="button"
             aria-label="Til framsida" title="Til framsida">🏠</button>
+    <button id="sjNivaaBytt" type="button" hidden
+            aria-label="Bytt nivå" title="Bytt nivå">⭐</button>
+    <button id="autoLydKnapp" type="button" hidden
+            aria-label="Automatisk opplesing" title="Automatisk opplesing">🔔</button>
   </div>
 
   <!-- FRAMSIDE -->
@@ -561,10 +599,11 @@ button{
 
     <div id="alternativer"></div>
     <div id="tilbakemelding" aria-live="polite"></div>
-    <button id="neste" type="button" hidden>Neste oppgåve →</button>
+    <button id="neste" type="button" hidden
+            aria-label="Neste oppgåve" title="Neste oppgåve">→</button>
 
     <div class="bunninfo">
-      <div id="poeng">Poeng: 0</div>
+      <div id="poeng">⭐ 0</div>
       <div class="framdrift-info">
         <span id="status"></span>
         <div class="framdrift"><div id="framdrift"></div></div>
@@ -574,8 +613,6 @@ button{
 
   <!-- DIKTATDEL -->
   <div id="diktatPanel" hidden>
-    <h2>Diktat</h2>
-
     <div class="lydOgFart">
       <button class="lydknapp" id="spillOrd" type="button"
               aria-label="Spill av ordet">🔊</button>
@@ -591,15 +628,17 @@ button{
     </div>
 
     <input id="diktatSvar" type="text"
-           placeholder="Skriv ordet her"
+           aria-label="Skriv ordet her"
            autocomplete="off" autocapitalize="none"
            spellcheck="false">
 
     <div id="diktatTilbakemelding" aria-live="polite"></div>
 
     <div id="diktatKontroller">
-      <button id="sjekkDiktat" type="button">Sjekk svaret</button>
-      <button id="nesteOrd" type="button" hidden>Neste ord →</button>
+      <button id="sjekkDiktat" type="button"
+              aria-label="Sjekk svaret" title="Sjekk svaret">✔</button>
+      <button id="nesteOrd" type="button" hidden
+              aria-label="Neste ord" title="Neste ord">→</button>
     </div>
 
     <p id="diktatStatus"></p>
@@ -607,27 +646,45 @@ button{
 
   <!-- STAVELSESJAKT -->
   <div id="sjPanel" hidden>
-    <div class="sjMalRad">
-      <div id="sjMal"></div>
-      <button id="sjLyd" class="ikonknapp" type="button"
-              aria-label="Høyr ordet" title="Høyr ordet">🔊</button>
+
+    <!-- Val av nivå: berre symbol, ingen tekst -->
+    <div id="sjValg" hidden>
+      <div class="valgliste">
+        <button class="valgknapp sjNivaaKnapp" type="button" data-niva="1"
+                aria-label="Lett" title="Lett">⭐</button>
+        <button class="valgknapp sjNivaaKnapp" type="button" data-niva="2"
+                aria-label="Vanskeleg" title="Vanskeleg">⭐⭐</button>
+      </div>
     </div>
 
-    <div id="sjPlassar" aria-label="Plassar for stavingane"></div>
-    <div id="sjBrikker" aria-label="Brikkesamling"></div>
+    <div id="sjSpel" hidden>
+      <div class="sjMalRad">
+        <div id="sjMal"></div>
+        <div class="sjLydRad">
+          <button id="sjLyd" class="ikonknapp" type="button"
+                  aria-label="Høyr ordet" title="Høyr ordet">🔊</button>
+          <button id="sjLydStav" class="ikonknapp" type="button"
+                  aria-label="Høyr stavingane" title="Høyr stavingane">👏</button>
+        </div>
+      </div>
 
-    <div id="sjTilbakemelding" aria-live="polite"></div>
+      <div id="sjPlassar" aria-label="Plassar for stavingane"></div>
+      <div id="sjBrikker" aria-label="Brikkesamling"></div>
 
-    <div id="sjKontroller">
-      <button id="sjNullstill" type="button"
-              aria-label="Nullstill" title="Nullstill">↺</button>
-      <button id="sjSjekk" type="button"
-              aria-label="Sjekk svaret" title="Sjekk svaret">✔</button>
-      <button id="sjNeste" type="button" hidden
-              aria-label="Neste ord" title="Neste ord">→</button>
+      <div id="sjTilbakemelding" aria-live="polite"></div>
+
+      <div id="sjKontroller">
+        <button id="sjNullstill" type="button"
+                aria-label="Nullstill" title="Nullstill">↺</button>
+        <button id="sjSjekk" type="button"
+                aria-label="Sjekk svaret" title="Sjekk svaret">✔</button>
+        <button id="sjNeste" type="button" hidden
+                aria-label="Neste ord" title="Neste ord">→</button>
+      </div>
+
+      <div id="sjStjerner" aria-live="polite"></div>
+      <div class="sjFramdrift"><div id="sjFramdrift"></div></div>
     </div>
-
-    <div class="sjFramdrift"><div id="sjFramdrift"></div></div>
   </div>
 </main>
 
@@ -642,6 +699,38 @@ const diktatPanel=document.getElementById("diktatPanel");
 const framside=document.getElementById("framside");
 const moduslinje=document.getElementById("moduslinje");
 const hjemKnapp=document.getElementById("hjemknapp");
+
+/* LAGRING – hugsar tema, nivå og lydval på same eining */
+function hentVal(namn){
+  try{return localStorage.getItem("finnogles."+namn)}catch(e){return null}
+}
+function lagreVal(namn,verdi){
+  try{localStorage.setItem("finnogles."+namn,String(verdi))}catch(e){}
+}
+
+/* AUTOMATISK OPPLESING (🔔 / 🔕) */
+let autoLyd=hentVal("autolyd")!=="av";
+const autoLydKnapp=document.getElementById("autoLydKnapp");
+
+function visAutoLyd(){
+  autoLydKnapp.textContent=autoLyd?"🔔":"🔕";
+  autoLydKnapp.title=autoLyd?"Automatisk opplesing: på":"Automatisk opplesing: av";
+  autoLydKnapp.setAttribute("aria-label",autoLydKnapp.title);
+}
+
+/* Teller som stoppar ei rekkje stavingar dersom noko anna blir sagt
+   eller avbrote (cancel() blir rekna med for alle eksisterande kall). */
+let taleNr=0,taleTimer=null;
+if("speechSynthesis" in window){
+  try{
+    const opprinneleg=window.speechSynthesis.cancel.bind(window.speechSynthesis);
+    window.speechSynthesis.cancel=function(){
+      taleNr++;
+      clearTimeout(taleTimer);
+      opprinneleg();
+    };
+  }catch(e){}
+}
 
 /* AUTOMATISK VAL AV BEST TILGJENGELEG NORSK STEMME */
 function velgNorskStemme(){
@@ -707,9 +796,52 @@ function snakkMedPause(tale){
 
   window.speechSynthesis.cancel();
 
-  setTimeout(()=>{
+  taleTimer=setTimeout(()=>{
     window.speechSynthesis.speak(tale);
   },150);
+}
+
+/* LES STAVINGAR EIN OG EIN, DEIRETTER HEILE ORDET */
+function snakkStavingar(deler,heleOrdet,val){
+  if(!("speechSynthesis" in window))return;
+  val=val||{};
+
+  window.speechSynthesis.cancel();
+  const mitt=taleNr;
+
+  const bitar=deler.length>1?deler.concat([heleOrdet]):[heleOrdet];
+  let i=0;
+
+  function neste(){
+    if(mitt!==taleNr){
+      if(val.ferdig)val.ferdig();
+      return;
+    }
+    if(i>=bitar.length){
+      if(val.ferdig)val.ferdig();
+      return;
+    }
+
+    const tale=lagTale(bitar[i]);
+    tale.rate=val.rate||.8;
+    if(i===0&&val.start)tale.onstart=val.start;
+
+    const sist=i===bitar.length-1;
+    i++;
+
+    let gjort=false;
+    const vidare=()=>{
+      if(gjort)return;
+      gjort=true;
+      setTimeout(neste,sist?0:250);
+    };
+    tale.onend=vidare;
+    tale.onerror=vidare;
+
+    window.speechSynthesis.speak(tale);
+  }
+
+  taleTimer=setTimeout(neste,150);
 }
 
 /* FYRVERKERI VED RIKTIG SVAR */
@@ -759,6 +891,11 @@ const tema=[
 ];
 
 let temaIndeks=0;
+{
+  const lagra=hentVal("tema");
+  const nr=lagra===null?0:Number(lagra);
+  if(Number.isInteger(nr)&&nr>=0&&nr<tema.length)temaIndeks=nr;
+}
 
 function visTema(){
   const valt=tema[temaIndeks];
@@ -791,6 +928,7 @@ function visTema(){
 
 document.getElementById("juleknapp").addEventListener("click",()=>{
   temaIndeks=(temaIndeks+1)%tema.length;
+  lagreVal("tema",temaIndeks);
   visTema();
 });
 
@@ -931,6 +1069,30 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
   let indeks=0,poeng=0,svart=false;
   let visStavingar=false,visSporsmalStavingar=false,ordElement=[];
 
+  /* Lesehjelp: trykk på eit ord for å høyre det
+     (med stavingane først når ✂️ er slått på) */
+  function lesEttOrd(ordTekst,span){
+    if(!("speechSynthesis"in window)||!ordTekst)return;
+
+    const slaaAv=()=>span.classList.remove("lest");
+    const slaaPaa=()=>{
+      ordElement.forEach(e=>e.classList.remove("lest"));
+      span.classList.add("lest");
+    };
+
+    if(visStavingar&&ordTekst.length>2){
+      snakkStavingar(delIStavingar(ordTekst),ordTekst,
+        {rate:.8,start:slaaPaa,ferdig:slaaAv});
+    }else{
+      const tale=lagTale(ordTekst);
+      tale.rate=.8;
+      tale.onstart=slaaPaa;
+      tale.onend=slaaAv;
+      tale.onerror=slaaAv;
+      snakkMedPause(tale);
+    }
+  }
+
   function visTekst(){
     const tekst=liste[indeks].tekst;
     tekstElement.innerHTML="";
@@ -950,6 +1112,9 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
       const ordUtanTeikn=del.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"");
       const start=del.indexOf(ordUtanTeikn);
       const slutt=start+ordUtanTeikn.length;
+
+      if(ordUtanTeikn)
+        span.addEventListener("click",()=>lesEttOrd(ordUtanTeikn,span));
 
       if(visStavingar&&ordUtanTeikn.length>2){
         span.appendChild(document.createTextNode(del.slice(0,start)));
@@ -1010,7 +1175,7 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
       alternativerElement.appendChild(knapp);
     });
 
-    poengElement.textContent="Poeng: "+poeng;
+    poengElement.textContent="⭐ "+poeng;
   }
 
   function velSvar(val,valdKnapp){
@@ -1029,9 +1194,9 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
       });
 
       poeng++;
-      tilbakemeldingElement.textContent="👏 Riktig! Veldig bra!";
+      tilbakemeldingElement.textContent="👏 Riktig!";
       tilbakemeldingElement.style.color="#23823b";
-      poengElement.textContent="Poeng: "+poeng;
+      poengElement.textContent="⭐ "+poeng;
       nesteKnapp.hidden=false;
 
       visFyrverkeri();
@@ -1039,7 +1204,7 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
     }else{
       valdKnapp.classList.add("feil");
       valdKnapp.disabled=true;
-      tilbakemeldingElement.textContent="❌ Feil. Prøv igjen!";
+      tilbakemeldingElement.textContent="🤔 Prøv igjen";
       tilbakemeldingElement.style.color="#b32626";
       nesteKnapp.hidden=true;
     }
@@ -1083,7 +1248,7 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
       framdriftElement.style.width="100%";
 
       leseinnhold.innerHTML=
-        '<div class="slutt"><p><strong>'+poeng+' av '+totaltAntall+'</strong></p><button id="startigjen">Start på nytt</button></div>';
+        '<div class="slutt"><p style="font-size:30px"><strong>🏆 '+poeng+' / '+totaltAntall+'</strong></p><button id="startigjen" type="button" aria-label="Start på nytt" title="Start på nytt">↻</button></div>';
 
       document.getElementById("startigjen").addEventListener("click",()=>location.reload());
 
@@ -1266,6 +1431,9 @@ function visDiktatOrd(){
   spillOrd.disabled=false;
 
   diktatSvar.focus();
+
+  /* Les opp det nye ordet automatisk (kan slåast av med 🔔) */
+  if(autoLyd&&("speechSynthesis"in window))lesDiktatOrd();
 }
 
 function lesDiktatOrd(){
@@ -1291,7 +1459,7 @@ function sjekkDiktatSvar(){
   if(skrevet===riktig){
     diktatFerdig=true;
 
-    diktatTilbakemelding.textContent="👏 Riktig! Veldig bra!";
+    diktatTilbakemelding.textContent="👏 Riktig!";
     diktatTilbakemelding.style.color="#23823b";
 
     diktatSvar.disabled=true;
@@ -1304,14 +1472,14 @@ function sjekkDiktatSvar(){
     diktatFeil++;
 
     if(diktatFeil<3){
-      diktatTilbakemelding.textContent="Ikkje riktig! Prøv igjen.";
+      diktatTilbakemelding.textContent="🤔 Prøv igjen";
       diktatTilbakemelding.style.color="#b32626";
       diktatSvar.select();
 
     }else{
       diktatFerdig=true;
 
-      diktatTilbakemelding.textContent="Riktig svar er: "+diktatListe[diktatIndeks];
+      diktatTilbakemelding.textContent="👀 "+diktatListe[diktatIndeks];
       diktatTilbakemelding.style.color="#b32626";
 
       diktatSvar.disabled=true;
@@ -1330,7 +1498,7 @@ function gåTilNesteDiktatOrd(){
     diktatListe.sort(()=>Math.random()-.5);
     diktatIndeks=0;
 
-    diktatTilbakemelding.textContent="🎉 Du har øvd på alle ordene! Vi starter en ny runde.";
+    diktatTilbakemelding.textContent="🎉";
   }
 
   visDiktatOrd();
@@ -1367,6 +1535,11 @@ const sjNullstillKnapp=document.getElementById("sjNullstill");
 const sjNesteKnapp=document.getElementById("sjNeste");
 const sjFramdriftEl=document.getElementById("sjFramdrift");
 const sjLydKnapp=document.getElementById("sjLyd");
+const sjValgEl=document.getElementById("sjValg");
+const sjSpelEl=document.getElementById("sjSpel");
+const sjNivaaBytt=document.getElementById("sjNivaaBytt");
+const sjLydStavKnapp=document.getElementById("sjLydStav");
+const sjStjernerEl=document.getElementById("sjStjerner");
 
 /* Nivå 1: to stavingar */
 const SJ_NIVA1=("ba-nan so-fa må-ne ro-se ha-re mu-se ka-ke pæ-re ha-ge dy-ne "+
@@ -1391,9 +1564,14 @@ const SJ_NIVA3=("ma-ka-ro-ni to-ma-te-ne po-te-te-ne e-le-fan-ten e-le-fan-ter "
 
 const SJ_NIVAAR=[SJ_NIVA1,SJ_NIVA2,SJ_NIVA3];
 
+/* Alle stavingar frå ordlista (berre ekte, handdelte stavingar).
+   Dei ekstra brikkene i nivå ⭐⭐ blir alltid henta herifrå. */
+const SJ_ALLE=[...new Set(SJ_NIVAAR.flat().flatMap(w=>w.split("-")))];
+const SJ_EKSTRA=2;
+
 const SJ_FARGAR=["#ffd166","#8ecae6","#b5e48c","#f4a6c9","#c7b8ff"];
 
-let sjListe=[],sjIndeks=0;
+let sjListe=[],sjIndeks=0,sjNivaa=1,sjStjerner=0;
 let sjBrikker=[],sjPlassar=[];
 let sjFerdig=false,sjForsok=0;
 
@@ -1404,6 +1582,57 @@ function sjStokk(liste){
     [a[i],a[j]]=[a[j],a[i]];
   }
   return a;
+}
+
+/* Kan målordet lagast på ein annan måte når dei ekstra brikkene er med?
+   (Då hadde eleven kunna svare «rett» med feil brikker.) */
+function sjKanLagesAnnleis(deler,falske){
+  const alle=deler.concat(falske),n=deler.length,mal=deler.join("");
+  const brukt=new Array(alle.length).fill(false);
+
+  function gaa(del,tekst,medFalsk){
+    if(del===n)return medFalsk&&tekst===mal;
+    if(!mal.startsWith(tekst))return false;
+
+    for(let i=0;i<alle.length;i++){
+      if(brukt[i])continue;
+      brukt[i]=true;
+      const ok=gaa(del+1,tekst+alle[i],medFalsk||i>=n);
+      brukt[i]=false;
+      if(ok)return true;
+    }
+    return false;
+  }
+
+  return gaa(0,"",false);
+}
+
+/* Vel ekstra brikker som liknar litt (same startbokstav / lengde) */
+function sjVelFalske(deler,antall){
+  const eigne=new Set(deler);
+  const kandidatar=SJ_ALLE.filter(s=>!eigne.has(s));
+
+  const poeng=s=>{
+    let p=Math.random()*1.5;
+    deler.forEach(d=>{
+      if(d[0]===s[0])p+=1.5;
+      if(Math.abs(d.length-s.length)<=1)p+=.5;
+    });
+    return p;
+  };
+
+  const sortert=kandidatar
+    .map(s=>({s,p:poeng(s)}))
+    .sort((a,b)=>b.p-a.p)
+    .map(x=>x.s);
+
+  const valt=[];
+  for(const s of sortert){
+    if(valt.length>=antall)break;
+    if(sjKanLagesAnnleis(deler,valt.concat(s)))continue;
+    valt.push(s);
+  }
+  return valt;
 }
 
 /* Lett → vanskelegare, men blanda innanfor kvart nivå */
@@ -1422,10 +1651,34 @@ function sjMeldig(tekst,farge){
   sjTilbakemeldingEl.style.color=farge||"";
 }
 
-function sjStart(){
+/* Viser nivåvalet (⭐ / ⭐⭐) */
+function sjVisValg(){
   window.speechSynthesis?.cancel();
+
+  sjValgEl.hidden=false;
+  sjSpelEl.hidden=true;
+  sjNivaaBytt.hidden=true;
+}
+
+/* Startar spelet på valt nivå: 1 = lett, 2 = vanskeleg */
+function sjStartNivaa(nivaa){
+  window.speechSynthesis?.cancel();
+
+  sjNivaa=nivaa;
+  sjValgEl.hidden=true;
+  sjSpelEl.hidden=false;
+
+  sjNivaaBytt.hidden=false;
+  sjNivaaBytt.textContent=nivaa===2?"⭐⭐":"⭐";
+  sjNivaaBytt.title=nivaa===2?"Vanskeleg":"Lett";
+  sjNivaaBytt.setAttribute("aria-label","Bytt nivå");
+  lagreVal("sjNivaa",nivaa);
+
   sjListe=sjLagListe();
   sjIndeks=0;
+  sjStjerner=0;
+  sjTegnStjerner();
+
   sjVisOrd();
 }
 
@@ -1436,15 +1689,32 @@ function sjVisOrd(){
   sjFerdig=false;
   sjForsok=0;
 
-  /* Lag brikker og bland dei – ikkje i riktig rekkjefølgje */
-  sjBrikker=o.deler.map((tekst,id)=>({id,tekst}));
-  if(sjBrikker.length>1){
-    let forsok=0;
-    do{
-      sjBrikker=sjStokk(sjBrikker);
-      forsok++;
-    }while(sjBrikker.every((b,i)=>b.id===i)&&forsok<20);
+  /* Rette brikker har nummer 0,1,2… (rett rekkjefølgje).
+     I nivå ⭐⭐ kjem ekstra brikker med nummer etter desse. */
+  const riktige=o.deler.map((tekst,id)=>({id,tekst,riktig:true}));
+  let falske=[];
+
+  if(sjNivaa===2){
+    falske=sjVelFalske(o.deler,SJ_EKSTRA)
+      .map((tekst,i)=>({id:o.deler.length+i,tekst,riktig:false}));
   }
+
+  /* Bland – dei rette brikkene skal ikkje ligge i rett rekkjefølgje */
+  sjBrikker=riktige.concat(falske);
+  let forsok=0;
+  do{
+    sjBrikker=sjStokk(sjBrikker);
+    forsok++;
+  }while(sjBrikker.filter(b=>b.riktig).every((b,i)=>b.id===i)&&forsok<20);
+
+  /* Fargar: ⭐ følgjer plassen i ordet (ein liten hjelp).
+     ⭐⭐ gir tilfeldige fargar, så fargen ikkje røper svaret. */
+  const fargar=sjStokk(SJ_FARGAR);
+  sjBrikker.forEach((b,i)=>{
+    b.farge=sjNivaa===2
+      ?fargar[i%fargar.length]
+      :SJ_FARGAR[b.id%SJ_FARGAR.length];
+  });
 
   sjPlassar=new Array(o.deler.length).fill(null);
 
@@ -1458,6 +1728,9 @@ function sjVisOrd(){
   sjFramdriftEl.style.width=(sjIndeks/sjListe.length*100)+"%";
 
   sjTegn();
+
+  /* Les opp det nye ordet automatisk (kan slåast av med 🔔) */
+  if(autoLyd)sjLesOrd();
 }
 
 function sjLagBrikke(b){
@@ -1466,7 +1739,7 @@ function sjLagBrikke(b){
   el.className="sjBrikke";
   el.textContent=b.tekst;
   el.dataset.id=b.id;
-  el.style.backgroundColor=SJ_FARGAR[b.id%SJ_FARGAR.length];
+  el.style.backgroundColor=b.farge;
   el.addEventListener("pointerdown",e=>sjBrikkeNed(e,b.id,el));
   /* Tastatur (Enter/mellomrom gir click utan peikar) */
   el.addEventListener("click",e=>{
@@ -1514,6 +1787,16 @@ function sjFlytt(id,plassNr){
 
   sjMeldig("");
   sjTegn();
+
+  /* Høyr stavinga som blei lagd på plass */
+  if(plassNr!==null&&autoLyd){
+    const lagd=sjBrikker.find(x=>x.id===id);
+    if(lagd){
+      const tale=lagTale(lagd.tekst);
+      tale.rate=.8;
+      snakkMedPause(tale);
+    }
+  }
 }
 
 /* Trykk: legg i første ledige plass, eller tilbake til samlinga */
@@ -1636,7 +1919,14 @@ function sjSjekkSvar(){
     sjFerdig=true;
 
     plassEl.forEach(p=>p.classList.add("riktig"));
-    sjMeldig("🎉 Supert!","#23823b");
+    /* Ei stjerne når ordet er rett på første forsøk */
+    if(sjForsok===0){
+      sjStjerner++;
+      sjTegnStjerner();
+      sjMeldig("🎉⭐","#23823b");
+    }else{
+      sjMeldig("🎉","#23823b");
+    }
 
     sjSjekkKnapp.hidden=true;
     sjNullstillKnapp.hidden=true;
@@ -1644,7 +1934,7 @@ function sjSjekkSvar(){
 
     visFyrverkeri();
 
-    if("speechSynthesis"in window){
+    if(autoLyd&&"speechSynthesis"in window){
       const tale=lagTale(sjOrdet(o));
       tale.rate=.8;
       snakkMedPause(tale);
@@ -1692,10 +1982,25 @@ function sjNesteOrd(){
     melding="🏆";
     sjListe=sjLagListe();
     sjIndeks=0;
+    sjStjerner=0;
+    sjTegnStjerner();
   }
 
   sjVisOrd();
   if(melding)sjMeldig(melding,"");
+}
+
+/* Pokalar og stjerner (utan tal): 🏆 for kvar tiande, ⭐ for resten */
+function sjTegnStjerner(){
+  sjStjernerEl.textContent=
+    "🏆".repeat(Math.floor(sjStjerner/10))+"⭐".repeat(sjStjerner%10);
+}
+
+function sjLesStavingar(){
+  if(!("speechSynthesis"in window)||!sjListe.length)return;
+
+  const o=sjListe[sjIndeks];
+  snakkStavingar(o.deler,sjOrdet(o),{rate:.7});
 }
 
 function sjLesOrd(){
@@ -1712,6 +2017,19 @@ sjNullstillKnapp.addEventListener("click",sjNullstill);
 sjNesteKnapp.addEventListener("click",sjNesteOrd);
 sjLydKnapp.addEventListener("click",sjLesOrd);
 
+document.querySelectorAll(".sjNivaaKnapp").forEach(knapp=>{
+  knapp.addEventListener("click",()=>sjStartNivaa(Number(knapp.dataset.niva)));
+});
+sjNivaaBytt.addEventListener("click",sjVisValg);
+sjLydStavKnapp.addEventListener("click",sjLesStavingar);
+
+autoLydKnapp.addEventListener("click",()=>{
+  autoLyd=!autoLyd;
+  lagreVal("autolyd",autoLyd?"pa":"av");
+  visAutoLyd();
+  if(!autoLyd)window.speechSynthesis?.cancel();
+});
+
 /* =====================================================
    NAVIGASJON: FRAMSIDE ↔ MODULAR
    ===================================================== */
@@ -1724,17 +2042,26 @@ function visSide(navn){
   diktatPanel.hidden=navn!=="diktat";
   sjPanel.hidden=navn!=="stavelse";
 
+  sjNivaaBytt.hidden=true;
+  autoLydKnapp.hidden=!(navn==="diktat"||navn==="stavelse");
+
   if(navn==="diktat")startDiktat();
-  if(navn==="stavelse")sjStart();
+  if(navn==="stavelse"){
+    /* Hugs sist valde nivå: start rett i spelet */
+    const lagra=Number(hentVal("sjNivaa"));
+    if(lagra===1||lagra===2)sjStartNivaa(lagra);
+    else sjVisValg();
+  }
 
   window.scrollTo(0,0);
 }
 
-document.querySelectorAll(".valgknapp").forEach(knapp=>{
+document.querySelectorAll(".valgknapp[data-side]").forEach(knapp=>{
   knapp.addEventListener("click",()=>visSide(knapp.dataset.side));
 });
 hjemKnapp.addEventListener("click",()=>visSide("hjem"));
 
+visAutoLyd();
 visTema();
 
 })();
