@@ -112,7 +112,21 @@ button:focus-visible,input:focus-visible{
 .valgikon{font-size:40px;line-height:1}
 .valgknapp[data-side="les"]{background:#8ecae6}
 .valgknapp[data-side="stavelse"]{background:#ffd166}
-.valgknapp[data-side="diktat"]{background:#b5e48c}
+.valgknapp[data-side="hoyr"]{background:#b5e48c}
+.valgknapp[data-side="setning"]{background:#c7b8ff}
+.valgknapp[data-side="diktat"]{background:#f4a6c9}
+.valgrutenett{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;max-width:460px;margin:0 auto;
+}
+.valgrutenett .valgknapp{
+  flex-direction:column;justify-content:center;text-align:center;
+  gap:8px;padding:16px 8px;min-height:130px;
+  font-size:clamp(17px,4.8vw,22px);
+}
+.valgrutenett .valgknapp[data-side="diktat"]{
+  grid-column:1/-1;flex-direction:row;min-height:84px;gap:16px;
+}
 
 .toppknappar{
   display:flex;justify-content:center;align-items:center;
@@ -357,6 +371,95 @@ button:focus-visible,input:focus-visible{
   100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.15)}
 }
 
+/* HØYR OG VELG + SETT SAMAN SETNING */
+#hvPanel,#sePanel{text-align:center;padding:10px 5px 0}
+#hvPanel[hidden],#sePanel[hidden],#hvValg[hidden],#hvSpel[hidden],
+#seValg[hidden],#seSpel[hidden],#hvNivaaBytt[hidden],#seNivaaBytt[hidden]{display:none}
+#hvNivaaBytt,#seNivaaBytt{
+  min-width:44px;height:44px;padding:0 12px;font-size:18px;
+  background:var(--knapp);color:var(--tekst);
+  border:1px solid var(--grense);border-radius:10px;
+}
+#hvValg,#seValg{padding:20px 0 10px}
+.hvNivaaKnapp,.seNivaaKnapp{
+  justify-content:center;text-align:center;
+  font-size:clamp(38px,11vw,54px);padding:24px 20px;
+}
+.hvNivaaKnapp[data-niva="1"],.seNivaaKnapp[data-niva="1"]{background:#b5e48c}
+.hvNivaaKnapp[data-niva="2"],.seNivaaKnapp[data-niva="2"]{background:#ffd166}
+
+#hvLyd,#seLyd{width:84px;height:84px;font-size:42px;border-radius:50%}
+#hvKort{display:grid;gap:12px;max-width:420px;margin:16px auto}
+.hvKortKnapp{
+  min-height:72px;font-size:clamp(26px,7.5vw,34px);font-weight:700;
+  background:var(--knapp);color:var(--tekst);
+  border:3px solid var(--grense);border-radius:16px;
+  box-shadow:0 3px 0 #00000026;
+}
+.hvKortKnapp.riktig{background:#d9f4df;border-color:#399653;color:#174c27}
+.hvKortKnapp.feil{background:#ffe0e0;border-color:#d45a5a;color:#762222}
+.hvKortKnapp:disabled{opacity:1;cursor:default}
+#hvTilbakemelding,#seTilbakemelding{
+  min-height:32px;font-size:24px;font-weight:700;margin:8px 0;
+}
+#hvKontroller,#seKontroller{
+  display:flex;justify-content:center;gap:14px;margin:12px auto;
+}
+#hvKontroller button,#seKontroller button{
+  min-width:84px;height:60px;padding:0 18px;font-size:30px;
+  background:#35a853;color:white;border-radius:14px;
+  box-shadow:0 3px 0 #00000030;
+}
+#hvKontroller button#hvNeste,#seKontroller button#seNeste{background:var(--farge)}
+#seKontroller button#seNullstill{
+  background:var(--knapp);color:var(--tekst);border:1px solid var(--grense);
+}
+#hvKontroller button[hidden],#seKontroller button[hidden]{display:none}
+#hvStjerner,#seStjerner{
+  min-height:30px;font-size:22px;line-height:1.3;
+  margin-top:8px;word-break:break-all;
+}
+
+#sePlassar{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  gap:8px;margin:14px auto 12px;
+}
+.sePlass{
+  min-width:72px;height:60px;padding:0 4px;
+  display:flex;align-items:center;justify-content:center;
+  border:3px dashed var(--grense);border-radius:14px;background:var(--knapp);
+}
+.sePlass.over{border-color:var(--farge);background:var(--kort)}
+.sePlass.riktig{border:3px solid #399653;background:#d9f4df}
+.sePlass.feil{border:3px solid #d45a5a;background:#ffe0e0}
+.sePunktum{font-size:34px;font-weight:700}
+.seSiste{display:inline-flex;align-items:center;gap:4px}
+#seBrikker{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  gap:10px;min-height:80px;padding:12px;margin:0 auto 8px;
+  max-width:560px;border:2px dashed var(--grense);border-radius:16px;
+}
+#seBrikker.over{border-color:var(--farge)}
+.seBrikke{
+  min-width:56px;height:54px;padding:0 14px;
+  font-size:22px;font-weight:700;color:#1f2937;
+  border:3px solid #00000026;border-radius:14px;
+  box-shadow:0 3px 0 #00000026;cursor:grab;
+  touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.seBrikke:focus-visible{outline:3px solid var(--farge);outline-offset:2px}
+.seBrikke.seDrar{opacity:.35}
+.seBrikke.seSvev{
+  position:fixed;z-index:200;pointer-events:none;margin:0;
+  transform:scale(1.08);box-shadow:0 8px 18px #00000040;opacity:.95;
+}
+@media(max-width:500px){
+  .sePlass{min-width:54px;height:54px}
+  #sePlassar{gap:6px}
+  .seBrikke{min-width:50px;height:50px;padding:0 11px;font-size:20px}
+  #seBrikker{gap:8px;padding:10px}
+}
+
 /* LESEHJELP: trykk på eit ord for å høyre det */
 #tekst .ord{cursor:pointer}
 #tekst .ord:hover{background:#ffe58a66}
@@ -558,6 +661,10 @@ button:focus-visible,input:focus-visible{
             aria-label="Til framsida" title="Til framsida">🏠</button>
     <button id="sjNivaaBytt" type="button" hidden
             aria-label="Bytt nivå" title="Bytt nivå">⭐</button>
+    <button id="hvNivaaBytt" type="button" hidden
+            aria-label="Bytt nivå" title="Bytt nivå">⭐</button>
+    <button id="seNivaaBytt" type="button" hidden
+            aria-label="Bytt nivå" title="Bytt nivå">⭐</button>
     <button id="autoLydKnapp" type="button" hidden
             aria-label="Automatisk opplesing" title="Automatisk opplesing">🔔</button>
   </div>
@@ -565,7 +672,7 @@ button:focus-visible,input:focus-visible{
   <!-- FRAMSIDE -->
   <div id="framside">
     <h1>Finn og les</h1>
-    <div class="valgliste">
+    <div class="valgrutenett">
       <button class="valgknapp" type="button" data-side="les">
         <span class="valgikon" aria-hidden="true">📖</span>
         <span>Les og finn</span>
@@ -573,6 +680,14 @@ button:focus-visible,input:focus-visible{
       <button class="valgknapp" type="button" data-side="stavelse">
         <span class="valgikon" aria-hidden="true">🧩</span>
         <span>Stavelsesjakt</span>
+      </button>
+      <button class="valgknapp" type="button" data-side="hoyr">
+        <span class="valgikon" aria-hidden="true">👂</span>
+        <span>Høyr og velg</span>
+      </button>
+      <button class="valgknapp" type="button" data-side="setning">
+        <span class="valgikon" aria-hidden="true">💬</span>
+        <span>Sett saman setning</span>
       </button>
       <button class="valgknapp" type="button" data-side="diktat">
         <span class="valgikon" aria-hidden="true">✏️</span>
@@ -684,6 +799,72 @@ button:focus-visible,input:focus-visible{
 
       <div id="sjStjerner" aria-live="polite"></div>
       <div class="sjFramdrift"><div id="sjFramdrift"></div></div>
+    </div>
+  </div>
+
+  <!-- HØYR OG VELG -->
+  <div id="hvPanel" hidden>
+    <div id="hvValg" hidden>
+      <div class="valgliste">
+        <button class="valgknapp hvNivaaKnapp" type="button" data-niva="1"
+                aria-label="Lett" title="Lett">⭐</button>
+        <button class="valgknapp hvNivaaKnapp" type="button" data-niva="2"
+                aria-label="Vanskeleg" title="Vanskeleg">⭐⭐</button>
+      </div>
+    </div>
+
+    <div id="hvSpel" hidden>
+      <div class="sjLydRad">
+        <button id="hvLyd" class="ikonknapp" type="button"
+                aria-label="Høyr ordet" title="Høyr ordet">🔊</button>
+      </div>
+
+      <div id="hvKort"></div>
+      <div id="hvTilbakemelding" aria-live="polite"></div>
+
+      <div id="hvKontroller">
+        <button id="hvNeste" type="button" hidden
+                aria-label="Neste ord" title="Neste ord">→</button>
+      </div>
+
+      <div id="hvStjerner" aria-live="polite"></div>
+      <div class="sjFramdrift"><div id="hvFramdrift"></div></div>
+    </div>
+  </div>
+
+  <!-- SETT SAMAN SETNING -->
+  <div id="sePanel" hidden>
+    <div id="seValg" hidden>
+      <div class="valgliste">
+        <button class="valgknapp seNivaaKnapp" type="button" data-niva="1"
+                aria-label="Lett" title="Lett">⭐</button>
+        <button class="valgknapp seNivaaKnapp" type="button" data-niva="2"
+                aria-label="Vanskeleg" title="Vanskeleg">⭐⭐</button>
+      </div>
+    </div>
+
+    <div id="seSpel" hidden>
+      <div class="sjLydRad">
+        <button id="seLyd" class="ikonknapp" type="button"
+                aria-label="Høyr setninga" title="Høyr setninga">🔊</button>
+      </div>
+
+      <div id="sePlassar" aria-label="Plassar for orda"></div>
+      <div id="seBrikker" aria-label="Ordsamling"></div>
+
+      <div id="seTilbakemelding" aria-live="polite"></div>
+
+      <div id="seKontroller">
+        <button id="seNullstill" type="button"
+                aria-label="Nullstill" title="Nullstill">↺</button>
+        <button id="seSjekk" type="button"
+                aria-label="Sjekk svaret" title="Sjekk svaret">✔</button>
+        <button id="seNeste" type="button" hidden
+                aria-label="Neste setning" title="Neste setning">→</button>
+      </div>
+
+      <div id="seStjerner" aria-live="polite"></div>
+      <div class="sjFramdrift"><div id="seFramdrift"></div></div>
     </div>
   </div>
 </main>
@@ -2031,6 +2212,615 @@ autoLydKnapp.addEventListener("click",()=>{
 });
 
 /* =====================================================
+   FELLES: pokalar og stjerner (utan tal)
+   ===================================================== */
+function tegnStjerner(el,antall){
+  el.textContent="🏆".repeat(Math.floor(antall/10))+"⭐".repeat(antall%10);
+}
+
+/* =====================================================
+   HØYR OG VELG – alle namn startar med «hv»
+   Eleven høyrer eit ord og vel rett ord blant fleire.
+   Orda er dei same, kontrollerte orda som i Stavelsesjakt.
+   ===================================================== */
+const hvPanel=document.getElementById("hvPanel");
+const hvValgEl=document.getElementById("hvValg");
+const hvSpelEl=document.getElementById("hvSpel");
+const hvNivaaBytt=document.getElementById("hvNivaaBytt");
+const hvLydKnapp=document.getElementById("hvLyd");
+const hvKortEl=document.getElementById("hvKort");
+const hvTilbakemeldingEl=document.getElementById("hvTilbakemelding");
+const hvNesteKnapp=document.getElementById("hvNeste");
+const hvStjernerEl=document.getElementById("hvStjerner");
+const hvFramdriftEl=document.getElementById("hvFramdrift");
+
+const HV_ORD=SJ_NIVAAR.flat().map(w=>w.replace(/-/g,""));
+
+let hvNivaa=1,hvListe=[],hvIndeks=0,hvStjerner=0;
+let hvFerdig=false,hvForsok=0,hvMal="";
+
+/* Likskap mellom to ord (talet på endringar) */
+function hvAvstand(a,b){
+  let forrige=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){
+    const naa=[i];
+    for(let j=1;j<=b.length;j++){
+      naa[j]=Math.min(
+        forrige[j]+1,
+        naa[j-1]+1,
+        forrige[j-1]+(a[i-1]===b[j-1]?0:1)
+      );
+    }
+    forrige=naa;
+  }
+  return forrige[b.length];
+}
+
+/* Ekstra ord: aldri nesten like rett ord (ikkje 1 teikn frå, ikkje
+   same ord med ending), så det alltid er berre eitt rett svar. */
+function hvVelAlternativ(ord,antall,vanskeleg){
+  const lov=s=>s!==ord
+    &&!s.startsWith(ord)&&!ord.startsWith(s)
+    &&hvAvstand(s,ord)>=2;
+
+  const poeng=s=>{
+    let p=Math.random();
+    if(vanskeleg){
+      if(s[0]===ord[0])p+=2;
+      const d=Math.abs(s.length-ord.length);
+      p+=d<=1?1:(d<=2?.5:0);
+    }else if(s[0]===ord[0]){
+      p-=3;
+    }
+    return p;
+  };
+
+  return HV_ORD.filter(lov)
+    .map(s=>({s,p:poeng(s)}))
+    .sort((a,b)=>b.p-a.p)
+    .slice(0,antall)
+    .map(x=>x.s);
+}
+
+function hvMeld(tekst,farge){
+  hvTilbakemeldingEl.textContent=tekst;
+  hvTilbakemeldingEl.style.color=farge||"";
+}
+
+function hvVisValg(){
+  window.speechSynthesis?.cancel();
+  hvValgEl.hidden=false;
+  hvSpelEl.hidden=true;
+  hvNivaaBytt.hidden=true;
+}
+
+function hvStartNivaa(nivaa){
+  window.speechSynthesis?.cancel();
+
+  hvNivaa=nivaa;
+  hvValgEl.hidden=true;
+  hvSpelEl.hidden=false;
+
+  hvNivaaBytt.hidden=false;
+  hvNivaaBytt.textContent=nivaa===2?"⭐⭐":"⭐";
+  hvNivaaBytt.title=nivaa===2?"Vanskeleg":"Lett";
+  lagreVal("hvNivaa",nivaa);
+
+  hvListe=sjStokk(HV_ORD);
+  hvIndeks=0;
+  hvStjerner=0;
+  tegnStjerner(hvStjernerEl,hvStjerner);
+
+  hvVisOrd();
+}
+
+function hvVisOrd(){
+  window.speechSynthesis?.cancel();
+
+  hvMal=hvListe[hvIndeks];
+  hvFerdig=false;
+  hvForsok=0;
+
+  const falske=hvVelAlternativ(hvMal,hvNivaa===2?3:2,hvNivaa===2);
+  const alternativ=sjStokk([hvMal].concat(falske));
+
+  hvKortEl.innerHTML="";
+  alternativ.forEach(tekst=>{
+    const kort=document.createElement("button");
+    kort.type="button";
+    kort.className="hvKortKnapp";
+    kort.textContent=tekst;
+    kort.addEventListener("click",()=>hvVel(tekst,kort));
+    hvKortEl.appendChild(kort);
+  });
+
+  hvMeld("");
+  hvNesteKnapp.hidden=true;
+  hvFramdriftEl.style.width=(hvIndeks/hvListe.length*100)+"%";
+
+  if(autoLyd)hvLesOrd();
+}
+
+function hvLesOrd(){
+  if(!("speechSynthesis"in window)||!hvMal)return;
+  const tale=lagTale(hvMal);
+  tale.rate=.8;
+  snakkMedPause(tale);
+}
+
+function hvVel(tekst,kort){
+  if(hvFerdig)return;
+
+  if(tekst===hvMal){
+    hvFerdig=true;
+
+    hvKortEl.querySelectorAll("button").forEach(k=>{k.disabled=true});
+    kort.classList.add("riktig");
+
+    if(hvForsok===0){
+      hvStjerner++;
+      tegnStjerner(hvStjernerEl,hvStjerner);
+      hvMeld("🎉⭐","#23823b");
+    }else{
+      hvMeld("🎉","#23823b");
+    }
+
+    hvNesteKnapp.hidden=false;
+    visFyrverkeri();
+    if(autoLyd)hvLesOrd();
+
+  }else{
+    hvForsok++;
+    kort.classList.add("feil");
+    kort.disabled=true;
+    hvMeld("🤔","#b32626");
+
+    /* Høyr kva ordet på kortet var, så eleven kan høyre skilnaden */
+    if(autoLyd&&"speechSynthesis"in window){
+      const tale=lagTale(tekst);
+      tale.rate=.8;
+      snakkMedPause(tale);
+    }
+  }
+}
+
+function hvNesteOrd(){
+  if(!hvFerdig)return;
+
+  hvIndeks++;
+  let melding="";
+
+  if(hvIndeks>=hvListe.length){
+    melding="🏆";
+    hvListe=sjStokk(HV_ORD);
+    hvIndeks=0;
+    hvStjerner=0;
+    tegnStjerner(hvStjernerEl,hvStjerner);
+  }
+
+  hvVisOrd();
+  if(melding)hvMeld(melding,"");
+}
+
+hvLydKnapp.addEventListener("click",hvLesOrd);
+hvNesteKnapp.addEventListener("click",hvNesteOrd);
+hvNivaaBytt.addEventListener("click",hvVisValg);
+document.querySelectorAll(".hvNivaaKnapp").forEach(knapp=>{
+  knapp.addEventListener("click",()=>hvStartNivaa(Number(knapp.dataset.niva)));
+});
+
+/* =====================================================
+   SETT SAMAN SETNING – alle namn startar med «se»
+   Eleven høyrer ei setning og set orda i rett rekkjefølgje.
+   Første ordet har stor bokstav, og punktum står fast.
+   Nivå ⭐⭐ har eitt ekstra ord som ikkje høyrer med.
+   ===================================================== */
+const sePanel=document.getElementById("sePanel");
+const seValgEl=document.getElementById("seValg");
+const seSpelEl=document.getElementById("seSpel");
+const seNivaaBytt=document.getElementById("seNivaaBytt");
+const seLydKnapp=document.getElementById("seLyd");
+const sePlassarEl=document.getElementById("sePlassar");
+const seBrikkerEl=document.getElementById("seBrikker");
+const seTilbakemeldingEl=document.getElementById("seTilbakemelding");
+const seSjekkKnapp=document.getElementById("seSjekk");
+const seNullstillKnapp=document.getElementById("seNullstill");
+const seNesteKnapp=document.getElementById("seNeste");
+const seStjernerEl=document.getElementById("seStjerner");
+const seFramdriftEl=document.getElementById("seFramdrift");
+
+/* Nivå ⭐: korte setningar (3–5 ord). Skrivne for hand. */
+const SE_NIVA1=[
+  "Jeg heter Anna","Jeg bor i Norge","Dette er en hund","Jeg liker kaffe",
+  "Hun heter Maria","Han har en bil","Vi spiser middag","Jeg drikker vann",
+  "Hun leser en bok","Han spiser et eple","Det er en katt","Jeg har en søster",
+  "Barna er glade","Solen er varm","Jeg går på skolen","Mamma lager mat",
+  "Pappa kjøper brød","Jeg trenger hjelp","Eplet er rødt","Bilen er stor",
+  "Hunden er liten","Jeg er glad","Hun er trøtt","Vi bor i et hus",
+  "Jeg vil ha melk","Søsteren min heter Kari","Huset har tre soverom",
+  "Katten sover på sofaen","Vi har to barn","Læreren heter Per","Jeg lærer norsk"
+];
+
+/* Nivå ⭐⭐: lengre setningar (5–6 ord) + [setning, ekstra ord].
+   Det ekstra ordet er valt slik at det ikkje kan erstatte noko
+   ord i setninga og gi ei anna rett setning. */
+const SE_NIVA2=[
+  ["Jeg bor i en leilighet","av"],
+  ["Han drikker kaffe med melk","på"],
+  ["Jeg har en liten katt","to"],
+  ["Mamma kjøper brød i butikken","med"],
+  ["Pappa lager middag til oss","ut"],
+  ["Jeg vil ha en kopp kaffe","og"],
+  ["Hun har vondt i hodet","av"],
+  ["Jeg tar bussen til jobben","med"],
+  ["Vi har en stor stue","og"],
+  ["Læreren skriver et ord på tavlen","i"],
+  ["Jeg har en mobil i vesken","med"],
+  ["Bananen er en gul frukt","på"],
+  ["Jeg ser en fugl i treet","med"],
+  ["Datteren min er syv år","og"],
+  ["Jeg vil kjøpe en ny jakke","til"],
+  ["Han har en rød lue","på"],
+  ["Jeg liker å lese bøker","ikke"],
+  ["Jeg trenger en ny sykkel","og"],
+  ["Hun jobber på et sykehus","og"],
+  ["Det er fire elever i klassen","og"],
+  ["Jeg kommer fra et annet land","og"]
+];
+
+let seNivaa=1,seListe=[],seIndeks=0,seStjerner=0;
+let seBrikker=[],sePlassar=[],seFerdig=false,seForsok=0;
+
+function seLagListe(nivaa){
+  const kjelde=nivaa===2?SE_NIVA2:SE_NIVA1;
+  return sjStokk(kjelde).map(x=>{
+    const medEkstra=Array.isArray(x);
+    return{
+      ord:(medEkstra?x[0]:x).split(" "),
+      ekstra:medEkstra?x[1]:null
+    };
+  });
+}
+
+function seSetning(o){return o.ord.join(" ")+"."}
+
+function seMeld(tekst,farge){
+  seTilbakemeldingEl.textContent=tekst;
+  seTilbakemeldingEl.style.color=farge||"";
+}
+
+function seVisValg(){
+  window.speechSynthesis?.cancel();
+  seValgEl.hidden=false;
+  seSpelEl.hidden=true;
+  seNivaaBytt.hidden=true;
+}
+
+function seStartNivaa(nivaa){
+  window.speechSynthesis?.cancel();
+
+  seNivaa=nivaa;
+  seValgEl.hidden=true;
+  seSpelEl.hidden=false;
+
+  seNivaaBytt.hidden=false;
+  seNivaaBytt.textContent=nivaa===2?"⭐⭐":"⭐";
+  seNivaaBytt.title=nivaa===2?"Vanskeleg":"Lett";
+  lagreVal("seNivaa",nivaa);
+
+  seListe=seLagListe(nivaa);
+  seIndeks=0;
+  seStjerner=0;
+  tegnStjerner(seStjernerEl,seStjerner);
+
+  seVisSetning();
+}
+
+function seVisSetning(){
+  window.speechSynthesis?.cancel();
+
+  const o=seListe[seIndeks];
+  seFerdig=false;
+  seForsok=0;
+
+  /* Rette ord har nummer 0,1,2… i rett rekkjefølgje. Ekstra ord får nummer etter. */
+  const riktige=o.ord.map((tekst,id)=>({id,tekst,riktig:true}));
+  const falske=o.ekstra?[{id:o.ord.length,tekst:o.ekstra,riktig:false}]:[];
+
+  seBrikker=riktige.concat(falske);
+  let forsok=0;
+  do{
+    seBrikker=sjStokk(seBrikker);
+    forsok++;
+  }while(seBrikker.filter(b=>b.riktig).every((b,i)=>b.id===i)&&forsok<30);
+
+  const fargar=sjStokk(SJ_FARGAR);
+  seBrikker.forEach((b,i)=>{b.farge=fargar[i%fargar.length]});
+
+  sePlassar=new Array(o.ord.length).fill(null);
+
+  seMeld("");
+  seSjekkKnapp.hidden=false;
+  seNullstillKnapp.hidden=false;
+  seNesteKnapp.hidden=true;
+
+  seFramdriftEl.style.width=(seIndeks/seListe.length*100)+"%";
+
+  seTegn();
+
+  if(autoLyd)seLesSetning();
+}
+
+function seLagBrikke(b){
+  const el=document.createElement("button");
+  el.type="button";
+  el.className="seBrikke";
+  el.textContent=b.tekst;
+  el.dataset.id=b.id;
+  el.style.backgroundColor=b.farge;
+  el.addEventListener("pointerdown",e=>seBrikkeNed(e,b.id,el));
+  el.addEventListener("click",e=>{
+    if(e.detail===0)seKlikkFlytt(b.id);
+  });
+  return el;
+}
+
+function seTegn(){
+  sePlassarEl.innerHTML="";
+  seBrikkerEl.innerHTML="";
+
+  sePlassar.forEach((id,i)=>{
+    const plass=document.createElement("div");
+    plass.className="sePlass";
+    plass.dataset.plass=i;
+
+    if(id!==null)
+      plass.appendChild(seLagBrikke(seBrikker.find(b=>b.id===id)));
+
+    if(i<sePlassar.length-1){
+      sePlassarEl.appendChild(plass);
+    }else{
+      /* Punktumet står alltid saman med siste plassen */
+      const siste=document.createElement("span");
+      siste.className="seSiste";
+      siste.appendChild(plass);
+
+      const punktum=document.createElement("span");
+      punktum.className="sePunktum";
+      punktum.textContent=".";
+      punktum.setAttribute("aria-hidden","true");
+      siste.appendChild(punktum);
+
+      sePlassarEl.appendChild(siste);
+    }
+  });
+
+  seBrikker.forEach(b=>{
+    if(!sePlassar.includes(b.id))
+      seBrikkerEl.appendChild(seLagBrikke(b));
+  });
+}
+
+function seFlytt(id,plassNr){
+  if(seFerdig)return;
+
+  const noverande=sePlassar.indexOf(id);
+
+  if(plassNr===null){
+    if(noverande>=0)sePlassar[noverande]=null;
+  }else{
+    if(noverande===plassNr)return;
+    const opptatt=sePlassar[plassNr];
+
+    if(noverande>=0)sePlassar[noverande]=opptatt;
+    sePlassar[plassNr]=id;
+  }
+
+  seMeld("");
+  seTegn();
+}
+
+function seKlikkFlytt(id){
+  if(seFerdig)return;
+
+  if(sePlassar.includes(id)){
+    seFlytt(id,null);
+  }else{
+    const ledig=sePlassar.indexOf(null);
+    if(ledig>=0)seFlytt(id,ledig);
+  }
+}
+
+function seFinnMal(x,y){
+  const under=document.elementFromPoint(x,y);
+  if(!under)return null;
+
+  const plass=under.closest(".sePlass");
+  if(plass&&sePlassarEl.contains(plass))
+    return{type:"plass",nr:Number(plass.dataset.plass),el:plass};
+
+  const samling=under.closest("#seBrikker");
+  if(samling)return{type:"samling",el:samling};
+
+  return null;
+}
+
+function seFjernMarkering(){
+  document.querySelectorAll("#sePanel .over").forEach(e=>e.classList.remove("over"));
+}
+
+function seBrikkeNed(e,id,el){
+  if(seFerdig)return;
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+
+  e.preventDefault();
+
+  const startX=e.clientX,startY=e.clientY;
+  const pointerId=e.pointerId;
+  let drar=false,svev=null;
+
+  function beveg(ev){
+    if(ev.pointerId!==pointerId)return;
+
+    if(!drar&&Math.hypot(ev.clientX-startX,ev.clientY-startY)>8){
+      drar=true;
+      svev=el.cloneNode(true);
+      svev.classList.add("seSvev");
+      svev.style.width=el.offsetWidth+"px";
+      svev.style.height=el.offsetHeight+"px";
+      document.body.appendChild(svev);
+      el.classList.add("seDrar");
+    }
+
+    if(drar){
+      svev.style.left=(ev.clientX-svev.offsetWidth/2)+"px";
+      svev.style.top=(ev.clientY-svev.offsetHeight/2)+"px";
+      seFjernMarkering();
+      const mal=seFinnMal(ev.clientX,ev.clientY);
+      if(mal)mal.el.classList.add("over");
+    }
+  }
+
+  function rydd(){
+    document.removeEventListener("pointermove",beveg);
+    document.removeEventListener("pointerup",slipp);
+    document.removeEventListener("pointercancel",avbryt);
+    if(svev)svev.remove();
+    el.classList.remove("seDrar");
+    seFjernMarkering();
+  }
+
+  function slipp(ev){
+    if(ev.pointerId!==pointerId)return;
+
+    const mal=drar?seFinnMal(ev.clientX,ev.clientY):null;
+    const varDra=drar;
+    rydd();
+
+    if(!varDra){
+      seKlikkFlytt(id);
+    }else if(mal){
+      seFlytt(id,mal.type==="plass"?mal.nr:null);
+    }
+  }
+
+  function avbryt(ev){
+    if(ev.pointerId!==pointerId)return;
+    rydd();
+  }
+
+  document.addEventListener("pointermove",beveg);
+  document.addEventListener("pointerup",slipp);
+  document.addEventListener("pointercancel",avbryt);
+}
+
+function seSjekkSvar(){
+  if(seFerdig)return;
+
+  const o=seListe[seIndeks];
+  const plassEl=sePlassarEl.querySelectorAll(".sePlass");
+
+  if(sePlassar.includes(null)){
+    plassEl.forEach((p,i)=>{
+      if(sePlassar[i]===null)p.classList.add("feil");
+    });
+    return;
+  }
+
+  const lagt=sePlassar.map(id=>seBrikker.find(b=>b.id===id).tekst);
+
+  if(lagt.join(" ")===o.ord.join(" ")){
+    seFerdig=true;
+
+    plassEl.forEach(p=>p.classList.add("riktig"));
+
+    if(seForsok===0){
+      seStjerner++;
+      tegnStjerner(seStjernerEl,seStjerner);
+      seMeld("🎉⭐","#23823b");
+    }else{
+      seMeld("🎉","#23823b");
+    }
+
+    seSjekkKnapp.hidden=true;
+    seNullstillKnapp.hidden=true;
+    seNesteKnapp.hidden=false;
+
+    visFyrverkeri();
+
+    if(autoLyd&&"speechSynthesis"in window){
+      const tale=lagTale(seSetning(o));
+      tale.rate=.8;
+      snakkMedPause(tale);
+    }
+
+  }else{
+    seForsok++;
+
+    if(seForsok>=3){
+      /* Ikkje frustrerande: vis rett svar og la eleven gå vidare */
+      seFerdig=true;
+      sePlassar=o.ord.map((_,i)=>i);
+      seTegn();
+
+      sePlassarEl.querySelectorAll(".sePlass").forEach(p=>p.classList.add("riktig"));
+      seMeld("👀","");
+
+      seSjekkKnapp.hidden=true;
+      seNullstillKnapp.hidden=true;
+      seNesteKnapp.hidden=false;
+
+    }else{
+      plassEl.forEach((p,i)=>{
+        p.classList.add(lagt[i]===o.ord[i]?"riktig":"feil");
+      });
+      seMeld("🤔","#b32626");
+    }
+  }
+}
+
+function seNullstill(){
+  if(seFerdig)return;
+  sePlassar=new Array(sePlassar.length).fill(null);
+  seMeld("");
+  seTegn();
+}
+
+function seNesteSetning(){
+  if(!seFerdig)return;
+
+  seIndeks++;
+  let melding="";
+
+  if(seIndeks>=seListe.length){
+    melding="🏆";
+    seListe=seLagListe(seNivaa);
+    seIndeks=0;
+    seStjerner=0;
+    tegnStjerner(seStjernerEl,seStjerner);
+  }
+
+  seVisSetning();
+  if(melding)seMeld(melding,"");
+}
+
+function seLesSetning(){
+  if(!("speechSynthesis"in window)||!seListe.length)return;
+  const tale=lagTale(seSetning(seListe[seIndeks]));
+  tale.rate=.8;
+  snakkMedPause(tale);
+}
+
+seSjekkKnapp.addEventListener("click",seSjekkSvar);
+seNullstillKnapp.addEventListener("click",seNullstill);
+seNesteKnapp.addEventListener("click",seNesteSetning);
+seLydKnapp.addEventListener("click",seLesSetning);
+seNivaaBytt.addEventListener("click",seVisValg);
+document.querySelectorAll(".seNivaaKnapp").forEach(knapp=>{
+  knapp.addEventListener("click",()=>seStartNivaa(Number(knapp.dataset.niva)));
+});
+
+/* =====================================================
    NAVIGASJON: FRAMSIDE ↔ MODULAR
    ===================================================== */
 function visSide(navn){
@@ -2041,9 +2831,13 @@ function visSide(navn){
   leseinnhold.hidden=navn!=="les";
   diktatPanel.hidden=navn!=="diktat";
   sjPanel.hidden=navn!=="stavelse";
+  hvPanel.hidden=navn!=="hoyr";
+  sePanel.hidden=navn!=="setning";
 
   sjNivaaBytt.hidden=true;
-  autoLydKnapp.hidden=!(navn==="diktat"||navn==="stavelse");
+  hvNivaaBytt.hidden=true;
+  seNivaaBytt.hidden=true;
+  autoLydKnapp.hidden=!["diktat","stavelse","hoyr","setning"].includes(navn);
 
   if(navn==="diktat")startDiktat();
   if(navn==="stavelse"){
@@ -2051,6 +2845,16 @@ function visSide(navn){
     const lagra=Number(hentVal("sjNivaa"));
     if(lagra===1||lagra===2)sjStartNivaa(lagra);
     else sjVisValg();
+  }
+  if(navn==="hoyr"){
+    const lagra=Number(hentVal("hvNivaa"));
+    if(lagra===1||lagra===2)hvStartNivaa(lagra);
+    else hvVisValg();
+  }
+  if(navn==="setning"){
+    const lagra=Number(hentVal("seNivaa"));
+    if(lagra===1||lagra===2)seStartNivaa(lagra);
+    else seVisValg();
   }
 
   window.scrollTo(0,0);
