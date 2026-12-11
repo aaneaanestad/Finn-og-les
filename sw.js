@@ -1,4 +1,4 @@
-/* Finn og les – service worker
+/* Ord for ord – service worker
    Gjer at sida og lyden verkar utan nett.
 
    VIKTIG: Når du byter ut lydfiler (same filnamn, ny lyd), må du auke LYD_VERSJON
