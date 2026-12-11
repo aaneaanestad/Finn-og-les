@@ -735,6 +735,7 @@ button:focus-visible,input:focus-visible{
   border:0;border-radius:6px;cursor:pointer;
 }
 #lagreKnapp[hidden],#instKnapp[hidden]{display:none}
+#lagreKnapp.lagret{text-decoration:none;color:#15803d;cursor:default}
 #instOverlegg{
   position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.6);
   display:flex;align-items:center;justify-content:center;padding:16px;
@@ -5228,7 +5229,7 @@ function visInstaller(){
   if(erStandalone())return;
   let h="",k="";
   if(instHendelse){
-    h='<div class="instTrinn"><span class="tegn">📲</span><span>Legg til appen?</span></div>';
+    h='<div class="instTrinn"><span class="tegn">📲</span><span>Legg til på startskjermen?</span></div>';
     k='<button id="instJa" type="button">Ja</button><button id="instNei" type="button">Nei</button>';
   }else if(erIOS()){
     h='<div class="instTrinn"><span class="nr">1</span>'+SVG_DEL+'<span>Trykk her</span></div>'+
@@ -5274,7 +5275,42 @@ if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){
   navigator.serviceWorker.register("sw.js").catch(()=>{});
   lagreKnapp.hidden=false;
 }
+/* Sjekk kva som alt er lagra, og la knappen vise det */
+const LAGRA_TEKST="⬇ Lagre lyd uten nett";
+async function sjekkLagret(forsok){
+  if(!("caches"in window))return;
+  const liste=window.LYD_LISTE;
+  if(!Array.isArray(liste)||!liste.length){
+    if((forsok||0)<20)setTimeout(()=>sjekkLagret((forsok||0)+1),500);
+    return;
+  }
+  try{
+    const navn=(await caches.keys()).filter(n=>n.startsWith("finnogles-lyd-v"));
+    const har=new Set();
+    for(const n of navn){
+      const c=await caches.open(n);
+      for(const r of await c.keys()){
+        const m=r.url.match(/([0-9a-f]{16})\.mp3$/);
+        if(m)har.add(m[1]);
+      }
+    }
+    let n=0;
+    for(const k of liste)if(har.has(k))n++;
+    if(n>=liste.length){
+      lagreKnapp.textContent="✅ Lyd lagret";
+      lagreKnapp.classList.add("lagret");
+      lagreStatus.textContent="Siden virker uten nett.";
+    }else{
+      lagreKnapp.classList.remove("lagret");
+      const pr=Math.round(100*n/liste.length);
+      lagreKnapp.textContent=pr>=1?"⬇ Fortsett lagring ("+pr+" %)":LAGRA_TEKST;
+      if(lagreStatus.textContent==="Siden virker uten nett.")lagreStatus.textContent="";
+    }
+  }catch(e){}
+}
+if(lagreKnapp)setTimeout(sjekkLagret,600);
 async function lagreAltLyd(){
+  if(lagreKnapp.classList.contains("lagret"))return;
   const liste=(window.LYD_LISTE||[]).slice();
   if(!liste.length){lagreStatus.textContent="Lydlisten er ikke lastet ennå. Prøv igjen om litt.";return;}
   lagreKnapp.disabled=true;
@@ -5312,6 +5348,7 @@ async function lagreAltLyd(){
     ?"⚠️ "+feil+" filer ble ikke lagret. Sjekk nettet og trykk igjen."
     :"✅ Lyden er lagret. Siden virker nå uten nett.";
   lagreKnapp.disabled=false;
+  sjekkLagret();
 }
 lagreKnapp.addEventListener("click",lagreAltLyd);
 
