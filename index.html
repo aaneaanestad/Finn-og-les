@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="nb">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finn og les</title>
+<meta name="description" content="Gratis øvelser i norsk lesing, lytting og skriving for nybegynnere (A1).">
+<meta name="theme-color" content="#2563a8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Finn og les">
 
 <style>
 :root {
@@ -225,6 +232,10 @@ button:focus-visible,input:focus-visible{
 .snoflak span{
   position:absolute;top:-25px;color:#dcecf5;opacity:.8;
   animation:snofall linear infinite;
+}
+@media (prefers-reduced-motion:reduce){
+  .snoflak span{animation:none;display:none}
+  .fyrgnist{animation-duration:.01s}
 }
 @keyframes snofall{
   0%{transform:translateY(0) translateX(0) rotate(0deg)}
@@ -457,10 +468,13 @@ button:focus-visible,input:focus-visible{
   gap:8px;margin:14px auto 12px;
 }
 .sePlass{
-  min-width:72px;height:60px;padding:0 4px;
+  min-width:72px;height:64px;padding:0 4px;box-sizing:border-box;
   display:flex;align-items:center;justify-content:center;
   border:3px dashed var(--grense);border-radius:14px;background:var(--knapp);
 }
+/* Fylt plass: ramma ligg tett rundt brikka med jamn avstand */
+.sePlass.full{min-width:0;height:auto;padding:2px;border-radius:18px}
+.sePlass.full .seBrikke{box-shadow:none}
 .sePlass.over{border-color:var(--farge);background:var(--kort)}
 .sePlass.riktig{border:3px solid #399653;background:#d9f4df}
 .sePlass.feil{border:3px solid #d45a5a;background:#ffe0e0}
@@ -486,7 +500,7 @@ button:focus-visible,input:focus-visible{
   transform:scale(1.08);box-shadow:0 8px 18px #00000040;opacity:.95;
 }
 @media(max-width:500px){
-  .sePlass{min-width:54px;height:54px}
+  .sePlass{min-width:54px;height:60px}
   #sePlassar{gap:6px}
   .seBrikke{min-width:50px;height:50px;padding:0 11px;font-size:20px}
   #seBrikker{gap:8px;padding:10px}
@@ -714,6 +728,43 @@ button:focus-visible,input:focus-visible{
   border-radius:999px;padding:3px 7px;margin-top:-2px;
 }
 @media (max-width:350px){.valgmerke{font-size:9.5px;padding:2px 5px}}
+#lagreKnapp,#instKnapp{
+  display:block;margin:14px auto 0;padding:6px 10px;
+  font-size:13px;font-weight:500;text-decoration:underline;
+  background:none;color:#6b7280;
+  border:0;border-radius:6px;cursor:pointer;
+}
+#lagreKnapp[hidden],#instKnapp[hidden]{display:none}
+#instOverlegg{
+  position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.6);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+#instOverlegg[hidden]{display:none}
+#instBoks{
+  width:100%;max-width:380px;background:#fff;border-radius:22px;
+  padding:22px 20px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);
+  max-height:94vh;overflow:auto;
+}
+#instBoks img{width:76px;height:76px;border-radius:18px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+#instBoks h2{font-size:21px;margin:12px 0 14px;color:#1f2937}
+.instTrinn{
+  display:flex;align-items:center;gap:14px;text-align:left;
+  background:#f1f5f9;border-radius:14px;padding:10px 14px;margin:9px 0;
+  font-size:17px;font-weight:600;color:#1f2937;
+}
+.instTrinn svg{flex:none;width:38px;height:38px;stroke:#2563a6}
+.instTrinn .nr{flex:none;width:26px;height:26px;border-radius:50%;background:#2563a6;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:15px}
+.instTrinn .tegn{flex:none;width:38px;text-align:center;font-size:30px;line-height:1;color:#2563a6}
+#instKnapper{display:flex;gap:12px;margin-top:16px}
+#instKnapper button{
+  flex:1;min-height:56px;font-size:21px;font-weight:700;border-radius:14px;cursor:pointer;
+  border:2px solid rgba(0,0,0,.15);box-shadow:0 3px 0 rgba(0,0,0,.15);
+}
+#instJa{background:#b5e48c;color:#1f2937}
+#instNei,#instOk{background:#e5e7eb;color:#1f2937}
+.instMerk{font-size:14px;color:#6b7280;margin-top:10px}
+#lagreStatus{margin:6px 8px 0;text-align:center;font-size:13px;color:#6b7280;min-height:1.2em}
 .signatur{
   margin:18px 8px 2px;text-align:center;font-size:12px;line-height:1.5;color:#6b7280;
 }
@@ -744,11 +795,21 @@ button:focus-visible,input:focus-visible{
             aria-label="Automatisk opplesing" title="Automatisk opplesing">🔔</button>
   </div>
 
+  <!-- LEGG TIL PÅ STARTSKJERMEN -->
+  <div id="instOverlegg" hidden role="dialog" aria-modal="true" aria-labelledby="instTittel">
+    <div id="instBoks">
+      <img src="ikon-192.png" alt="">
+      <h2 id="instTittel">Legg til på startskjermen</h2>
+      <div id="instInnhald"></div>
+      <div id="instKnapper"></div>
+    </div>
+  </div>
+
   <!-- QR-KODE TIL SIDEN (skann for å åpne appen) -->
   <div id="qrOverlegg" hidden>
     <div id="qrBoks">
     <div id="qrKort">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM36 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM26 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM36 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM35 18h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM19 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM36 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM36 21h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM34 22h1v1h-1zM35 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM25 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM23 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM32 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM6 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM36 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM36 28h1v1h-1zM12 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM19 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM14 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM28 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM16 35h1v1h-1zM19 35h1v1h-1zM22 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM27 35h1v1h-1zM29 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM19 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM24 36h1v1h-1zM26 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM31 36h1v1h-1zM35 36h1v1h-1z" fill="#000"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM36 13h1v1h-1zM4 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM26 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM26 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM36 16h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM26 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM35 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM36 20h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM36 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM34 22h1v1h-1zM35 22h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM32 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM35 28h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM19 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM28 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM18 35h1v1h-1zM19 35h1v1h-1zM22 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM27 35h1v1h-1zM29 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM16 36h1v1h-1zM19 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM24 36h1v1h-1zM26 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM31 36h1v1h-1zM35 36h1v1h-1z" fill="#000"/></svg>
       <button id="qrLukk" type="button" aria-label="Lukk" title="Lukk">✕</button>
     </div>
     <div id="qrAdresse">aaneaanestad.github.io/Finn-og-les</div>
@@ -789,6 +850,10 @@ button:focus-visible,input:focus-visible{
     </div>
     <button id="qrKnapp" type="button"
             aria-label="QR-kode" title="QR-kode">QR</button>
+    <button id="lagreKnapp" type="button" hidden
+            title="Lagre lyden på enheten, så siden virker uten nett">⬇ Lagre lyd uten nett</button>
+    <button id="instKnapp" type="button" hidden>📲 Legg til på startskjermen</button>
+    <p id="lagreStatus" aria-live="polite"></p>
     <p class="signatur">Laget av Kristian Aanestad · Gratis til bruk i norskopplæring<br>Nettsiden samler ikke inn personopplysninger</p>
   </div>
 
@@ -1707,6 +1772,12 @@ function delTekstIStavingar(tekst){
   return tekst.replace(/\p{L}+/gu,ord=>ord.length<=2?ord:delIStavingar(ord).join("·"));
 }
 
+/* Bland rekkjefølgja på svaralternativa (ellers er det rette svaret oftast i midten) */
+function blandSvar(o){
+  const rek=sjStokk(o.alternativer.map((_,i)=>i));
+  return Object.assign({},o,{alternativer:rek.map(i=>o.alternativer[i]),riktig:rek.indexOf(o.riktig)});
+}
+
 /* LES OPPGÅVER */
 if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0){
 
@@ -1726,7 +1797,7 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
   const stavknapp=document.getElementById("stavknapp");
   const sporsmalStavknapp=document.getElementById("sporsmalStavknapp");
 
-  let liste=[...oppgaver].sort(()=>Math.random()-.5).slice(0,RUNDE.les);
+  let liste=sjStokk(oppgaver).slice(0,RUNDE.les).map(blandSvar);
   const totaltAntall=liste.length;
   /* Rundenummer: 1 ved vanleg start, auto-opp etter «Neste runde» */
   let rundeNr=1;
@@ -1999,8 +2070,7 @@ const diktatOrd=[
 
 /* Klær og sko */
 "bukse","bukser","genser","gensere","skjorte","skjorter",
-"t-skjorte","jakke","jakker","kåpe","kjole","kjoler",
-"skjørt","sokker","strømper","sko","støvler","sandaler",
+"t-skjorte","jakke","jakker","kåpe","skjørt","sokker","strømper","sko","støvler","sandaler",
 "lue","votter","hansker","skjerf","undertøy","pysjamas",
 "shorts","belte","lommebok","sekk","veske","caps",
 "regnjakke","regnbukse","badetøy","klær","størrelse",
@@ -2044,11 +2114,11 @@ const diktatOrd=[
 "vase","blomsterpotte","stearinlys","fjernkontroll",
 
 /* Mat og drikke */
-"brød","smør","ost","melk","vann","juice","kaffe","te",
+"brød","smør","ost","melk","vann","kaffe","te",
 "egg","kjøtt","fisk","kylling","ris","pasta","suppe",
-"middag","frokost","lunsj","matpakke","yoghurt","fløte",
+"middag","frokost","lunsj","matpakke","fløte",
 "sukker","salt","pepper","mel","havregryn","potetmos",
-"pizza","pølse","skinke","syltetøy","honning","sjokolade",
+"pølse","skinke","syltetøy","honning","sjokolade",
 
 /* Transport og steder */
 "buss","tog","trikk","fly","båt","sykkel","bil",
@@ -2151,7 +2221,7 @@ function startDiktat(){
   window.speechSynthesis?.cancel();
 
   const kjelde=unikeDiktatOrd.filter(o=>dkNivaa===1?DIKTAT_LETT.has(o):!DIKTAT_LETT.has(o));
-  diktatListe=kjelde.sort(()=>Math.random()-.5);
+  diktatListe=sjStokk(kjelde);
   diktatIndeks=0;
   dkOppdaterKnapp();
   dkNivaaBytt.hidden=false;
@@ -2245,7 +2315,7 @@ function gåTilNesteDiktatOrd(){
   diktatIndeks++;
 
   if(diktatIndeks>=diktatListe.length){
-    diktatListe.sort(()=>Math.random()-.5);
+    diktatListe=sjStokk(diktatListe);
     diktatIndeks=0;
 
     diktatTilbakemelding.textContent="🎉";
@@ -3331,8 +3401,10 @@ function seTegn(){
     plass.className="sePlass";
     plass.dataset.plass=i;
 
-    if(id!==null)
+    if(id!==null){
+      plass.classList.add("full");
       plass.appendChild(seLagBrikke(seBrikker.find(b=>b.id===id)));
+    }
 
     if(i<sePlassar.length-1){
       sePlassarEl.appendChild(plass);
@@ -4954,7 +5026,8 @@ function stVisSpm(){
   stSpmMeldEl.textContent="";
   stSpmNesteKnapp.hidden=true;
   stSpmSvarEl.innerHTML="";
-  sp.alt.forEach((t,nr)=>{
+  sjStokk(sp.alt.map((_,i)=>i)).forEach(nr=>{
+    const t=sp.alt[nr];
     const b=document.createElement("button");
     b.type="button";
     b.className="svar";
@@ -5010,7 +5083,7 @@ stSpmNesteKnapp.addEventListener("click",stNesteSpm);
 /* =====================================================
    NAVIGASJON: FRAMSIDE ↔ MODULAR
    ===================================================== */
-function visSide(navn){
+function visSideIntern(navn){
   stStopp();
   window.speechSynthesis?.cancel();
 
@@ -5110,7 +5183,137 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")qrOverlegg.hidden=tr
 document.querySelectorAll(".valgknapp[data-side]").forEach(knapp=>{
   knapp.addEventListener("click",()=>visSide(knapp.dataset.side));
 });
-hjemKnapp.addEventListener("click",()=>visSide("hjem"));
+/* TILBAKE-KNAPPEN: «tilbake» på mobilen går til framsida i staden for å forlate siden */
+let sideHistorikk=true;
+try{history.replaceState({side:"hjem"},"");}catch(e){sideHistorikk=false;}
+function visSide(navn){
+  visSideIntern(navn);
+  if(!sideHistorikk)return;
+  try{
+    const naa=(history.state&&history.state.side)||"hjem";
+    if(navn!=="hjem"&&naa==="hjem")history.pushState({side:navn},"");
+    else if(navn!=="hjem")history.replaceState({side:navn},"");
+  }catch(e){}
+}
+window.addEventListener("popstate",e=>{
+  visSideIntern((e.state&&e.state.side)||"hjem");
+});
+hjemKnapp.addEventListener("click",()=>{
+  const naa=sideHistorikk&&history.state&&history.state.side;
+  if(naa&&naa!=="hjem")history.back();   /* popstate viser framsida */
+  else visSideIntern("hjem");
+});
+
+/* LEGG TIL PÅ STARTSKJERMEN: Android får «Ja», iPhone får bilderettleiing */
+const instOverlegg=document.getElementById("instOverlegg");
+const instInnhald=document.getElementById("instInnhald");
+const instKnapper=document.getElementById("instKnapper");
+const instKnapp=document.getElementById("instKnapp");
+let instHendelse=null;
+const erStandalone=()=>(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+const erIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const SVG_DEL='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>';
+const SVG_PLUSS='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();instHendelse=e;
+  /* kom hendinga etter at dialogen alt var vist (reserveutgåva)? Bytt til Ja/Nei */
+  if(!instOverlegg.hidden&&!erIOS())visInstaller();
+});
+window.addEventListener("appinstalled",()=>{instOverlegg.hidden=true;instKnapp.hidden=true;});
+function instLukk(husk){
+  instOverlegg.hidden=true;
+  if(husk)try{lagreVal("instNei","1");}catch(e){}
+}
+function visInstaller(){
+  if(erStandalone())return;
+  let h="",k="";
+  if(instHendelse){
+    h='<div class="instTrinn"><span class="tegn">📲</span><span>Legg til appen?</span></div>';
+    k='<button id="instJa" type="button">Ja</button><button id="instNei" type="button">Nei</button>';
+  }else if(erIOS()){
+    h='<div class="instTrinn"><span class="nr">1</span>'+SVG_DEL+'<span>Trykk her</span></div>'+
+      '<div class="instTrinn"><span class="nr">2</span>'+SVG_PLUSS+'<span>Legg til på Hjem-skjerm</span></div>'+
+      '<div class="instTrinn"><span class="nr">3</span><span class="tegn">✔</span><span>Legg til</span></div>'+
+      '<div class="instMerk">Bruk Safari. Del-ikonet står nederst (iPad: øverst).</div>';
+    k='<button id="instOk" type="button">OK</button>';
+  }else{
+    h='<div class="instTrinn"><span class="nr">1</span><span class="tegn">⋮</span><span>Trykk her (meny)</span></div>'+
+      '<div class="instTrinn"><span class="nr">2</span>'+SVG_PLUSS+'<span>Legg til på startskjermen</span></div>'+
+      '<div class="instTrinn"><span class="nr">3</span><span class="tegn">✔</span><span>Legg til / Installer</span></div>';
+    k='<button id="instOk" type="button">OK</button>';
+  }
+  instInnhald.innerHTML=h;instKnapper.innerHTML=k;
+  instOverlegg.hidden=false;
+  const ja=document.getElementById("instJa"),nei=document.getElementById("instNei"),ok=document.getElementById("instOk");
+  if(ja)ja.addEventListener("click",async()=>{
+    const hend=instHendelse;instHendelse=null;
+    instOverlegg.hidden=true;
+    try{await hend.prompt();await hend.userChoice;}catch(e){}
+  });
+  if(nei)nei.addEventListener("click",()=>instLukk(true));
+  if(ok)ok.addEventListener("click",()=>instLukk(true));
+}
+instOverlegg.addEventListener("click",e=>{if(e.target===instOverlegg)instLukk(false);});
+if(!erStandalone())instKnapp.hidden=false;
+instKnapp.addEventListener("click",visInstaller);
+/* QR-koden har ?installer i adressa: vis dialogen automatisk første gongen */
+try{
+  if(/[?&]installer\b/.test(location.search)&&!erStandalone()&&!hentVal("instNei")){
+    /* Android gir beskjed om at installering er mogleg litt etter oppstart: gi han tid */
+    setTimeout(()=>{
+      if(instHendelse||erIOS())visInstaller();
+      else setTimeout(visInstaller,1600);
+    },900);
+  }
+}catch(e){}
+
+/* PWA: gjer at siden og lyden kan brukast utan nett */
+const lagreKnapp=document.getElementById("lagreKnapp");
+const lagreStatus=document.getElementById("lagreStatus");
+if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+  lagreKnapp.hidden=false;
+}
+async function lagreAltLyd(){
+  const liste=(window.LYD_LISTE||[]).slice();
+  if(!liste.length){lagreStatus.textContent="Lydlisten er ikke lastet ennå. Prøv igjen om litt.";return;}
+  lagreKnapp.disabled=true;
+  lagreStatus.textContent="Forbereder …";
+  try{
+    await navigator.serviceWorker.ready;
+    if(!navigator.serviceWorker.controller){
+      await new Promise(r=>{
+        navigator.serviceWorker.addEventListener("controllerchange",r,{once:true});
+        setTimeout(r,4000);
+      });
+    }
+  }catch(e){}
+  if(!navigator.serviceWorker.controller){
+    lagreStatus.textContent="Last siden på nytt og prøv igjen.";
+    lagreKnapp.disabled=false;
+    return;
+  }
+  let ferdig=0,feil=0;
+  const kø=liste.slice();
+  async function arb(){
+    while(kø.length){
+      const k=kø.shift();
+      try{
+        const r=await fetch(LYD_MAPPE+k+".mp3");
+        if(r.ok)await r.arrayBuffer();else feil++;
+      }catch(e){feil++;}
+      ferdig++;
+      if(ferdig%20===0||ferdig===liste.length)
+        lagreStatus.textContent="Lagrer … "+Math.round(100*ferdig/liste.length)+" %";
+    }
+  }
+  await Promise.all(Array.from({length:4},arb));
+  lagreStatus.textContent=feil
+    ?"⚠️ "+feil+" filer ble ikke lagret. Sjekk nettet og trykk igjen."
+    :"✅ Lyden er lagret. Siden virker nå uten nett.";
+  lagreKnapp.disabled=false;
+}
+lagreKnapp.addEventListener("click",lagreAltLyd);
 
 visAutoLyd();
 visTema();
