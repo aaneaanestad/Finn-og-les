@@ -1081,8 +1081,96 @@ let lydAvbrutt=null;
 
 /* Førehandslasting: lydfila ligg klar i minnet før eleven trykkjer,
    og vi måler stilla i starten av fila slik at ho kan hoppast over. */
-const lydBlob=new Map(),lydStart=new Map(),lydHenter=new Set();
+const lydBlob=new Map(),lydStart=new Map(),lydHenter=new Set(),lydInfo=new Map();
 let lydKontekst=null;
+/* Finn kor sjølve talen startar og sluttar, og kvar det er pausar (til ordmarkering) */
+function lydEnvelope(ab){
+  const sr=ab.sampleRate,d=ab.getChannelData(0),fr=Math.max(1,Math.round(sr*0.01));
+  const n=Math.floor(d.length/fr),rms=new Float32Array(n);
+  for(let f=0;f<n;f++){
+    let e=0;const a=f*fr;
+    for(let i=0;i<fr;i++){const v=d[a+i];e+=v*v;}
+    rms[f]=Math.sqrt(e/fr);
+  }
+  const sortert=Array.from(rms).sort((x,y)=>x-y);
+  const p95=sortert[Math.floor(n*0.95)]||0;
+  const grense=Math.max(0.004,0.06*p95);
+  const akt=Array.from(rms,v=>v>grense);
+  /* korte hòl (under 60 ms) er ikkje pausar */
+  let i=0;
+  while(i<n){
+    if(!akt[i]){
+      let j=i;while(j<n&&!akt[j])j++;
+      if(j-i<6&&i>0&&j<n)for(let k=i;k<j;k++)akt[k]=true;
+      i=j;
+    }else i++;
+  }
+  let fra=0;while(fra<n&&!akt[fra])fra++;
+  let til=n-1;while(til>fra&&!akt[til])til--;
+  const pauser=[];
+  i=fra;
+  while(i<=til){
+    if(!akt[i]){
+      let j=i;while(j<=til&&!akt[j])j++;
+      if(j-i>=18)pauser.push({a:i*0.01,b:j*0.01});
+      i=j;
+    }else i++;
+  }
+  return {start:fra*0.01,slutt:(til+1)*0.01,pauser};
+}
+
+/* Tidspunkt for kvart ord: staving-vekta, med ankerpunkt i pausane mellom setningar */
+function lydTidslinje(tekst,info,varigheit,hopp){
+  const ord=[],re=/\S+/g;let m;
+  while((m=re.exec(tekst))){
+    const w=m[0],l=w.toLowerCase();
+    let sy=(l.match(/[aeiouyæøåéèêóòôáàäöü]+/g)||[]).length;
+    if(!sy&&/\d/.test(l))sy=2;
+    sy=Math.max(1,sy);
+    ord.push({v:sy+0.6,sett:/[.!?…]["»”')\]]*$/.test(w),komma:/[,;:–—]$/.test(w)});
+  }
+  if(!ord.length)return null;
+  const gr=[];let cur=[];
+  ord.forEach((o,k)=>{cur.push(k);if(o.sett){gr.push(cur);cur=[];}});
+  if(cur.length)gr.push(cur);
+  const start=info?info.start:Math.max(0,hopp);
+  const slutt=info?info.slutt:Math.max(start+0.5,(varigheit||0)-0.25);
+  const trengs=gr.length-1;
+  let anker=null;
+  if(info&&trengs>0){
+    const kand=info.pauser.filter(p=>p.a>start&&p.b<slutt);
+    if(kand.length>=trengs)anker=kand.slice().sort((x,y)=>(y.b-y.a)-(x.b-x.a)).slice(0,trengs).sort((x,y)=>x.a-y.a);
+  }
+  const tider=new Array(ord.length).fill(0);
+  const fordel=(idx,a,b)=>{
+    let tot=0;idx.forEach(k=>{tot+=ord[k].v+(ord[k].komma?0.5:0);});
+    let t=a;
+    idx.forEach(k=>{tider[k]=t;t+=(ord[k].v+(ord[k].komma?0.5:0))/tot*(b-a);});
+  };
+  if(anker){
+    gr.forEach((idx,g)=>{
+      const a=g===0?start:anker[g-1].b;
+      const b=g===gr.length-1?slutt:anker[g].a;
+      fordel(idx,a,b);
+    });
+  }else{
+    /* utan ankerpunkt: alle ord i ei rekkje, med lita pause etter setningar */
+    const alle=gr.map((idx,g)=>{
+      let w=0;idx.forEach(k=>{w+=ord[k].v+(ord[k].komma?0.5:0);});
+      return {idx,w,p:g<gr.length-1?1.2:0};
+    });
+    let tot=0;alle.forEach(x=>{tot+=x.w+x.p;});
+    let t=start;
+    const span=slutt-start;
+    alle.forEach(x=>{
+      const bred=x.w/tot*span;
+      fordel(x.idx,t,t+bred);
+      t+=bred+x.p/tot*span;
+    });
+  }
+  return tider;
+}
+
 function lydMaalStart(url,buf){
   try{
     const AC=window.AudioContext||window.webkitAudioContext;
@@ -1097,6 +1185,7 @@ function lydMaalStart(url,buf){
         const sek=Math.max(0,i/ab.sampleRate-0.03);
         lydStart.set(url,sek<0.04?0:sek);
       }catch(e){}
+      try{lydInfo.set(url,lydEnvelope(ab));}catch(e){}
     };
     const pr=lydKontekst.decodeAudioData(buf.slice(0),ok,()=>{});
     if(pr&&pr.catch)pr.catch(()=>{});
@@ -1139,6 +1228,7 @@ function spillFil(tekst,rate,val){
   const avslutt=ok=>{
     if(ferdig)return;
     ferdig=true;
+    stoppTikk();
     rydd();
     if(ok||starta){if(val.slutt)val.slutt();}
     else if(val.feil)val.feil();
@@ -1146,28 +1236,43 @@ function spillFil(tekst,rate,val){
   lydAvbrutt=()=>{
     if(ferdig)return;
     ferdig=true;
+    stoppTikk();
     if(val.slutt)val.slutt();
   };
 
-  /* Ordgrenser (omtrentleg) til markering mens teksten blir lesen */
-  let delar=[],totalt=0,sistOrd=-1;
+  /* Ordgrenser til markering mens teksten blir lesen */
+  let delar=[],sistOrd=-1,tid=null,tidMedInfo=false,raf=0;
   if(val.bound&&val.tekst){
     const re=/\S+/g;let m;
-    while((m=re.exec(val.tekst))){
-      delar.push({i:m.index,fra:totalt});
-      totalt+=m[0].length+1;
-    }
+    while((m=re.exec(val.tekst)))delar.push({i:m.index});
   }
-  const grense=f=>{
-    if(!delar.length)return;
-    const pos=f*totalt;
-    let nr=0;
-    for(let k=0;k<delar.length;k++){if(delar[k].fra<=pos)nr=k;}
-    if(nr!==sistOrd){
+  const settOrd=nr=>{
+    if(nr!==sistOrd&&delar[nr]){
       sistOrd=nr;
       val.bound({name:"word",charIndex:delar[nr].i});
     }
   };
+  const oppdaterOrd=()=>{
+    if(!delar.length)return;
+    const inf=lydInfo.get(url);
+    if(!tid||(inf&&!tidMedInfo)){
+      if(inf||lydEl.duration>0){
+        tid=lydTidslinje(val.tekst,inf,lydEl.duration,hopp);
+        tidMedInfo=!!inf;
+      }
+    }
+    if(!tid){settOrd(0);return;}
+    const t=lydEl.currentTime;
+    let nr=0;
+    for(let k=0;k<tid.length;k++){if(tid[k]<=t)nr=k;else break;}
+    settOrd(nr);
+  };
+  const tikk=()=>{
+    if(ferdig)return;
+    oppdaterOrd();
+    raf=requestAnimationFrame(tikk);
+  };
+  const stoppTikk=()=>{if(raf){cancelAnimationFrame(raf);raf=0;}};
 
   const url=LYD_MAPPE+lydNokkel(tekst)+".mp3";
   const hopp=lydStart.get(url)||0;
@@ -1185,12 +1290,10 @@ function spillFil(tekst,rate,val){
     if(starta)return;
     starta=true;
     if(val.start)val.start();
-    grense(0);
+    settOrd(0);
+    if(delar.length)tikk();
   };
-  lydEl.ontimeupdate=()=>{
-    const d=lydEl.duration-hopp;
-    if(d>0)grense(Math.max(0,Math.min(.999,(lydEl.currentTime-hopp)/d)));
-  };
+  lydEl.ontimeupdate=oppdaterOrd;
   lydEl.onended=()=>avslutt(true);
   lydEl.onerror=()=>avslutt(false);
 
