@@ -680,9 +680,11 @@ button:focus-visible,input:focus-visible{
 /* HISTORIER */
 #stPanel{max-width:640px;margin:0 auto}
 .stNivaaTittel{font-size:26px;text-align:center;margin:18px 0 8px}
-.stListe{display:grid;gap:10px}
-.stKort{background:#fff4d6;font-size:clamp(19px,5vw,24px);min-height:0}
-.stKort .stFerdig{margin-left:auto;font-size:26px}
+.stListe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stKort{background:#fff4d6;font-size:clamp(15px,4.2vw,19px);min-height:112px;position:relative;
+  flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:12px 6px;line-height:1.2}
+.stKort .valgikon{font-size:36px}
+.stKort .stFerdig{position:absolute;top:4px;right:8px;font-size:22px}
 .stKort.stNy{box-shadow:0 0 0 5px #ffd166,0 4px 0 #00000026}
 #stTittel{font-size:clamp(24px,6vw,30px);font-weight:800;text-align:center;margin:6px 0 10px}
 #stTekst{font-size:clamp(23px,5.4vw,29px);line-height:1.55;padding:6px 4px}
@@ -690,6 +692,7 @@ button:focus-visible,input:focus-visible{
 .stSetn.aktiv{background:#fff1c2}
 .stOrd{display:inline;border-radius:6px;padding:1px 3px;cursor:pointer}
 .stOrd.lest{background:#ffcf5c;color:#202020}
+.stEmoji{font-size:1.15em;line-height:1}
 #stKontroller{display:flex;justify-content:center;align-items:center;gap:14px;margin:14px 0 8px}
 #stKontroller button{width:58px;height:58px;padding:0;font-size:26px;border-radius:50%;
   background:var(--knapp);color:var(--tekst);border:1px solid var(--grense)}
@@ -705,6 +708,12 @@ button:focus-visible,input:focus-visible{
 #stSpmMeld{min-height:34px;text-align:center;font-size:24px;margin:8px 0}
 #stSpmNeste{display:block;margin:6px auto;font-size:28px;padding:8px 28px;background:var(--farge);color:#fff}
 #stSpmNeste[hidden]{display:none}
+.valgmerke{
+  display:inline-block;font-size:11px;font-weight:700;line-height:1.2;white-space:nowrap;
+  color:#7a2e1d;background:#ffffffb3;border:1px solid #00000026;
+  border-radius:999px;padding:3px 7px;margin-top:-2px;
+}
+@media (max-width:350px){.valgmerke{font-size:9.5px;padding:2px 5px}}
 </style>
 </head>
 
@@ -773,6 +782,7 @@ button:focus-visible,input:focus-visible{
       <button class="valgknapp" type="button" data-side="historie">
         <span class="valgikon" aria-hidden="true">📚</span>
         <span>Historier</span>
+        <span class="valgmerke">Beta – ny lyd kommer</span>
       </button>
     </div>
     <button id="qrKnapp" type="button"
@@ -3474,8 +3484,8 @@ window.__lydOversikt=function(){
     d.forEach(st=>leggTil(st+"@"+ord,lydNokkel(ord),6,st));
   });
   SJ_ALLE.forEach(st=>leggTil(st,null,6));
-  HISTORIER.forEach(h=>h.setninger.forEach(t=>leggTil(t,null,3)));
-  HISTORIER.forEach(h=>h.setninger.forEach(t=>t.split(" ").forEach(del=>{
+  HISTORIER.forEach(h=>h.setninger.forEach(t=>leggTil(stRen(t),null,3)));
+  HISTORIER.forEach(h=>h.setninger.forEach(t=>stRen(t).split(" ").forEach(del=>{
     const o=del.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"");
     if(o)leggTil(o,null,7);
   })));
@@ -3717,43 +3727,44 @@ const HISTORIER=[
 "id": "rev",
 "ikon": "🦊",
 "niva": 2,
-"tittel": "Reven og druene",
+"tittel": "Reven og kråka",
 "setninger": [
-"Det var en gang en rev.",
+"Det var en gang en rev 🦊.",
 "Reven er veldig sulten.",
-"Han ser noen store druer.",
-"Druene henger høyt i et tre.",
-"Reven hopper, men han når ikke druene.",
-"Han hopper igjen og igjen.",
-"Så blir han sliten.",
-"Reven sier: Druene er sure.",
-"Så går han bort."
+"Han ser en kråke 🐦 i et tre.",
+"Kråka har en stor ost 🧀.",
+"Reven vil ha osten.",
+"Han sier: Du har så fin stemme!",
+"Kan du synge for meg?",
+"Kråka åpner nebbet og synger.",
+"Osten faller ned.",
+"Reven tar osten og løper bort."
 ],
 "sporsmal": [
 {
-"q": "Hvorfor spiser ikke reven druene?",
+"q": "Hva har kråka?",
 "alt": [
-"Han liker ikke druer",
-"Han når dem ikke",
-"Han er ikke sulten"
-],
-"riktig": 1
-},
-{
-"q": "Hvor henger druene?",
-"alt": [
-"På et bord",
-"Høyt i et tre",
-"I en kurv"
+"En fisk",
+"En ost",
+"Et egg"
 ],
 "riktig": 1
 },
 {
 "q": "Hva sier reven?",
 "alt": [
-"Druene er sure",
-"Druene er gode",
-"Jeg vil ha mer"
+"Du er så stor",
+"Du har så fin stemme",
+"Du er så sulten"
+],
+"riktig": 1
+},
+{
+"q": "Hvem får osten til slutt?",
+"alt": [
+"Reven",
+"Kråka",
+"Ingen"
 ],
 "riktig": 0
 }
@@ -3863,9 +3874,9 @@ const HISTORIER=[
 "Den første er liten, den andre er stor, og den tredje er veldig stor.",
 "De vil spise gress på fjellet.",
 "Men de må gå over en bro.",
-"Under broen bor et stort troll.",
+"Under broen bor et stort troll 👹.",
 "Først går den lille bukken over broen.",
-"Trollet roper: Hvem går over broen min?",
+"Trollet 👹 roper: Hvem går over broen min?",
 "Den lille bukken sier: Vent på broren min, han er stor!",
 "Trollet venter, og så kommer den andre bukken.",
 "Til slutt kommer den tredje bukken.",
@@ -3911,14 +3922,14 @@ const HISTORIER=[
 "Ola er en gutt som passer sauer.",
 "Han sitter alene på fjellet.",
 "Det er kjedelig, og Ola vil ha litt moro.",
-"Han roper: Ulv, ulv!",
+"Han roper: Ulv, ulv! 🐺",
 "Folk løper opp til ham.",
 "Men det er ingen ulv. Ola ler.",
 "Folkene er sinte.",
 "Neste dag roper Ola igjen.",
 "Folkene kommer igjen, men det er ingen ulv.",
-"Dagen etter kommer det en stor ulv.",
-"Ola roper: Ulv, ulv! Hjelp!",
+"Dagen etter kommer det en stor ulv 🐺.",
+"Ola roper: Ulv, ulv! 🐺 Hjelp!",
 "Men ingen kommer, for folk tror ikke på ham."
 ],
 "sporsmal": [
@@ -3958,16 +3969,16 @@ const HISTORIER=[
 "tittel": "Den nye naboen",
 "setninger": [
 "Mina flytter til en ny leilighet.",
-"Hun kjenner ingen i huset.",
+"Hun kjenner ingen i blokka.",
 "En dag banker det på døra.",
 "Det er naboen, en eldre dame.",
 "Hun heter Berit og har med seg en kake.",
-"Velkommen til huset, sier Berit.",
+"Velkommen til blokka, sier Berit.",
 "Mina blir veldig glad.",
 "De drikker kaffe og spiser kake sammen.",
 "Berit forteller om bydelen.",
 "Hun viser hvor butikken og apoteket ligger.",
-"Nå har Mina en ny venn i huset."
+"Nå har Mina en ny venn i blokka."
 ],
 "sporsmal": [
 {
@@ -4046,6 +4057,564 @@ const HISTORIER=[
 "riktig": 1
 }
 ]
+},
+{
+"id": "bamse",
+"ikon": "🐶",
+"niva": 1,
+"tittel": "Hunden Bamse",
+"setninger": [
+"Bamse er en hund.",
+"Han er stor og brun.",
+"Bamse bor hos Ali.",
+"Hver dag går de en tur.",
+"Bamse liker å løpe.",
+"Han liker også å bade.",
+"Så får han mat.",
+"Bamse er en glad hund."
+],
+"sporsmal": [
+{
+"q": "Hvilken farge har Bamse?",
+"alt": [
+"Brun",
+"Svart",
+"Hvit"
+],
+"riktig": 0
+},
+{
+"q": "Hvem bor Bamse hos?",
+"alt": [
+"Hos Ali",
+"Hos Mina",
+"Hos Per"
+],
+"riktig": 0
+},
+{
+"q": "Hva liker Bamse?",
+"alt": [
+"Å løpe",
+"Å lese",
+"Å sykle"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "kafe",
+"ikon": "☕",
+"niva": 1,
+"tittel": "På kafeen",
+"setninger": [
+"Mina går på kafé.",
+"Hun kjøper kaffe og en kake.",
+"Kaffen koster førti kroner.",
+"Kaka koster tretti kroner.",
+"Hun sitter ved et bord.",
+"Hun leser en bok.",
+"Mina er glad."
+],
+"sporsmal": [
+{
+"q": "Hva kjøper Mina?",
+"alt": [
+"Kaffe og kake",
+"Te og brød",
+"Melk og ost"
+],
+"riktig": 0
+},
+{
+"q": "Hva koster kaffen?",
+"alt": [
+"Førti kroner",
+"Tretti kroner",
+"Tjue kroner"
+],
+"riktig": 0
+},
+{
+"q": "Hva gjør Mina på kafeen?",
+"alt": [
+"Hun leser en bok",
+"Hun skriver et brev",
+"Hun ser på TV"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "bursdag",
+"ikon": "🎂",
+"niva": 1,
+"tittel": "Bursdag",
+"setninger": [
+"I dag har Tom bursdag.",
+"Han er ti år.",
+"Mamma baker en kake.",
+"Venner kommer på besøk.",
+"De synger for Tom.",
+"Tom får en gave.",
+"Gaven er en ball.",
+"Tom er veldig glad."
+],
+"sporsmal": [
+{
+"q": "Hvor gammel er Tom?",
+"alt": [
+"Ti år",
+"Syv år",
+"Tolv år"
+],
+"riktig": 0
+},
+{
+"q": "Hvem baker kaka?",
+"alt": [
+"Mamma",
+"Pappa",
+"Bestemor"
+],
+"riktig": 0
+},
+{
+"q": "Hva får Tom?",
+"alt": [
+"En bok",
+"En ball",
+"En sykkel"
+],
+"riktig": 1
+}
+]
+},
+{
+"id": "skogtur",
+"ikon": "🌲",
+"niva": 1,
+"tittel": "Tur i skogen",
+"setninger": [
+"Familien går en tur i skogen.",
+"Det er fint vær.",
+"De ser en fugl 🐦 i et tre.",
+"De ser også et ekorn 🐿️.",
+"Barna plukker blomster.",
+"De spiser matpakke.",
+"Så går de hjem."
+],
+"sporsmal": [
+{
+"q": "Hvor går familien?",
+"alt": [
+"I byen",
+"I skogen",
+"På fjellet"
+],
+"riktig": 1
+},
+{
+"q": "Hva ser de i treet?",
+"alt": [
+"En fugl",
+"En rev",
+"En elg"
+],
+"riktig": 0
+},
+{
+"q": "Hva spiser de?",
+"alt": [
+"Suppe",
+"Is",
+"Matpakke"
+],
+"riktig": 2
+}
+]
+},
+{
+"id": "griser",
+"ikon": "🐷",
+"niva": 2,
+"tittel": "De tre grisene",
+"setninger": [
+"Det var en gang tre små griser 🐷.",
+"De bygger hvert sitt hus.",
+"Den første grisen bygger et hus av halm 🌾.",
+"Den andre bygger et hus av tre.",
+"Den tredje bygger et hus av stein 🧱.",
+"Så kommer en stor, sulten ulv 🐺.",
+"Ulven blåser ned halmhuset og trehuset.",
+"Men steinhuset står.",
+"Grisene er trygge, og ulven går bort."
+],
+"sporsmal": [
+{
+"q": "Hvor mange griser er det?",
+"alt": [
+"To",
+"Fire",
+"Tre"
+],
+"riktig": 2
+},
+{
+"q": "Hvilket hus står?",
+"alt": [
+"Halmhuset",
+"Trehuset",
+"Steinhuset"
+],
+"riktig": 2
+},
+{
+"q": "Hva gjør ulven til slutt?",
+"alt": [
+"Han går bort",
+"Han spiser grisene",
+"Han bygger et hus"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "lovemus",
+"ikon": "🦁",
+"niva": 2,
+"tittel": "Løven og musa",
+"setninger": [
+"Løven 🦁 sover under et tre.",
+"En liten mus 🐭 løper over løven.",
+"Løven våkner og blir sint.",
+"Musa sier: Vær så snill, la meg gå!",
+"Løven ler og lar musa gå.",
+"Neste dag sitter løven fast i et nett.",
+"Musa hører løven rope.",
+"Hun biter i nettet, og løven blir fri.",
+"Løven sier takk til musa."
+],
+"sporsmal": [
+{
+"q": "Hvem sover under treet?",
+"alt": [
+"Løven",
+"Musa",
+"Reven"
+],
+"riktig": 0
+},
+{
+"q": "Hvorfor roper løven?",
+"alt": [
+"Han er syk",
+"Han er sulten",
+"Han sitter fast i et nett"
+],
+"riktig": 2
+},
+{
+"q": "Hvem hjelper løven?",
+"alt": [
+"Musa",
+"Mannen",
+"Reven"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "post",
+"ikon": "📮",
+"niva": 2,
+"tittel": "På postkontoret",
+"setninger": [
+"Rita har et brev til en venn.",
+"Hun går til postkontoret.",
+"Det er mange folk der.",
+"Rita står i kø.",
+"Så er det hennes tur.",
+"Hun kjøper et frimerke.",
+"Frimerket koster tjue kroner.",
+"Hun setter frimerket på brevet.",
+"Så legger hun brevet i postkassa."
+],
+"sporsmal": [
+{
+"q": "Hvor går Rita?",
+"alt": [
+"Til banken",
+"Til postkontoret",
+"Til skolen"
+],
+"riktig": 1
+},
+{
+"q": "Hva kjøper Rita?",
+"alt": [
+"En pakke",
+"Et frimerke",
+"En avis"
+],
+"riktig": 1
+},
+{
+"q": "Hva koster frimerket?",
+"alt": [
+"Tjue kroner",
+"Femti kroner",
+"Ti kroner"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "jonsdag",
+"ikon": "⏰",
+"niva": 2,
+"tittel": "Jons dag",
+"setninger": [
+"Jon står opp klokka seks.",
+"Han dusjer og spiser frokost.",
+"Så tar han bussen til jobb.",
+"Jon jobber til klokka fire.",
+"Etterpå handler han mat.",
+"Hjemme lager han middag.",
+"Han ser litt på TV.",
+"Klokka ti legger han seg."
+],
+"sporsmal": [
+{
+"q": "Når står Jon opp?",
+"alt": [
+"Klokka åtte",
+"Klokka seks",
+"Klokka fem"
+],
+"riktig": 1
+},
+{
+"q": "Hvordan reiser Jon til jobb?",
+"alt": [
+"Med tog",
+"Med buss",
+"Med sykkel"
+],
+"riktig": 1
+},
+{
+"q": "Når legger Jon seg?",
+"alt": [
+"Klokka ti",
+"Klokka elleve",
+"Klokka ni"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "bjorner",
+"ikon": "🐻",
+"niva": 3,
+"tittel": "De tre bjørnene",
+"setninger": [
+"Det var en gang tre bjørner 🐻 i et hus i skogen.",
+"Det er en stor bjørn, en middels stor bjørn og en liten bjørn.",
+"En morgen lager de grøt 🥣.",
+"Grøten er for varm, så de går en tur.",
+"Da kommer en liten jente 👧 til huset.",
+"Døra er åpen, og hun går inn.",
+"Hun smaker på den store grøten, men den er for varm.",
+"Den lille grøten er god, og hun spiser alt.",
+"Så setter hun seg på den lille stolen.",
+"Stolen går i stykker.",
+"Jenta er trøtt og legger seg i den lille sengen.",
+"Da kommer bjørnene hjem.",
+"Jenta hører dem og løper bort."
+],
+"sporsmal": [
+{
+"q": "Hvor bor bjørnene?",
+"alt": [
+"I skogen",
+"På fjellet",
+"I byen"
+],
+"riktig": 0
+},
+{
+"q": "Hvilken grøt spiser jenta opp?",
+"alt": [
+"Den store",
+"Den lille",
+"Den middels store"
+],
+"riktig": 1
+},
+{
+"q": "Hva gjør jenta når bjørnene kommer?",
+"alt": [
+"Hun løper bort",
+"Hun spiser mer",
+"Hun sover videre"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "hone",
+"ikon": "🐔",
+"niva": 3,
+"tittel": "Den lille røde høna",
+"setninger": [
+"Det var en gang en liten rød høne 🐔.",
+"Hun har noen korn 🌾.",
+"Høna spør: Hvem vil hjelpe meg å så kornet?",
+"Hunden og katta sier nei.",
+"Så høna gjør det alene.",
+"Senere spør hun: Hvem vil hjelpe meg å bake brød?",
+"Hunden og katta sier nei igjen.",
+"Høna baker brødet 🍞 alene.",
+"Nå spør høna: Hvem vil spise brødet?",
+"Hunden og katta roper: Det vil jeg!",
+"Men høna sier: Dere hjelper ikke meg, så jeg hjelper ikke dere.",
+"Høna og ungene spiser brødet alene."
+],
+"sporsmal": [
+{
+"q": "Hvem vil ikke hjelpe høna?",
+"alt": [
+"Reven og ulven",
+"Hunden og katta",
+"Grisen og kua"
+],
+"riktig": 1
+},
+{
+"q": "Hva baker høna?",
+"alt": [
+"Kake",
+"Brød",
+"Boller"
+],
+"riktig": 1
+},
+{
+"q": "Hvem spiser brødet?",
+"alt": [
+"Hunden og katta",
+"Alle sammen",
+"Høna og ungene"
+],
+"riktig": 2
+}
+]
+},
+{
+"id": "musene",
+"ikon": "🐭",
+"niva": 3,
+"tittel": "Bymusa og landmusa",
+"setninger": [
+"Det var en gang to mus 🐭.",
+"Den ene musa bor på landet.",
+"Den andre musa bor i byen.",
+"En dag besøker bymusa landmusa.",
+"De spiser korn og gress.",
+"Bymusa liker ikke maten.",
+"Kom til byen, sier hun. Der er det god mat!",
+"Landmusa reiser til byen.",
+"På bordet er det kake, ost og frukt.",
+"Men så kommer en stor katt 🐱!",
+"Musene løper og gjemmer seg.",
+"Landmusa sier: Jeg vil hjem. På landet er det trygt."
+],
+"sporsmal": [
+{
+"q": "Hvor bor bymusa?",
+"alt": [
+"På landet",
+"I skogen",
+"I byen"
+],
+"riktig": 2
+},
+{
+"q": "Hvorfor løper musene?",
+"alt": [
+"En stor katt kommer",
+"De er sinte",
+"De er trøtte"
+],
+"riktig": 0
+},
+{
+"q": "Hvor vil landmusa bo?",
+"alt": [
+"I byen",
+"I et hus",
+"På landet"
+],
+"riktig": 2
+}
+]
+},
+{
+"id": "nokkel",
+"ikon": "🔑",
+"niva": 3,
+"tittel": "Ali mister nøkkelen",
+"setninger": [
+"Ali kommer hjem fra jobb.",
+"Han står foran døra.",
+"Men nøkkelen er borte.",
+"Ali leter i vesken.",
+"Han leter i jakka.",
+"Nøkkelen er ikke der.",
+"Så ringer Ali til naboen.",
+"Naboen heter Lars.",
+"Lars har en ekstra nøkkel.",
+"Han kommer ned og gir Ali nøkkelen.",
+"Nå kan Ali gå inn.",
+"Ali sier takk, og han er glad."
+],
+"sporsmal": [
+{
+"q": "Hvor leter Ali først?",
+"alt": [
+"I bilen",
+"På kjøkkenet",
+"I vesken"
+],
+"riktig": 2
+},
+{
+"q": "Hvem ringer Ali?",
+"alt": [
+"Legen",
+"Sjefen",
+"Naboen"
+],
+"riktig": 2
+},
+{
+"q": "Hva har Lars?",
+"alt": [
+"En bil",
+"En ekstra nøkkel",
+"En hund"
+],
+"riktig": 1
+}
+]
 }
 ];
 
@@ -4065,6 +4634,10 @@ const stSpmTekstEl=document.getElementById("stSpmTekst");
 const stSpmSvarEl=document.getElementById("stSpmSvar");
 const stSpmMeldEl=document.getElementById("stSpmMeld");
 const stSpmNesteKnapp=document.getElementById("stSpmNeste");
+
+/* Emoji i teksten er berre pynt: dei blir ikkje lesne opp */
+const ST_EMOJI=/\p{Extended_Pictographic}\uFE0F?/gu;
+function stRen(t){return t.replace(ST_EMOJI,"").replace(/\s+([.,!?])/g,"$1").replace(/\s+/g," ").trim();}
 
 let stNo=null,stSetn=0,stSpiller=false,stToken=0,stTimer=null;
 let stSetnEl=[],stOrdEl=[];
@@ -4127,7 +4700,7 @@ function stVisValg(){
 
 function stForhandslast(fra){
   if(!stNo)return;
-  for(let i=fra;i<Math.min(fra+3,stNo.setninger.length);i++)forhandslast(stNo.setninger[i]);
+  for(let i=fra;i<Math.min(fra+3,stNo.setninger.length);i++)forhandslast(stRen(stNo.setninger[i]));
 }
 
 function stApne(h){
@@ -4149,11 +4722,17 @@ function stApne(h){
     tekst.split(" ").forEach((o,j)=>{
       if(j>0)d.appendChild(document.createTextNode(" "));
       const sp=document.createElement("span");
-      sp.className="stOrd";
       sp.textContent=o;
-      sp.addEventListener("click",ev=>{ev.stopPropagation();stLesEttOrd(o,sp);});
+      if(/^\p{Extended_Pictographic}/u.test(o)){
+        /* Emoji: berre pynt, ikkje med i ordmarkeringa */
+        sp.className="stEmoji";
+        sp.setAttribute("aria-hidden","true");
+      }else{
+        sp.className="stOrd";
+        sp.addEventListener("click",ev=>{ev.stopPropagation();stLesEttOrd(o,sp);});
+        ord.push(sp);
+      }
       d.appendChild(sp);
-      ord.push(sp);
     });
     d.addEventListener("click",()=>stHopp(i));
     stTekstEl.appendChild(d);
@@ -4179,7 +4758,7 @@ function stLesSetn(i,fortsett){
   stMerk(i);
   stForhandslast(i+1);
 
-  const tekst=stNo.setninger[i];
+  const tekst=stRen(stNo.setninger[i]);
   const tale=lagTale(tekst);
   tale.rate=stFart;
   tale.onboundary=ev=>{
