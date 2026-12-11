@@ -1625,6 +1625,12 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
 
   let liste=[...oppgaver].sort(()=>Math.random()-.5).slice(0,RUNDE.les);
   const totaltAntall=liste.length;
+  /* Rundenummer: 1 ved vanleg start, auto-opp etter «Neste runde» */
+  let rundeNr=1;
+  try{
+    if(sessionStorage.getItem("finnogles.opneSide")==="les")
+      rundeNr=Number(sessionStorage.getItem("finnogles.runde"))||1;
+  }catch(e){}
 
   let indeks=0,poeng=0,svart=false;
   let visStavingar=false,visSporsmalStavingar=false,ordElement=[];
@@ -1720,7 +1726,7 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
     svart=false;
     const oppgave=liste[indeks];
 
-    statusElement.textContent=(indeks+1)+"/"+totaltAntall;
+    statusElement.textContent=(rundeNr>1?"Runde "+rundeNr+" · ":"")+(indeks+1)+"/"+totaltAntall;
     framdriftElement.style.width=(indeks/totaltAntall*100)+"%";
 
     visTekst();
@@ -1820,9 +1826,13 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
       framdriftElement.style.width="100%";
 
       leseinnhold.innerHTML=
-        '<div class="slutt"><p style="font-size:30px"><strong>🏆 '+poeng+' / '+totaltAntall+'</strong></p><button id="startigjen" type="button" aria-label="Start på nytt" title="Start på nytt">↻</button></div>';
+        '<div class="slutt"><p style="font-size:30px"><strong>🏆 Runde '+rundeNr+' ferdig</strong></p><p style="font-size:18px;margin:6px 0 14px">Neste runde har nye oppgaver</p><button id="startigjen" type="button" aria-label="Runde '+(rundeNr+1)+'" title="Runde '+(rundeNr+1)+'">▶ Runde '+(rundeNr+1)+'</button></div>';
 
-      document.getElementById("startigjen").addEventListener("click",()=>location.reload());
+      /* Ny runde = nytt tilfeldig utval. Siden lastar på nytt, men hugsar at ein skal rett inn i Les og finn */
+      document.getElementById("startigjen").addEventListener("click",()=>{
+        try{sessionStorage.setItem("finnogles.opneSide","les");sessionStorage.setItem("finnogles.runde",String(rundeNr+1));}catch(e){}
+        location.reload();
+      });
 
     }else{
       visOppgave();
@@ -5001,6 +5011,12 @@ hjemKnapp.addEventListener("click",()=>visSide("hjem"));
 
 visAutoLyd();
 visTema();
+
+/* Etter «Ny runde»: gå rett til Les og finn att */
+try{
+  const opne=sessionStorage.getItem("finnogles.opneSide");
+  if(opne){sessionStorage.removeItem("finnogles.opneSide");if(opne==="les")visSide("les");}
+}catch(e){}
 
 })();
 </script>
