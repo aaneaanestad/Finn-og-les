@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="nb">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Finn og les</title>
+<title>Ord for ord</title>
+<meta name="description" content="Gratis øvelser i norsk lesing, lytting og skriving for nybegynnere (A1).">
+<meta name="theme-color" content="#2563a8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ord for ord">
 
 <style>
 :root {
@@ -101,6 +108,27 @@ button:focus-visible,input:focus-visible{
   background:var(--knapp);color:var(--tekst);
   border:1px solid var(--grense);border-radius:10px;cursor:pointer;
 }
+#verbPanel{max-width:460px;margin:0 auto}
+#verbPanel h2{font-size:26px;text-align:center;margin:4px 0 14px;color:var(--farge)}
+#verbSok{display:block;width:100%;font-size:18px;padding:10px 14px;border-radius:12px;
+  border:1px solid var(--grense);background:var(--kort);color:var(--tekst);margin-bottom:12px}
+#verbMeld{font-size:15px;margin:12px 2px 6px}
+.vRad{background:var(--kort);border:1px solid var(--grense);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.vTopp{display:flex;align-items:center;gap:8px}
+.vInf{font-size:20px;font-weight:700;background:none;border:0;color:var(--tekst);padding:10px 4px 10px 0;min-height:44px;cursor:pointer;text-align:left}
+.vPrikk{font-size:11px;color:#c2410c}
+.vForm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.vChip{border-radius:10px;padding:6px 2px;font-size:15px;font-weight:600;line-height:1.25;word-break:break-word;text-align:center}
+.vForm1{display:block;width:100%;background:none;border:0;color:inherit;font:inherit;padding:6px 2px;min-height:36px;cursor:pointer}
+.vChip small{display:block;font-size:11px;font-weight:400;opacity:.8}
+.vChip.nu{background:#d6f0c2;color:#27500A}
+.vChip.for{background:#ffe2ad;color:#633806}
+.vChip.har{background:#cfe4fb;color:#0C447C}
+.vChip.treff{box-shadow:0 0 0 3px #f5c518}
+.vEks{display:block;width:100%;text-align:left;margin-top:6px;padding:12px 2px;min-height:44px;font-size:15px;background:none;border:0;color:var(--tekst);cursor:pointer;opacity:.9}
+.vBokst{font-size:18px;font-weight:700;color:var(--tekst);border-bottom:2px solid var(--farge);display:inline-block;margin:14px 2px 6px}
+#verbPanel button:focus-visible,#verbSok:focus-visible{outline:3px solid #f5c518;outline-offset:2px}
+#verbFot{text-align:center;font-size:14px;margin:10px 0 0}
 #qrOverlegg{
   position:fixed;inset:0;z-index:1000;
   display:flex;align-items:center;justify-content:center;
@@ -147,6 +175,7 @@ button:focus-visible,input:focus-visible{
 .valgknapp[data-side="hoyr"]{background:#b5e48c}
 .valgknapp[data-side="setning"]{background:#c7b8ff}
 .valgknapp[data-side="diktat"]{background:#f4a6c9}
+.valgknapp[data-side="historie"]{background:#ffb5a7}
 .valgrutenett{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:14px;max-width:460px;margin:0 auto;
@@ -156,9 +185,7 @@ button:focus-visible,input:focus-visible{
   gap:8px;padding:16px 8px;min-height:130px;
   font-size:clamp(17px,4.8vw,22px);
 }
-.valgrutenett .valgknapp[data-side="diktat"]{
-  grid-column:1/-1;flex-direction:row;min-height:84px;gap:16px;
-}
+
 
 .toppknappar{
   display:flex;justify-content:center;align-items:center;
@@ -226,6 +253,10 @@ button:focus-visible,input:focus-visible{
 .snoflak span{
   position:absolute;top:-25px;color:#dcecf5;opacity:.8;
   animation:snofall linear infinite;
+}
+@media (prefers-reduced-motion:reduce){
+  .snoflak span{animation:none;display:none}
+  .fyrgnist{animation-duration:.01s}
 }
 @keyframes snofall{
   0%{transform:translateY(0) translateX(0) rotate(0deg)}
@@ -458,10 +489,13 @@ button:focus-visible,input:focus-visible{
   gap:8px;margin:14px auto 12px;
 }
 .sePlass{
-  min-width:72px;height:60px;padding:0 4px;
+  min-width:72px;height:64px;padding:0 4px;box-sizing:border-box;
   display:flex;align-items:center;justify-content:center;
   border:3px dashed var(--grense);border-radius:14px;background:var(--knapp);
 }
+/* Fylt plass: ramma ligg tett rundt brikka med jamn avstand */
+.sePlass.full{min-width:0;height:auto;padding:2px;border-radius:18px}
+.sePlass.full .seBrikke{box-shadow:none}
 .sePlass.over{border-color:var(--farge);background:var(--kort)}
 .sePlass.riktig{border:3px solid #399653;background:#d9f4df}
 .sePlass.feil{border:3px solid #d45a5a;background:#ffe0e0}
@@ -487,7 +521,7 @@ button:focus-visible,input:focus-visible{
   transform:scale(1.08);box-shadow:0 8px 18px #00000040;opacity:.95;
 }
 @media(max-width:500px){
-  .sePlass{min-width:54px;height:54px}
+  .sePlass{min-width:54px;height:60px}
   #sePlassar{gap:6px}
   .seBrikke{min-width:50px;height:50px;padding:0 11px;font-size:20px}
   #seBrikker{gap:8px;padding:10px}
@@ -677,6 +711,93 @@ button:focus-visible,input:focus-visible{
 
   #sjKontroller{margin:6px auto;gap:6px}
 }
+
+/* HISTORIER */
+#stPanel{max-width:640px;margin:0 auto}
+.stNivaaTittel{font-size:26px;text-align:center;margin:18px 0 8px}
+.stListe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stKort{background:#fff4d6;font-size:clamp(15px,4.2vw,19px);min-height:112px;position:relative;
+  flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:12px 6px;line-height:1.2}
+.stKort .valgikon{font-size:36px}
+.stKort .stFerdig{position:absolute;top:4px;right:8px;font-size:22px}
+.stKort.stNy{box-shadow:0 0 0 5px #ffd166,0 4px 0 #00000026}
+#stTittel{font-size:clamp(24px,6vw,30px);font-weight:800;text-align:center;margin:6px 0 10px}
+#stTekst{font-size:clamp(23px,5.4vw,29px);line-height:1.55;padding:6px 4px}
+.stSetn{display:block;padding:7px 10px;margin:4px 0;border-radius:12px;cursor:pointer;transition:background .2s}
+.stSetn.aktiv{background:#fff1c2}
+.stOrd{display:inline;border-radius:6px;padding:1px 3px;cursor:pointer}
+.stOrd.lest{background:#ffcf5c;color:#202020}
+.stEmoji{font-size:1.15em;line-height:1}
+#stKontroller{display:flex;justify-content:center;align-items:center;gap:14px;margin:14px 0 8px}
+#stKontroller button{width:58px;height:58px;padding:0;font-size:26px;border-radius:50%;
+  background:var(--knapp);color:var(--tekst);border:1px solid var(--grense)}
+#stKontroller button#stSpill{width:74px;height:74px;font-size:34px;background:var(--farge);color:#fff;border:0}
+#stFartRad{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 12px;font-size:28px}
+#stFart{width:min(55vw,260px);height:34px;accent-color:var(--farge)}
+#stSpmKnapp{display:block;margin:6px auto;font-size:30px;padding:10px 26px;background:var(--knapp);color:var(--tekst);border:1px solid var(--grense)}
+#stSpmKnapp.klar{background:#ffd166;border:0;animation:stPuls 1.4s ease-in-out 3}
+@keyframes stPuls{50%{transform:scale(1.12)}}
+#stSpm{margin-top:10px}
+#stSpmTekst{font-size:clamp(22px,5vw,27px);font-weight:700;margin:8px 0 12px;text-align:center}
+#stSpmSvar{display:grid;gap:9px}
+#stSpmMeld{min-height:34px;text-align:center;font-size:24px;margin:8px 0}
+#stSpmNeste{display:block;margin:6px auto;font-size:28px;padding:8px 28px;background:var(--farge);color:#fff}
+#stSpmNeste[hidden]{display:none}
+.valgmerke{
+  display:inline-block;font-size:11px;font-weight:700;line-height:1.2;white-space:nowrap;
+  color:#7a2e1d;background:#ffffffb3;border:1px solid #00000026;
+  border-radius:999px;padding:3px 7px;margin-top:-2px;
+}
+@media (max-width:350px){.valgmerke{font-size:9.5px;padding:2px 5px}}
+#lagreKnapp,#instKnapp{
+  display:block;margin:14px auto 0;padding:6px 10px;
+  font-size:13px;font-weight:500;text-decoration:underline;
+  background:none;color:#6b7280;
+  border:0;border-radius:6px;cursor:pointer;
+}
+#verbKnapp{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:460px;min-height:48px;margin:14px auto 0;padding:10px 16px;
+  font-size:19px;font-weight:700;color:var(--tekst);
+  background:var(--kort);border:2px solid #00000040;border-radius:14px;cursor:pointer;
+}
+#verbKnapp:active{transform:translateY(1px)}
+#verbKnapp .valgmerke{font-size:12px;font-weight:600;background:#fff7e6;color:#633806;border-radius:6px;padding:1px 7px}
+#lagreKnapp[hidden],#instKnapp[hidden]{display:none}
+#lagreKnapp.lagret{text-decoration:none;color:#15803d;cursor:default}
+#instOverlegg{
+  position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.6);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+#instOverlegg[hidden]{display:none}
+#instBoks{
+  width:100%;max-width:380px;background:#fff;border-radius:22px;
+  padding:22px 20px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);
+  max-height:94vh;overflow:auto;
+}
+#instBoks img{width:76px;height:76px;border-radius:18px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+#instBoks h2{font-size:21px;margin:12px 0 14px;color:#1f2937}
+.instTrinn{
+  display:flex;align-items:center;gap:14px;text-align:left;
+  background:#f1f5f9;border-radius:14px;padding:10px 14px;margin:9px 0;
+  font-size:17px;font-weight:600;color:#1f2937;
+}
+.instTrinn svg{flex:none;width:38px;height:38px;stroke:#2563a6}
+.instTrinn .nr{flex:none;width:26px;height:26px;border-radius:50%;background:#2563a6;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:15px}
+.instTrinn .tegn{flex:none;width:38px;text-align:center;font-size:30px;line-height:1;color:#2563a6}
+#instKnapper{display:flex;gap:12px;margin-top:16px}
+#instKnapper button{
+  flex:1;min-height:56px;font-size:21px;font-weight:700;border-radius:14px;cursor:pointer;
+  border:2px solid rgba(0,0,0,.15);box-shadow:0 3px 0 rgba(0,0,0,.15);
+}
+#instJa{background:#b5e48c;color:#1f2937}
+#instNei,#instOk{background:#e5e7eb;color:#1f2937}
+.instMerk{font-size:14px;color:#6b7280;margin-top:10px}
+#lagreStatus{margin:6px 8px 0;text-align:center;font-size:13px;color:#6b7280;min-height:1.2em}
+.signatur{
+  margin:18px 8px 2px;text-align:center;font-size:12px;line-height:1.5;color:#6b7280;
+}
 </style>
 </head>
 
@@ -704,11 +825,21 @@ button:focus-visible,input:focus-visible{
             aria-label="Automatisk opplesing" title="Automatisk opplesing">🔔</button>
   </div>
 
+  <!-- LEGG TIL PÅ STARTSKJERMEN -->
+  <div id="instOverlegg" hidden role="dialog" aria-modal="true" aria-labelledby="instTittel">
+    <div id="instBoks">
+      <img src="ikon-192.png" alt="">
+      <h2 id="instTittel">Legg til på startskjermen</h2>
+      <div id="instInnhald"></div>
+      <div id="instKnapper"></div>
+    </div>
+  </div>
+
   <!-- QR-KODE TIL SIDEN (skann for å åpne appen) -->
   <div id="qrOverlegg" hidden>
     <div id="qrBoks">
     <div id="qrKort">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM36 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM26 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM36 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM35 18h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM19 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM36 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM36 21h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM34 22h1v1h-1zM35 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM25 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM23 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM32 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM6 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM36 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM36 28h1v1h-1zM12 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM19 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM14 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM28 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM16 35h1v1h-1zM19 35h1v1h-1zM22 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM27 35h1v1h-1zM29 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM19 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM24 36h1v1h-1zM26 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM31 36h1v1h-1zM35 36h1v1h-1z" fill="#000"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM36 13h1v1h-1zM4 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM26 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM26 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM36 16h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM26 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM35 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM36 20h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM36 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM34 22h1v1h-1zM35 22h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM32 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM35 28h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM19 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM28 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM18 35h1v1h-1zM19 35h1v1h-1zM22 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM27 35h1v1h-1zM29 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM16 36h1v1h-1zM19 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM24 36h1v1h-1zM26 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM31 36h1v1h-1zM35 36h1v1h-1z" fill="#000"/></svg>
       <button id="qrLukk" type="button" aria-label="Lukk" title="Lukk">✕</button>
     </div>
     <div id="qrAdresse">aaneaanestad.github.io/Finn-og-les</div>
@@ -721,6 +852,7 @@ button:focus-visible,input:focus-visible{
 
   <!-- FRAMSIDE -->
   <div id="framside">
+    <h1>Ord for ord</h1>
     <div class="valgrutenett">
       <button class="valgknapp" type="button" data-side="les">
         <span class="valgikon" aria-hidden="true">📖</span>
@@ -742,9 +874,27 @@ button:focus-visible,input:focus-visible{
         <span class="valgikon" aria-hidden="true">✏️</span>
         <span>Diktat</span>
       </button>
+      <button class="valgknapp" type="button" data-side="historie">
+        <span class="valgikon" aria-hidden="true">📚</span>
+        <span>Historier</span>
+      </button>
     </div>
+    <button id="verbKnapp" type="button" aria-label="Verb, slå opp verbformer"><span aria-hidden="true">🔍</span> Verb <span class="valgmerke">Beta</span></button>
     <button id="qrKnapp" type="button"
             aria-label="QR-kode" title="QR-kode">QR</button>
+    <button id="lagreKnapp" type="button" hidden
+            title="Lagre lyden på enheten, så siden virker uten nett">⬇ Lagre lyd uten nett</button>
+    <button id="instKnapp" type="button" hidden>📲 Legg til på startskjermen</button>
+    <p id="lagreStatus" aria-live="polite"></p>
+    <p class="signatur">Laget av Kristian Vaka Aanestad · Gratis til bruk i norskopplæring<br>Nettsiden samler ikke inn personopplysninger</p>
+  </div>
+
+  <div id="verbPanel" hidden>
+    <h2>Verb <span class="valgmerke" style="vertical-align:middle;margin-left:4px;background:#fff7e6">Beta</span></h2>
+    <input id="verbSok" type="search" inputmode="search" autocomplete="off" autocapitalize="none" spellcheck="false"
+           enterkeyhint="search" placeholder="Skriv et verb, for eksempel gikk" aria-label="Søk etter verb">
+    <div id="verbListe"></div>
+    <p id="verbFot"><span class="vPrikk">●</span> uregelmessig</p>
   </div>
 
   <div id="leseinnhold" hidden>
@@ -918,6 +1068,33 @@ button:focus-visible,input:focus-visible{
       <div class="sjFramdrift"><div id="seFramdrift"></div></div>
     </div>
   </div>
+
+  <!-- HISTORIER -->
+  <div id="stPanel" hidden>
+    <div id="stValg"><div id="stListeEl"></div></div>
+    <div id="stLeser" hidden>
+      <div id="stTittel"></div>
+      <div id="stTekst" aria-live="polite"></div>
+      <div id="stKontroller">
+        <button id="stForrige" type="button" aria-label="Forrige setning" title="Forrige setning">⏮</button>
+        <button id="stSpill" type="button" aria-label="Spill av" title="Spill av">▶</button>
+        <button id="stNesteS" type="button" aria-label="Neste setning" title="Neste setning">⏭</button>
+      </div>
+      <div id="stFartRad">
+        <span aria-hidden="true">🐢</span>
+        <input id="stFart" type="range" min="0.6" max="1.2" step="0.05" value="0.8"
+               aria-label="Lesehastighet" title="Lesehastighet">
+        <span aria-hidden="true">🐇</span>
+      </div>
+      <button id="stSpmKnapp" type="button" aria-label="Test deg selv" title="Test deg selv">❓</button>
+      <div id="stSpm" hidden>
+        <div id="stSpmTekst"></div>
+        <div id="stSpmSvar"></div>
+        <div id="stSpmMeld" aria-live="polite"></div>
+        <button id="stSpmNeste" type="button" hidden aria-label="Neste" title="Neste">→</button>
+      </div>
+    </div>
+  </div>
 </main>
 
 <script src="oppgaver.js"></script>
@@ -941,6 +1118,10 @@ function lagreVal(namn,verdi){
 }
 
 /* AUTOMATISK OPPLESING (🔔 / 🔕) */
+/* Kor mange oppgåver i éi runde. Fleire ord finst i ordlistene, og kvar runde
+   trekkjer eit nytt utval – slik blir rundene korte og ordlistene tek ikkje slutt. */
+const RUNDE={les:40,sj:[22,10,4],hv:30,se:30};
+
 let autoLyd=hentVal("autolyd")!=="av";
 const autoLydKnapp=document.getElementById("autoLydKnapp");
 
@@ -961,7 +1142,7 @@ let taleNr=0,taleTimer=null;
    ===================================================== */
 const LYD_MAPPE="lyd/";
 let lydListe=null;
-const PRIS=["Bra!","Supert!","Flott!","Veldig bra!","Bra jobba!"];
+let lydKlarHook=null;
 
 function lydNokkel(tekst){
   const t=String(tekst).normalize("NFC").trim().toLocaleLowerCase("nb-NO");
@@ -987,6 +1168,7 @@ function lydFinst(tekst){
     sk.src=LYD_MAPPE+"liste.js";
     sk.onload=()=>{
       if(Array.isArray(window.LYD_LISTE))lydListe=new Set(window.LYD_LISTE);
+      try{if(lydKlarHook)lydKlarHook();}catch(e){}
     };
     sk.onerror=()=>{};
     document.head.appendChild(sk);
@@ -1002,11 +1184,139 @@ try{
 }catch(e){}
 let lydAvbrutt=null;
 
+/* Førehandslasting: lydfila ligg klar i minnet før eleven trykkjer,
+   og vi måler stilla i starten av fila slik at ho kan hoppast over. */
+const lydBlob=new Map(),lydStart=new Map(),lydHenter=new Set(),lydInfo=new Map();
+let lydKontekst=null;
+/* Finn kor sjølve talen startar og sluttar, og kvar det er pausar (til ordmarkering) */
+function lydEnvelope(ab){
+  const sr=ab.sampleRate,d=ab.getChannelData(0),fr=Math.max(1,Math.round(sr*0.01));
+  const n=Math.floor(d.length/fr),rms=new Float32Array(n);
+  for(let f=0;f<n;f++){
+    let e=0;const a=f*fr;
+    for(let i=0;i<fr;i++){const v=d[a+i];e+=v*v;}
+    rms[f]=Math.sqrt(e/fr);
+  }
+  const sortert=Array.from(rms).sort((x,y)=>x-y);
+  const p95=sortert[Math.floor(n*0.95)]||0;
+  const grense=Math.max(0.004,0.06*p95);
+  const akt=Array.from(rms,v=>v>grense);
+  /* korte hòl (under 60 ms) er ikkje pausar */
+  let i=0;
+  while(i<n){
+    if(!akt[i]){
+      let j=i;while(j<n&&!akt[j])j++;
+      if(j-i<6&&i>0&&j<n)for(let k=i;k<j;k++)akt[k]=true;
+      i=j;
+    }else i++;
+  }
+  let fra=0;while(fra<n&&!akt[fra])fra++;
+  let til=n-1;while(til>fra&&!akt[til])til--;
+  const pauser=[];
+  i=fra;
+  while(i<=til){
+    if(!akt[i]){
+      let j=i;while(j<=til&&!akt[j])j++;
+      if(j-i>=18)pauser.push({a:i*0.01,b:j*0.01});
+      i=j;
+    }else i++;
+  }
+  return {start:fra*0.01,slutt:(til+1)*0.01,pauser};
+}
+
+/* Tidspunkt for kvart ord: staving-vekta, med ankerpunkt i pausane mellom setningar */
+function lydTidslinje(tekst,info,varigheit,hopp){
+  const ord=[],re=/\S+/g;let m;
+  while((m=re.exec(tekst))){
+    const w=m[0],l=w.toLowerCase();
+    let sy=(l.match(/[aeiouyæøåéèêóòôáàäöü]+/g)||[]).length;
+    if(!sy&&/\d/.test(l))sy=2;
+    sy=Math.max(1,sy);
+    ord.push({v:sy+0.6,sett:/[.!?…]["»”')\]]*$/.test(w),komma:/[,;:–—]$/.test(w)});
+  }
+  if(!ord.length)return null;
+  const gr=[];let cur=[];
+  ord.forEach((o,k)=>{cur.push(k);if(o.sett){gr.push(cur);cur=[];}});
+  if(cur.length)gr.push(cur);
+  const start=info?info.start:Math.max(0,hopp);
+  const slutt=info?info.slutt:Math.max(start+0.5,(varigheit||0)-0.25);
+  const trengs=gr.length-1;
+  let anker=null;
+  if(info&&trengs>0){
+    const kand=info.pauser.filter(p=>p.a>start&&p.b<slutt);
+    if(kand.length>=trengs)anker=kand.slice().sort((x,y)=>(y.b-y.a)-(x.b-x.a)).slice(0,trengs).sort((x,y)=>x.a-y.a);
+  }
+  const tider=new Array(ord.length).fill(0);
+  const fordel=(idx,a,b)=>{
+    let tot=0;idx.forEach(k=>{tot+=ord[k].v+(ord[k].komma?0.5:0);});
+    let t=a;
+    idx.forEach(k=>{tider[k]=t;t+=(ord[k].v+(ord[k].komma?0.5:0))/tot*(b-a);});
+  };
+  if(anker){
+    gr.forEach((idx,g)=>{
+      const a=g===0?start:anker[g-1].b;
+      const b=g===gr.length-1?slutt:anker[g].a;
+      fordel(idx,a,b);
+    });
+  }else{
+    /* utan ankerpunkt: alle ord i ei rekkje, med lita pause etter setningar */
+    const alle=gr.map((idx,g)=>{
+      let w=0;idx.forEach(k=>{w+=ord[k].v+(ord[k].komma?0.5:0);});
+      return {idx,w,p:g<gr.length-1?1.2:0};
+    });
+    let tot=0;alle.forEach(x=>{tot+=x.w+x.p;});
+    let t=start;
+    const span=slutt-start;
+    alle.forEach(x=>{
+      const bred=x.w/tot*span;
+      fordel(x.idx,t,t+bred);
+      t+=bred+x.p/tot*span;
+    });
+  }
+  return tider;
+}
+
+function lydMaalStart(url,buf){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!lydKontekst)lydKontekst=new AC();
+    const ok=ab=>{
+      try{
+        const d=ab.getChannelData(0);
+        const maks=Math.min(d.length,Math.floor(ab.sampleRate*1.5));
+        let i=0;
+        while(i<maks&&Math.abs(d[i])<0.02)i++;
+        const sek=Math.max(0,i/ab.sampleRate-0.03);
+        lydStart.set(url,sek<0.04?0:sek);
+      }catch(e){}
+      try{lydInfo.set(url,lydEnvelope(ab));}catch(e){}
+    };
+    const pr=lydKontekst.decodeAudioData(buf.slice(0),ok,()=>{});
+    if(pr&&pr.catch)pr.catch(()=>{});
+  }catch(e){}
+}
+function forhandslast(tekst){
+  try{
+    if(!tekst||!lydFinst(tekst)||!window.fetch||location.protocol==="file:")return;
+    const url=LYD_MAPPE+lydNokkel(tekst)+".mp3";
+    if(lydBlob.has(url)||lydHenter.has(url))return;
+    lydHenter.add(url);
+    fetch(url).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(buf=>{
+      lydBlob.set(url,URL.createObjectURL(new Blob([buf],{type:"audio/mpeg"})));
+      lydMaalStart(url,buf);
+    }).catch(()=>{lydHenter.delete(url);});
+  }catch(e){}
+}
+function forhandslastFleire(liste){
+  (liste||[]).forEach(forhandslast);
+}
+
 function stoppLyd(){
   const a=lydAvbrutt;
   lydAvbrutt=null;
   try{lydEl.pause();}catch(e){}
-  lydEl.onended=lydEl.onerror=lydEl.ontimeupdate=lydEl.onplaying=null;
+  lydEl.onended=lydEl.onerror=lydEl.ontimeupdate=lydEl.onplaying=lydEl.onloadedmetadata=null;
   if(a)a();
 }
 
@@ -1018,11 +1328,12 @@ function spillFil(tekst,rate,val){
   let starta=false,ferdig=false;
   const rydd=()=>{
     lydAvbrutt=null;
-    lydEl.onended=lydEl.onerror=lydEl.ontimeupdate=lydEl.onplaying=null;
+    lydEl.onended=lydEl.onerror=lydEl.ontimeupdate=lydEl.onplaying=lydEl.onloadedmetadata=null;
   };
   const avslutt=ok=>{
     if(ferdig)return;
     ferdig=true;
+    stoppTikk();
     rydd();
     if(ok||starta){if(val.slutt)val.slutt();}
     else if(val.feil)val.feil();
@@ -1030,30 +1341,53 @@ function spillFil(tekst,rate,val){
   lydAvbrutt=()=>{
     if(ferdig)return;
     ferdig=true;
+    stoppTikk();
     if(val.slutt)val.slutt();
   };
 
-  /* Ordgrenser (omtrentleg) til markering mens teksten blir lesen */
-  let delar=[],totalt=0,sistOrd=-1;
+  /* Ordgrenser til markering mens teksten blir lesen */
+  let delar=[],sistOrd=-1,tid=null,tidMedInfo=false,raf=0;
   if(val.bound&&val.tekst){
     const re=/\S+/g;let m;
-    while((m=re.exec(val.tekst))){
-      delar.push({i:m.index,fra:totalt});
-      totalt+=m[0].length+1;
-    }
+    while((m=re.exec(val.tekst)))delar.push({i:m.index});
   }
-  const grense=f=>{
-    if(!delar.length)return;
-    const pos=f*totalt;
-    let nr=0;
-    for(let k=0;k<delar.length;k++){if(delar[k].fra<=pos)nr=k;}
-    if(nr!==sistOrd){
+  const settOrd=nr=>{
+    if(nr!==sistOrd&&delar[nr]){
       sistOrd=nr;
       val.bound({name:"word",charIndex:delar[nr].i});
     }
   };
+  const oppdaterOrd=()=>{
+    if(!delar.length)return;
+    const inf=lydInfo.get(url);
+    if(!tid||(inf&&!tidMedInfo)){
+      if(inf||lydEl.duration>0){
+        tid=lydTidslinje(val.tekst,inf,lydEl.duration,hopp);
+        tidMedInfo=!!inf;
+      }
+    }
+    if(!tid){settOrd(0);return;}
+    const t=lydEl.currentTime;
+    let nr=0;
+    for(let k=0;k<tid.length;k++){if(tid[k]<=t)nr=k;else break;}
+    settOrd(nr);
+  };
+  const tikk=()=>{
+    if(ferdig)return;
+    oppdaterOrd();
+    raf=requestAnimationFrame(tikk);
+  };
+  const stoppTikk=()=>{if(raf){cancelAnimationFrame(raf);raf=0;}};
 
-  lydEl.src=LYD_MAPPE+lydNokkel(tekst)+".mp3";
+  const url=LYD_MAPPE+lydNokkel(tekst)+".mp3";
+  const hopp=lydStart.get(url)||0;
+  lydEl.src=lydBlob.get(url)||url;
+  if(!lydBlob.has(url))forhandslast(tekst);
+  if(hopp>0){
+    const sett=()=>{try{if(lydEl.currentTime<hopp)lydEl.currentTime=hopp;}catch(e){}};
+    sett();
+    lydEl.onloadedmetadata=sett;
+  }
   lydEl.defaultPlaybackRate=rate;
   lydEl.playbackRate=rate;
 
@@ -1061,11 +1395,10 @@ function spillFil(tekst,rate,val){
     if(starta)return;
     starta=true;
     if(val.start)val.start();
-    grense(0);
+    settOrd(0);
+    if(delar.length)tikk();
   };
-  lydEl.ontimeupdate=()=>{
-    if(lydEl.duration>0)grense(Math.min(.999,lydEl.currentTime/lydEl.duration));
-  };
+  lydEl.ontimeupdate=oppdaterOrd;
   lydEl.onended=()=>avslutt(true);
   lydEl.onerror=()=>avslutt(false);
 
@@ -1087,16 +1420,6 @@ function stoppAlt(){
     clearTimeout(taleTimer);
     stoppLyd();
   }
-}
-
-/* Kort «Bra!» ved rett svar (kan slåast av med 🔕) */
-function spillPris(){
-  if(!autoLyd||!lydListe)return false;
-  const mulige=PRIS.filter(lydFinst);
-  if(!mulige.length)return false;
-  stoppAlt();
-  spillFil(mulige[Math.floor(Math.random()*mulige.length)],1,{});
-  return true;
 }
 
 /* Lås opp lyd på mobil ved første trykk (iPhone/iPad krev dette) */
@@ -1489,6 +1812,12 @@ function delTekstIStavingar(tekst){
   return tekst.replace(/\p{L}+/gu,ord=>ord.length<=2?ord:delIStavingar(ord).join("·"));
 }
 
+/* Bland rekkjefølgja på svaralternativa (ellers er det rette svaret oftast i midten) */
+function blandSvar(o){
+  const rek=sjStokk(o.alternativer.map((_,i)=>i));
+  return Object.assign({},o,{alternativer:rek.map(i=>o.alternativer[i]),riktig:rek.indexOf(o.riktig)});
+}
+
 /* LES OPPGÅVER */
 if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0){
 
@@ -1508,8 +1837,33 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
   const stavknapp=document.getElementById("stavknapp");
   const sporsmalStavknapp=document.getElementById("sporsmalStavknapp");
 
-  let liste=[...oppgaver].sort(()=>Math.random()-.5);
-  const totaltAntall=liste.length;
+  /* Repetisjon: oppgåver ein bomma på blir lagra lokalt (berre tekstnøkkel, på eininga) og kjem att seinare */
+  const FEIL_NOKKEL="ordforord.feil";
+  const FEIL_MAKS=60,FEIL_PER_RUNDE=8;
+  function lesFeilLager(){
+    try{const a=JSON.parse(localStorage.getItem(FEIL_NOKKEL)||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}
+  }
+  function skrivFeilLager(a){
+    try{localStorage.setItem(FEIL_NOKKEL,JSON.stringify(a.slice(-FEIL_MAKS)));}catch(e){}
+  }
+  function feilLeggTil(tekst){const a=lesFeilLager().filter(x=>x!==tekst);a.push(tekst);skrivFeilLager(a);}
+  function feilFjern(tekst){skrivFeilLager(lesFeilLager().filter(x=>x!==tekst));}
+  function lagRunde(){
+    const lager=lesFeilLager();
+    const att=sjStokk(oppgaver.filter(o=>lager.includes(o.tekst))).slice(0,FEIL_PER_RUNDE)
+      .map(o=>Object.assign({},o,{fraLager:true}));
+    const brukt=new Set(att.map(o=>o.tekst));
+    const resten=sjStokk(oppgaver.filter(o=>!brukt.has(o.tekst))).slice(0,Math.max(0,RUNDE.les-att.length));
+    return sjStokk(att.concat(resten)).map(blandSvar);
+  }
+  let liste=lagRunde();
+  let totaltAntall=liste.length;
+  /* Rundenummer: 1 ved vanleg start, auto-opp etter «Neste runde» */
+  let rundeNr=1;
+  try{
+    if(sessionStorage.getItem("finnogles.opneSide")==="les")
+      rundeNr=Number(sessionStorage.getItem("finnogles.runde"))||1;
+  }catch(e){}
 
   let indeks=0,poeng=0,svart=false;
   let visStavingar=false,visSporsmalStavingar=false,ordElement=[];
@@ -1588,6 +1942,16 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
     });
   }
 
+  /* Legg lydfilene klare før eleven trykkjer */
+  function forhandslastOppgave(){
+    const o=liste[indeks];
+    if(!o)return;
+    forhandslast(o.tekst);
+    forhandslastFleire(o.tekst.match(/[\p{L}\p{N}][\p{L}\p{N}\-]*/gu)||[]);
+    if(liste[indeks+1])forhandslast(liste[indeks+1].tekst);
+  }
+  lydKlarHook=forhandslastOppgave;
+
   function visOppgave(){
     if("speechSynthesis"in window)
       window.speechSynthesis.cancel();
@@ -1595,10 +1959,12 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
     svart=false;
     const oppgave=liste[indeks];
 
-    statusElement.textContent=(indeks+1)+"/"+totaltAntall;
+    statusElement.textContent=(rundeNr>1?"Runde "+rundeNr+" · ":"")+(indeks+1)+"/"+totaltAntall;
     framdriftElement.style.width=(indeks/totaltAntall*100)+"%";
 
     visTekst();
+
+    forhandslastOppgave();
 
     sporsmalElement.textContent=visSporsmalStavingar
       ?delTekstIStavingar(oppgave.sporsmal)
@@ -1638,10 +2004,10 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
           knapp.classList.add("riktig");
       });
 
-      poeng++;
+      if(!oppgave.rep)poeng++;
+      if(!oppgave.feil&&(oppgave.rep||oppgave.fraLager))feilFjern(oppgave.tekst);
       tilbakemeldingElement.textContent="👏 Riktig!";
       tilbakemeldingElement.style.color="#23823b";
-      spillPris();
       poengElement.textContent="⭐ "+poeng;
       nesteKnapp.hidden=false;
 
@@ -1650,6 +2016,7 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
     }else{
       valdKnapp.classList.add("feil");
       valdKnapp.disabled=true;
+      if(!oppgave.feil){oppgave.feil=true;feilLeggTil(oppgave.tekst);}
       tilbakemeldingElement.textContent="🤔 Prøv igjen";
       tilbakemeldingElement.style.color="#b32626";
       nesteKnapp.hidden=true;
@@ -1688,15 +2055,27 @@ if(typeof oppgaver==="undefined"||!Array.isArray(oppgaver)||oppgaver.length===0)
     if("speechSynthesis"in window)
       window.speechSynthesis.cancel();
 
+    /* Bomma oppgåve kjem att litt seinare i same runde (ein gong) */
+    const gjeldande=liste[indeks];
+    if(gjeldande&&gjeldande.feil&&!gjeldande.rep){
+      const kopi=Object.assign(blandSvar(gjeldande),{feil:false,rep:true,fraLager:false});
+      liste.splice(Math.min(indeks+5,liste.length),0,kopi);
+      totaltAntall++;
+    }
+
     indeks++;
 
     if(indeks>=totaltAntall){
       framdriftElement.style.width="100%";
 
       leseinnhold.innerHTML=
-        '<div class="slutt"><p style="font-size:30px"><strong>🏆 '+poeng+' / '+totaltAntall+'</strong></p><button id="startigjen" type="button" aria-label="Start på nytt" title="Start på nytt">↻</button></div>';
+        '<div class="slutt"><p style="font-size:30px"><strong>🏆 Runde '+rundeNr+' ferdig</strong></p><p style="font-size:18px;margin:6px 0 14px">Neste runde har nye oppgaver</p><button id="startigjen" type="button" aria-label="Runde '+(rundeNr+1)+'" title="Runde '+(rundeNr+1)+'">▶ Runde '+(rundeNr+1)+'</button></div>';
 
-      document.getElementById("startigjen").addEventListener("click",()=>location.reload());
+      /* Ny runde = nytt tilfeldig utval. Siden lastar på nytt, men hugsar at ein skal rett inn i Les og finn */
+      document.getElementById("startigjen").addEventListener("click",()=>{
+        try{sessionStorage.setItem("finnogles.opneSide","les");sessionStorage.setItem("finnogles.runde",String(rundeNr+1));}catch(e){}
+        location.reload();
+      });
 
     }else{
       visOppgave();
@@ -1760,8 +2139,7 @@ const diktatOrd=[
 
 /* Klær og sko */
 "bukse","bukser","genser","gensere","skjorte","skjorter",
-"t-skjorte","jakke","jakker","kåpe","kjole","kjoler",
-"skjørt","sokker","strømper","sko","støvler","sandaler",
+"t-skjorte","jakke","jakker","kåpe","skjørt","sokker","strømper","sko","støvler","sandaler",
 "lue","votter","hansker","skjerf","undertøy","pysjamas",
 "shorts","belte","lommebok","sekk","veske","caps",
 "regnjakke","regnbukse","badetøy","klær","størrelse",
@@ -1805,11 +2183,11 @@ const diktatOrd=[
 "vase","blomsterpotte","stearinlys","fjernkontroll",
 
 /* Mat og drikke */
-"brød","smør","ost","melk","vann","juice","kaffe","te",
+"brød","smør","ost","melk","vann","kaffe","te",
 "egg","kjøtt","fisk","kylling","ris","pasta","suppe",
-"middag","frokost","lunsj","matpakke","yoghurt","fløte",
+"middag","frokost","lunsj","matpakke","fløte",
 "sukker","salt","pepper","mel","havregryn","potetmos",
-"pizza","pølse","skinke","syltetøy","honning","sjokolade",
+"pølse","skinke","syltetøy","honning","sjokolade",
 
 /* Transport og steder */
 "buss","tog","trikk","fly","båt","sykkel","bil",
@@ -1827,11 +2205,62 @@ const diktatOrd=[
 "år","minutt","time","mandag","tirsdag","onsdag",
 "torsdag","fredag","lørdag","søndag","mor","mamma",
 "far","pappa","bror","søster","bestemor","bestefar",
-"familie","foreldre","sønn","datter","venn","venner"
+"familie","foreldre","sønn","datter","venn","venner",
 
+/* Fleire ord (runde 2) */
+"rød", "blå", "grønn", "gul", "hvit", "svart", "brun", "grå",
+"rosa", "lilla", "to", "fire", "fem", "seks", "sju", "åtte",
+"ni", "ti", "hund", "katt", "hest", "ku", "gris", "sau",
+"geit", "fugl", "mus", "ape", "bjørn", "ulv", "rev", "ugle",
+"and", "høne", "kanin", "tiger", "løve", "onkel", "tante", "baby",
+"gutt", "mann", "kone", "nabo", "elev", "kokk", "baker", "bonde",
+"spise", "drikke", "sove", "gå", "løpe", "sitte", "stå", "lese",
+"bo", "ha", "se", "si", "ta", "få", "bli", "gjøre",
+"kjøpe", "selge", "vaske", "bade", "leke", "synge", "danse", "hoppe",
+"vente", "sykle", "kjøre", "svømme", "ball", "bok", "penn", "bag",
+"brev", "pakke", "avis", "lås", "is", "brus", "kake", "grøt",
+"saft", "pai", "tå", "kne", "nakke", "tunge", "kinn", "hode",
+"by", "land", "torg", "kino", "hotell", "kiosk", "kontor", "gård",
+"tåke", "storm", "frost", "hete", "ny", "varm", "kald", "rask",
+"tung", "lett", "tom", "full", "ren", "dyr", "dyp", "høy",
+"lav", "snill", "sint", "redd", "trist", "blid", "trøtt", "bra",
+"pen", "fin", "søt", "sur", "sterk", "svak", "tykk", "tynn",
+"smal", "mørk", "lys", "hva", "hvem", "hvor", "mye", "mange",
+"alle", "ingen", "litt", "januar", "februar", "mars", "april", "mai",
+"juni", "juli", "august", "klasse", "tavle", "lekse", "kurs", "tall",
+"norsk", "sjef", "lønn", "møte", "ferie", "fri", "trapp", "heis",
+"dress", "slips", "bluse", "frakk", "ring", "briller", "laks", "torsk",
+"reker", "biff", "olje", "kjeks", "drops", "måne", "stjerne", "himmel",
+"jord", "luft", "ferge", "skip", "taxi", "moped", "kø", "fart",
+"kjære", "kjenne", "kjede", "kjempe", "skjære", "sjåfør", "kjøttkaker", "kjøttdeig",
+"oransje", "stygg", "sjelden", "alltid", "aldri", "veldig", "hvorfor", "hvordan",
+"hvilken", "mellom", "uten", "etter", "før", "september", "oktober", "november",
+"desember", "fetter", "kusine", "nevø", "niese", "barnebarn", "besteforeldre", "tvillinger",
+"kjæreste", "ektefelle", "gjest", "venninne", "kollega", "politi", "brannmann", "frisør",
+"tannlege", "rørlegger", "snekker", "rektor", "klasserom", "viskelær", "linjal", "pult",
+"ordbok", "tekst", "setning", "bokstav", "språk", "engelsk", "matte", "friminutt",
+"pause", "eksamen", "søknad", "skjema", "avtale", "intervju", "praksis", "vakt",
+"hette", "tøfler", "støvletter", "smykke", "halskjede", "ullgenser", "ullsokker", "nøtter",
+"mandler", "rosiner", "brødskive", "rundstykke", "knekkebrød", "leverpostei", "brunost", "makrell",
+"lasagne", "krydder", "kanel", "vaffel", "godteri", "iskrem", "popcorn", "chips",
+"kakao", "innsjø", "bekk", "fjord", "øy", "dal", "bakke", "sti",
+"blad", "busk", "solnedgang", "regnbue", "stjerner", "lastebil", "drosje", "motorsykkel",
+"helikopter", "t-bane", "billett", "passasjer", "fotgjenger", "fortau", "gangfelt", "parkering",
+"bensin", "lyskryss", "nervøs", "trygg", "stolt", "ensom", "bekymret", "albue",
+"skulder", "ansikt", "leppe", "fingre", "tær", "bakeri", "bensinstasjon", "svømmehall",
+"idrettshall", "lekeplass", "verksted", "fabrikk", "ringe", "svare", "spørre", "forklare",
+"lytte", "huske", "tenke", "håpe", "åpne", "lukke", "stenge", "starte",
+"slutte", "stoppe", "hente", "levere", "låne", "leie", "treffe", "hilse",
+"takke", "love", "vinne", "spille", "trene", "ligge", "henge", "koke",
+"steke", "bake", "blande", "helle", "smake", "føle", "smile", "gråte",
+"flytte", "invitere", "feire", "gratulere", "planlegge", "bestille", "velge", "endre",
+"bytte", "sjekke", "fylle", "tømme", "koste", "telle", "regne", "tegne",
+"male", "fotografere", "ønske", "trenge", "sende", "motta", "rydde", "handle",
+"kalender", "fødselsdag", "trappen", "heisen", "gjester", "naboen", "bakgård", "vaskemiddel",
+"postkasse", "termos", "paraply", "sparkesykkel", "lekser", "regning"
 ];
 
-const DIKTAT_LETT=new Set(["barn","bil","dag","far","mor","mat","ord","sol","snø","vind","tre","hav","elv","bro","hus","bad","rom","gang","hage","stue","bord","stol","sofa","seng","pute","dyne","glass","kopp","gryte","panne","brød","smør","ost","melk","vann","kaffe","te","egg","fisk","ris","pasta","suppe","salt","mel","buss","tog","båt","fly","bank","park","mamma","pappa","bror","søster","venn","uke","natt","år","eple","pære","banan","lime","mango","plomme","kål","salat","mais","løk","sopp","bukse","sko","lue","veske","sokker","hånd","fot","arm","nese","munn","øre","mage","hals","hår","syk","frisk","glad","god","liten","stor","lang","gammel","ikke","inn","ut","over","under","kveld","morgen","lampe","klokke","bilde","speil","skap","vask","flaske","pose","mobil","radio","telefon","mandag","lørdag","søndag","sommer","vinter","høst","vår","regn"]);
+const DIKTAT_LETT=new Set(["barn","bil","dag","far","mor","mat","ord","sol","snø","vind","tre","hav","elv","bro","hus","bad","rom","gang","hage","stue","bord","stol","sofa","seng","pute","dyne","glass","kopp","gryte","panne","brød","smør","ost","melk","vann","kaffe","te","egg","fisk","ris","pasta","suppe","salt","mel","buss","tog","båt","fly","bank","park","mamma","pappa","bror","søster","venn","uke","natt","år","eple","pære","banan","lime","mango","plomme","kål","salat","mais","løk","sopp","bukse","sko","lue","veske","sokker","hånd","fot","arm","nese","munn","øre","mage","hals","hår","syk","frisk","glad","god","liten","stor","lang","gammel","ikke","inn","ut","over","under","kveld","morgen","lampe","klokke","bilde","speil","skap","vask","flaske","pose","mobil","radio","telefon","mandag","lørdag","søndag","sommer","vinter","høst","vår","regn","rød","blå","grønn","gul","hvit","svart","brun","grå","rosa","lilla","to","fire","fem","seks","sju","åtte","ni","ti","hund","katt","hest","ku","gris","sau","geit","fugl","mus","ape","bjørn","ulv","rev","ugle","and","høne","kanin","tiger","løve","onkel","tante","baby","gutt","mann","kone","nabo","elev","kokk","baker","bonde","spise","drikke","sove","gå","løpe","sitte","stå","lese","bo","ha","se","si","ta","få","bli","gjøre","kjøpe","selge","vaske","bade","leke","synge","danse","hoppe","vente","sykle","kjøre","svømme","ball","bok","penn","bag","brev","pakke","avis","lås","is","brus","kake","grøt","saft","pai","tå","kne","nakke","tunge","kinn","hode","by","land","torg","kino","hotell","kiosk","kontor","gård","tåke","storm","frost","hete","ny","varm","kald","rask","tung","lett","tom","full","ren","dyr","dyp","høy","lav","snill","sint","redd","trist","blid","trøtt","bra","pen","fin","søt","sur","sterk","svak","tykk","tynn","smal","mørk","lys","hva","hvem","hvor","mye","mange","alle","ingen","litt","januar","februar","mars","april","mai","juni","juli","august","klasse","tavle","lekse","kurs","tall","norsk","sjef","lønn","møte","ferie","fri","trapp","heis","dress","slips","bluse","frakk","ring","briller","laks","torsk","reker","biff","olje","kjeks","drops","måne","stjerne","himmel","jord","luft","ferge","skip","taxi","moped","kø","fart","kjære"]);
 
 /* Fjern eventuelle duplikater automatisk */
 const unikeDiktatOrd=[...new Set(
@@ -1861,7 +2290,7 @@ function startDiktat(){
   window.speechSynthesis?.cancel();
 
   const kjelde=unikeDiktatOrd.filter(o=>dkNivaa===1?DIKTAT_LETT.has(o):!DIKTAT_LETT.has(o));
-  diktatListe=kjelde.sort(()=>Math.random()-.5);
+  diktatListe=sjStokk(kjelde);
   diktatIndeks=0;
   dkOppdaterKnapp();
   dkNivaaBytt.hidden=false;
@@ -1888,6 +2317,9 @@ function visDiktatOrd(){
   spillOrd.disabled=false;
 
   diktatSvar.focus();
+
+  forhandslast(diktatListe[diktatIndeks]);
+  if(diktatListe[diktatIndeks+1])forhandslast(diktatListe[diktatIndeks+1]);
 
   /* Les opp det nye ordet automatisk (kan slåast av med 🔔) */
   if(autoLyd&&("speechSynthesis"in window))lesDiktatOrd();
@@ -1918,7 +2350,6 @@ function sjekkDiktatSvar(){
 
     diktatTilbakemelding.textContent="👏 Riktig!";
     diktatTilbakemelding.style.color="#23823b";
-    spillPris();
 
     diktatSvar.disabled=true;
     sjekkDiktat.hidden=true;
@@ -1953,7 +2384,7 @@ function gåTilNesteDiktatOrd(){
   diktatIndeks++;
 
   if(diktatIndeks>=diktatListe.length){
-    diktatListe.sort(()=>Math.random()-.5);
+    diktatListe=sjStokk(diktatListe);
     diktatIndeks=0;
 
     diktatTilbakemelding.textContent="🎉";
@@ -2013,17 +2444,39 @@ const SJ_NIVA1=("ba-nan so-fa må-ne ro-se ha-re mu-se ka-ke pæ-re ha-ge dy-ne 
 "vin-ter som-mer ga-ve bol-le bly-ant bø-ker pa-pir duk-ke pøl-se mo-bil "+
 "hø-ne gar-din bal-long ti-me mi-nutt man-dag tirs-dag ons-dag tors-dag "+
 "fre-dag lør-dag søn-dag ro-sa lil-la fi-re åt-te hen-der føt-ter ar-mer "+
-"gri-ser hun-der kat-ter a-pe lø-ve bil-der bøt-te nøk-kel gaf-fel").split(" ");
+"gri-ser hun-der kat-ter a-pe lø-ve bil-der bøt-te nøk-kel gaf-fel "+
+"bi-ler hes-ter ham-mer pen-ner pen-nen nøk-ler kni-ven pos-ten pak-ke "+
+"bre-vet a-vis sek-ken bel-te bril-ler rin-gen skjor-te gen-ser kå-pe "+
+"hans-ker ho-det ten-ner tun-ge rug-gen skul-der nak-ke an-sikt hjer-te "+
+"sko-gen fjel-let el-ven bek-ken ha-vet stei-nen ste-ner sky-er stjer-ne "+
+"him-mel so-len vin-den bus-sen bå-ter fly-et bi-len tak-si lø-pe "+
+"syk-le spi-se drik-ke so-ve le-se skri-ve snak-ke kjø-pe kjø-re "+
+"ba-de la-ge ko-ke ba-ke ste-ke hop-pe dan-se syn-ge ma-le "+
+"sit-te ven-te bru-ke kom-me rei-se hen-te fin-ne glem-me sva-re "+
+"spør-re hjel-pe vi-se kas-te hø-re star-te slut-te tre-ne bil-lig "+
+"dy-re rik-tig ny-e gam-le sto-re li-ten kvel-den mor-gen mid-dag "+
+"fro-kost nat-ten u-ken må-ned pen-ger bu-tikk ban-ken kir-ke by-en "+
+"ga-ta par-ken bro-en tor-get kyl-ling sa-lat ro-sin is-krem ka-ker "+
+"bol-ler ski-ve fis-ken pe-per nød-der hes-ten fug-ler my-ra gi-raff "+
+"se-bra bjør-nen ul-ven ug-le gut-ten jen-ta kvin-ne bar-na ba-by "+
+"on-kel fet-ter na-bo gjes-ter læ-rer e-lev le-ge kok-ken bon-de "+
+"sen-ger bo-lig stu-er dø-rer gul-vet ta-ket veg-gen trap-pen hei-sen "+
+"ba-det kjøk-ken").split(" ");
 
 /* Nivå 2: tre stavingar */
 const SJ_NIVA2=("ba-na-ner to-ma-ter po-te-ter pa-ra-ply ka-me-ra e-le-fant "+
 "ra-di-o mu-se-um me-lo-di ap-pel-sin ka-ni-ner sy-ke-hus te-le-fon vi-de-o "+
 "bes-te-mor bes-te-far gul-ro-ten tu-li-pan gar-di-ner mo-bi-len bal-lon-ger "+
-"me-lo-ner a-gur-ker bly-an-ter pi-a-no").split(" ");
+"me-lo-ner a-gur-ker bly-an-ter pi-a-no "+
+"ka-ka-o ham-bur-ger kro-ko-dil gi-raf-fen de-sem-ber no-vem-ber sep-tem-ber ok-to-ber ja-nu-ar "+
+"fe-bru-ar men-nes-ke kol-le-ga po-li-ti fo-to-graf ka-len-der kjø-le-skap støv-su-ger ve-ran-da "+
+"ter-ras-se ga-ra-sje lei-lig-het a-po-tek res-tau-rant me-di-sin kar-tof-fel ba-ke-ri fri-sø-ren "+
+"fød-sels-dag").split(" ");
 
 /* Nivå 3: fire stavingar */
 const SJ_NIVA3=("ma-ka-ro-ni to-ma-te-ne po-te-te-ne e-le-fan-ten e-le-fan-ter "+
-"fa-mi-li-e bib-li-o-tek ap-pel-si-ner ma-ri-hø-ne ho-de-pi-ne te-le-fo-nen").split(" ");
+"fa-mi-li-e bib-li-o-tek ap-pel-si-ner ma-ri-hø-ne ho-de-pi-ne te-le-fo-nen "+
+"sjo-ko-la-de bar-ne-ha-ge ki-lo-me-ter da-ta-ma-skin sy-ke-plei-er in-for-ma-sjon su-per-mar-ked").split(" ");
 
 const SJ_NIVAAR=[SJ_NIVA1,SJ_NIVA2,SJ_NIVA3];
 
@@ -2102,7 +2555,8 @@ function sjVelFalske(deler,antall){
 function sjLagListe(){
   let resultat=[];
   SJ_NIVAAR.forEach(nivå=>{
-    resultat=resultat.concat(sjStokk(nivå).map(w=>({deler:w.split("-")})));
+    const n=RUNDE.sj[SJ_NIVAAR.indexOf(nivå)];
+    resultat=resultat.concat(sjStokk(nivå).slice(0,n).map(w=>({deler:w.split("-")})));
   });
   return resultat;
 }
@@ -2191,6 +2645,10 @@ function sjVisOrd(){
   sjFramdriftEl.style.width=(sjIndeks/sjListe.length*100)+"%";
 
   sjTegn();
+
+  forhandslast(sjOrdet(o));
+  o.deler.forEach(d=>forhandslast(d+"@"+sjOrdet(o)));
+  if(sjListe[sjIndeks+1])forhandslast(sjOrdet(sjListe[sjIndeks+1]));
 
   /* Les opp det nye ordet automatisk (kan slåast av med 🔔) */
   if(autoLyd)sjLesOrd();
@@ -2594,7 +3052,7 @@ function hvStartNivaa(nivaa){
   hvNivaaBytt.title=nivaa===2?"Vanskelig":"Lett";
   lagreVal("hvNivaa",nivaa);
 
-  hvListe=sjStokk(HV_ORD);
+  hvListe=sjStokk(HV_ORD).slice(0,RUNDE.hv);
   hvIndeks=0;
   hvStjerner=0;
   tegnStjerner(hvStjernerEl,hvStjerner);
@@ -2621,6 +3079,9 @@ function hvVisOrd(){
     kort.addEventListener("click",()=>hvVel(tekst,kort));
     hvKortEl.appendChild(kort);
   });
+
+  forhandslastFleire(alternativ);
+  if(hvListe[hvIndeks+1])forhandslast(hvListe[hvIndeks+1]);
 
   hvMeld("");
   hvNesteKnapp.hidden=true;
@@ -2680,7 +3141,7 @@ function hvNesteOrd(){
 
   if(hvIndeks>=hvListe.length){
     melding="🏆";
-    hvListe=sjStokk(HV_ORD);
+    hvListe=sjStokk(HV_ORD).slice(0,RUNDE.hv);
     hvIndeks=0;
     hvStjerner=0;
     tegnStjerner(hvStjernerEl,hvStjerner);
@@ -2759,7 +3220,38 @@ const SE_NIVA1=[
   "Hva heter du?","Hvor bor du?","Hvor kommer du fra?","Hvordan har du det?",
   "Hva er klokka?","Har du barn?","Liker du kaffe?","Snakker du norsk?",
   "Hva koster brødet?","Hvor er toalettet?","Hvor er bussen?","Hva liker du?",
-  "Kan du hjelpe meg?","Hva gjør du?"
+  "Kan du hjelpe meg?","Hva gjør du?",
+  /* Fleire setningar (runde 2) */
+  "Jeg er sulten", "Jeg er tørst", "Jeg er sliten", "Jeg er lærer",
+  "Hun er sykepleier", "Han er kokk", "Han er sjåfør", "Hun jobber i butikk",
+  "Vi bor i Bergen", "Jeg kommer fra Polen", "Han kommer fra Somalia", "Hun bor i Oslo",
+  "Han bor i Bergen", "Jeg spiser fisk", "Vi spiser ris", "Hun drikker kaffe",
+  "Han drikker melk", "Jeg liker fisk", "Maten er god", "Kaka er søt",
+  "Jeg vil ha te", "Jeg koker egg", "Pappa steker fisk", "Mamma baker brød",
+  "Vi spiser kake", "Jeg spiser en pære", "Hun kjøper ost", "Jeg kjøper egg",
+  "Kjøkkenet er stort", "Sengen er myk", "Badet er lite", "Døra er åpen",
+  "Vinduet er stengt", "Stolen er brun", "Sofaen er grå", "Jeg vasker gulvet",
+  "Han rydder rommet", "Jeg lager middag", "Vi har en hage", "Nøkkelen er borte",
+  "Han har en datter", "Hun har en sønn", "Vi har en hund", "Onkelen min bor her",
+  "Tanta mi er snill", "Babyen sover godt", "Bestefar er gammel", "Faren min jobber",
+  "Moren min er hjemme", "Det snør i dag", "Det blåser i dag", "I morgen er det onsdag",
+  "Klokka er ni", "Klokka er tolv", "Vi spiser middag klokka fem", "Jeg går til butikken",
+  "Jeg går til jobben", "Jeg tar toget", "Jeg tar trikken", "Bilen står her",
+  "Banken er stengt", "Butikken er åpen", "Jeg er på jobb", "Jeg er hjemme",
+  "Hun er på skolen", "Vi er i parken", "Jeg har vondt i foten", "Jeg har hodepine",
+  "Han har feber", "Jeg trenger medisin", "Hun er frisk", "Jeg ringer legen",
+  "Jeg går på norskkurs", "Hun skriver en tekst", "Han leser en tekst", "Jeg har en penn",
+  "Læreren har en bok", "Jeg gjør leksene", "Vi har pause nå", "Jeg har en lue",
+  "Genseren er varm", "Jeg trenger en jakke", "Skoene er nye", "Jeg liker å danse",
+  "Hun liker å synge", "Han liker å sykle", "Jeg ser på TV", "Han ser en film",
+  "Jeg hører på radio", "Barna leker i parken", "Himmelen er blå", "Gresset er grønt",
+  "Snøen er hvit", "Katten er svart", "Boka er gul", "Bananen er gul",
+  "Hyggelig å møte deg", "Takk for i dag", "Vi sees i morgen", "Jeg har det bra",
+  "Det går bra", "Jeg snakker litt norsk", "Hvor jobber du?", "Hva spiser du?",
+  "Hva drikker du?", "Hvem er det?", "Er du sulten?", "Er du syk?",
+  "Hvor gammel er du?", "Bor du i Oslo?", "Har du en bil?", "Har du en hund?",
+  "Hva er dette?", "Hva koster melken?", "Hvor ligger skolen?", "Kan jeg få vann?",
+  "Når åpner butikken?", "Spiser du fisk?", "Hvor er legen?"
 ];
 
 /* Nivå ⭐⭐: lengre setningar (5–6 ord) + [setning, ekstra ord].
@@ -2811,7 +3303,58 @@ const SE_NIVA2=[
   ["Jeg vasker hendene før maten","til"],
   ["Vi går en tur i parken","og"],
   ["Mamma lager middag til barna","på"],
-  ["Jeg trenger hjelp med norsk","ut"]
+  ["Jeg trenger hjelp med norsk","ut"],
+  /* Fleire setningar (runde 2) */
+  ["Jeg bor i en stor by", "av"],
+  ["Vi spiser middag klokka seks", "av"],
+  ["Han kjører til jobben hver dag", "og"],
+  ["Hun leser en bok om kvelden", "to"],
+  ["Vi har en stor hage her", "av"],
+  ["Jeg trenger en ny telefon", "av"],
+  ["Barna leker i parken hver dag", "av"],
+  ["Hun lager mat til familien sin", "ut"],
+  ["Jeg har en avtale hos legen", "av"],
+  ["Mannen min jobber på en skole", "og"],
+  ["Vi bor i et rødt hus", "av"],
+  ["Jeg vasker klærne på lørdag", "to"],
+  ["Jeg tar toget til Bergen", "og"],
+  ["Pappa jobber på kontoret hver dag", "av"],
+  ["Jeg er hjemme med barna mine", "av"],
+  ["Vi handler på butikken om morgenen", "av"],
+  ["Jeg spiser frokost før jeg jobber", "av"],
+  ["Hun drikker en kopp te nå", "to"],
+  ["Det er fint vær i dag", "av"],
+  ["Vi går på skolen hver dag", "to"],
+  ["Jeg liker å bo i Norge", "av"],
+  ["Hun ringer til legen i dag", "to"],
+  ["Jeg skriver navnet mitt her", "to"],
+  ["Klokka er fem over tolv", "av"],
+  ["Jeg sover åtte timer hver natt", "av"],
+  ["Eplet ligger på det runde bordet", "av"],
+  ["Jeg vil ha en kopp te", "to"],
+  ["Hunden sover i kurven sin", "av"],
+  ["Vi lager suppe til middag", "av"],
+  ["Jeg kjøper nye sko i dag", "av"],
+  ["Han spiser alltid frokost hjemme", "av"],
+  ["Hun går til skolen om morgenen", "to"],
+  ["Bussen kommer klokka halv ni", "av"],
+  ["Jeg bruker mobilen hver dag", "av"],
+  ["Jeg lærer norsk på kurset", "av"],
+  ["Han har en grå katt hjemme", "av"],
+  ["Jeg trenger hjelp med leksene", "to"],
+  ["Det er mange barn her", "av"],
+  ["Mamma henter barna klokka tre", "av"],
+  ["Jeg har en time hos tannlegen", "av"],
+  ["Brødet koster tjue kroner her", "av"],
+  ["Vi ser en film i kveld", "av"],
+  ["Jeg lager kaffe hver morgen", "av"],
+  ["Barna har fri fra skolen", "av"],
+  ["Han kjøper en billett til Oslo", "av"],
+  ["Vi må vente på bussen her", "av"],
+  ["Jeg skal på jobb i morgen", "to"],
+  ["Hun har en svart katt hjemme", "av"],
+  ["Pappa lager frokost til oss", "ut"],
+  ["Jeg har en søster i Oslo", "av"]
 ];
 
 let seNivaa=1,seListe=[],seIndeks=0,seStjerner=0;
@@ -2829,7 +3372,7 @@ function seTolk(tekst,ekstra){
 
 function seLagListe(nivaa){
   const kjelde=nivaa===2?SE_NIVA2:SE_NIVA1;
-  return sjStokk(kjelde).map(x=>Array.isArray(x)?seTolk(x[0],x[1]):seTolk(x));
+  return sjStokk(kjelde).slice(0,RUNDE.se).map(x=>Array.isArray(x)?seTolk(x[0],x[1]):seTolk(x));
 }
 
 function seSetning(o){return o.ord.join(" ")+(o.punkt||".")}
@@ -2898,6 +3441,9 @@ function seVisSetning(){
 
   seTegn();
 
+  forhandslast(seSetning(o));
+  if(seListe[seIndeks+1])forhandslast(seSetning(seListe[seIndeks+1]));
+
   if(autoLyd)seLesSetning();
 }
 
@@ -2924,8 +3470,10 @@ function seTegn(){
     plass.className="sePlass";
     plass.dataset.plass=i;
 
-    if(id!==null)
+    if(id!==null){
+      plass.classList.add("full");
       plass.appendChild(seLagBrikke(seBrikker.find(b=>b.id===id)));
+    }
 
     if(i<sePlassar.length-1){
       sePlassarEl.appendChild(plass);
@@ -3173,7 +3721,7 @@ document.querySelectorAll(".seNivaaKnapp").forEach(knapp=>{
 /* =====================================================
    OVERSIKT TIL LYDGENERATOREN: alle tekstar som kan få lydfil
    ===================================================== */
-const DIKTAT_SNAKK={"tv":"TV","t-skjorte":"T-skjorte"};
+const DIKTAT_SNAKK={"tv":"TV","t-skjorte":"T-skjorte","t-bane":"T-bane"};
 window.__lydOversikt=function(){
   const ut=[],sett=new Set();
   function leggTil(tekst,gruppe,prio,snakk){
@@ -3182,7 +3730,6 @@ window.__lydOversikt=function(){
     sett.add(k);
     ut.push({k,t:snakk||tekst,g:gruppe||k,p:prio});
   }
-  PRIS.forEach(t=>leggTil(t,null,1));
   HV_ORD.forEach(w=>leggTil(w,null,2));
   unikeDiktatOrd.filter(o=>DIKTAT_LETT.has(o)).forEach(o=>leggTil(o,null,2,DIKTAT_SNAKK[o]));
   SE_NIVA1.concat(SE_NIVA2.map(x=>x[0])).forEach(t=>leggTil(seSetning(seTolk(t)),null,3));
@@ -3194,6 +3741,11 @@ window.__lydOversikt=function(){
     d.forEach(st=>leggTil(st+"@"+ord,lydNokkel(ord),6,st));
   });
   SJ_ALLE.forEach(st=>leggTil(st,null,6));
+  HISTORIER.forEach(h=>h.setninger.forEach(t=>leggTil(stRen(t),null,3)));
+  HISTORIER.forEach(h=>h.setninger.forEach(t=>stRen(t).split(" ").forEach(del=>{
+    const o=del.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"");
+    if(o)leggTil(o,null,7);
+  })));
   oppg.forEach(op=>(op.tekst.match(/\S+/g)||[]).forEach(del=>{
     const o=del.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"");
     if(o)leggTil(o,null,7);
@@ -3201,11 +3753,1613 @@ window.__lydOversikt=function(){
   return ut;
 };
 
+
+/* =====================================================
+   HISTORIER: små tekstar som blir lesne opp setning for setning
+   ===================================================== */
+const HISTORIER=[
+{
+"id": "mimi",
+"ikon": "🐱",
+"niva": 1,
+"tittel": "Katten Mimi",
+"setninger": [
+"Mimi er en katt.",
+"Mimi er liten og grå.",
+"Mimi bor i et hus.",
+"Hver morgen er Mimi sulten.",
+"Hun får mat og melk.",
+"Så sover Mimi i sofaen.",
+"Hun er glad."
+],
+"sporsmal": [
+{
+"q": "Hvilken farge har Mimi?",
+"alt": [
+"Svart",
+"Hvit",
+"Grå"
+],
+"riktig": 2
+},
+{
+"q": "Hva får Mimi om morgenen?",
+"alt": [
+"Fisk og ris",
+"Mat og melk",
+"Brød og ost"
+],
+"riktig": 1
+},
+{
+"q": "Hvor sover Mimi?",
+"alt": [
+"I sengen",
+"I kurven",
+"I sofaen"
+],
+"riktig": 2
+}
+]
+},
+{
+"id": "ali",
+"ikon": "🛒",
+"niva": 1,
+"tittel": "Ali handler",
+"setninger": [
+"Ali går til butikken.",
+"Han trenger brød og melk.",
+"Brødet koster tjue kroner.",
+"Melken koster femten kroner.",
+"Ali betaler med kort.",
+"Så går han hjem.",
+"Nå har Ali mat til frokost."
+],
+"sporsmal": [
+{
+"q": "Hva kjøper Ali?",
+"alt": [
+"Fisk og ris",
+"Brød og melk",
+"Egg og ost"
+],
+"riktig": 1
+},
+{
+"q": "Hva koster brødet?",
+"alt": [
+"Femten kroner",
+"Ti kroner",
+"Tjue kroner"
+],
+"riktig": 2
+},
+{
+"q": "Hvordan betaler Ali?",
+"alt": [
+"Med mobilen",
+"Med en sjekk",
+"Med kort"
+],
+"riktig": 2
+}
+]
+},
+{
+"id": "suppe",
+"ikon": "🍲",
+"niva": 1,
+"tittel": "Mamma lager middag",
+"setninger": [
+"Mamma er på kjøkkenet.",
+"Hun lager suppe.",
+"Hun trenger gulrøtter og poteter.",
+"Pappa hjelper henne.",
+"Barna dekker bordet.",
+"Så spiser alle sammen.",
+"Suppen er varm og god."
+],
+"sporsmal": [
+{
+"q": "Hva lager mamma?",
+"alt": [
+"Fisk",
+"Kake",
+"Suppe"
+],
+"riktig": 2
+},
+{
+"q": "Hvem hjelper mamma?",
+"alt": [
+"Barna",
+"Bestemor",
+"Pappa"
+],
+"riktig": 2
+},
+{
+"q": "Hvordan er suppen?",
+"alt": [
+"Varm og god",
+"Kald og sur",
+"Søt og rød"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "regn",
+"ikon": "🌧️",
+"niva": 1,
+"tittel": "Regn i dag",
+"setninger": [
+"Det regner i dag.",
+"Lisa tar på seg regnjakke.",
+"Hun tar paraply også.",
+"Så går hun til skolen.",
+"På skolen er det varmt.",
+"Lisa henger jakka på kroken.",
+"Nå begynner timen."
+],
+"sporsmal": [
+{
+"q": "Hva er været?",
+"alt": [
+"Det snør",
+"Det regner",
+"Det er sol"
+],
+"riktig": 1
+},
+{
+"q": "Hva tar Lisa på seg?",
+"alt": [
+"Regnjakke",
+"Lue",
+"Skjerf"
+],
+"riktig": 0
+},
+{
+"q": "Hvor henger Lisa jakka?",
+"alt": [
+"På stolen",
+"På bordet",
+"På kroken"
+],
+"riktig": 2
+}
+]
+},
+{
+"id": "lege",
+"ikon": "🩺",
+"niva": 2,
+"tittel": "Sara går til legen",
+"setninger": [
+"Sara har vondt i halsen.",
+"Hun har også feber.",
+"Sara ringer til legen.",
+"Legen har time klokka ti.",
+"Sara tar bussen til legekontoret.",
+"Legen ser i halsen hennes.",
+"Han sier at Sara er forkjølet.",
+"Sara får medisin på apoteket.",
+"Hun må hvile i tre dager."
+],
+"sporsmal": [
+{
+"q": "Hvor har Sara vondt?",
+"alt": [
+"I halsen",
+"I magen",
+"I hodet"
+],
+"riktig": 0
+},
+{
+"q": "Når har Sara time?",
+"alt": [
+"Klokka ti",
+"Klokka tre",
+"Klokka åtte"
+],
+"riktig": 0
+},
+{
+"q": "Hvor lenge må Sara hvile?",
+"alt": [
+"I tre dager",
+"I ti dager",
+"I én dag"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "rev",
+"ikon": "🦊",
+"niva": 2,
+"tittel": "Reven og kråka",
+"setninger": [
+"Det var en gang en rev 🦊.",
+"Reven er veldig sulten.",
+"Han ser en kråke 🐦 i et tre.",
+"Kråka har en stor ost 🧀.",
+"Reven vil ha osten.",
+"Han sier: Du har så fin stemme!",
+"Kan du synge for meg?",
+"Kråka åpner nebbet og synger.",
+"Osten faller ned.",
+"Reven tar osten og løper bort."
+],
+"sporsmal": [
+{
+"q": "Hva har kråka?",
+"alt": [
+"En fisk",
+"En ost",
+"Et egg"
+],
+"riktig": 1
+},
+{
+"q": "Hva sier reven?",
+"alt": [
+"Du er så stor",
+"Du har så fin stemme",
+"Du er så sulten"
+],
+"riktig": 1
+},
+{
+"q": "Hvem får osten til slutt?",
+"alt": [
+"Reven",
+"Kråka",
+"Ingen"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "sol",
+"ikon": "☀️",
+"niva": 2,
+"tittel": "Solen og vinden",
+"setninger": [
+"Vinden og solen snakker sammen.",
+"Hvem er sterkest?",
+"En mann går på veien.",
+"Han har på seg en tykk jakke.",
+"Vinden blåser kraftig.",
+"Mannen holder jakka rundt seg.",
+"Så skinner solen.",
+"Det blir varmt.",
+"Mannen tar av seg jakka.",
+"Solen vinner."
+],
+"sporsmal": [
+{
+"q": "Hva har mannen på seg?",
+"alt": [
+"En rød lue",
+"En tykk jakke",
+"En grønn genser"
+],
+"riktig": 1
+},
+{
+"q": "Hvem vinner?",
+"alt": [
+"Vinden",
+"Mannen",
+"Solen"
+],
+"riktig": 2
+},
+{
+"q": "Hvorfor tar mannen av jakka?",
+"alt": [
+"Det blir varmt",
+"Det regner",
+"Han er sulten"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "hare",
+"ikon": "🐢",
+"niva": 2,
+"tittel": "Haren og skilpadda",
+"setninger": [
+"Haren er veldig rask.",
+"Skilpadda er veldig sakte.",
+"De skal løpe et løp.",
+"Haren løper fort av gårde.",
+"Skilpadda går sakte, men hun stopper ikke.",
+"Haren er sliten og sover.",
+"Skilpadda går og går.",
+"Hun kommer først til målet.",
+"Skilpadda vinner løpet!"
+],
+"sporsmal": [
+{
+"q": "Hvem er rask?",
+"alt": [
+"Skilpadda",
+"Reven",
+"Haren"
+],
+"riktig": 2
+},
+{
+"q": "Hva gjør haren?",
+"alt": [
+"Han sover",
+"Han spiser",
+"Han synger"
+],
+"riktig": 0
+},
+{
+"q": "Hvem vinner?",
+"alt": [
+"Skilpadda",
+"Haren",
+"Ingen"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "bukk",
+"ikon": "🐐",
+"niva": 3,
+"tittel": "Bukkene Bruse",
+"setninger": [
+"Det var en gang tre bukker.",
+"De heter alle Bruse.",
+"Den første er liten, den andre er stor, og den tredje er veldig stor.",
+"De vil spise gress på fjellet.",
+"Men de må gå over en bro.",
+"Under broen bor et stort troll 👹.",
+"Først går den lille bukken over broen.",
+"Trollet 👹 roper: Hvem går over broen min?",
+"Den lille bukken sier: Vent på broren min, han er stor!",
+"Trollet venter, og så kommer den andre bukken.",
+"Til slutt kommer den tredje bukken.",
+"Han kaster trollet ned i elva.",
+"Nå kan alle bukkene spise gress på fjellet."
+],
+"sporsmal": [
+{
+"q": "Hvor mange bukker er det?",
+"alt": [
+"To",
+"Fire",
+"Tre"
+],
+"riktig": 2
+},
+{
+"q": "Hvor bor trollet?",
+"alt": [
+"Under broen",
+"På fjellet",
+"I et hus"
+],
+"riktig": 0
+},
+{
+"q": "Hvem kaster trollet ned i elva?",
+"alt": [
+"Den lille bukken",
+"Den tredje bukken",
+"Mannen"
+],
+"riktig": 1
+}
+]
+},
+{
+"id": "ulv",
+"ikon": "🐺",
+"niva": 3,
+"tittel": "Gutten som ropte ulv",
+"setninger": [
+"Ola er en gutt som passer sauer.",
+"Han sitter alene på fjellet.",
+"Det er kjedelig, og Ola vil ha litt moro.",
+"Han roper: Ulv, ulv! 🐺",
+"Folk løper opp til ham.",
+"Men det er ingen ulv. Ola ler.",
+"Folkene er sinte.",
+"Neste dag roper Ola igjen.",
+"Folkene kommer igjen, men det er ingen ulv.",
+"Dagen etter kommer det en stor ulv 🐺.",
+"Ola roper: Ulv, ulv! 🐺 Hjelp!",
+"Men ingen kommer, for folk tror ikke på ham."
+],
+"sporsmal": [
+{
+"q": "Hva passer Ola?",
+"alt": [
+"Kyr",
+"Sauer",
+"Hester"
+],
+"riktig": 1
+},
+{
+"q": "Hvorfor kommer ingen den siste dagen?",
+"alt": [
+"De tror ikke på Ola",
+"De sover",
+"De er syke"
+],
+"riktig": 0
+},
+{
+"q": "Hva roper Ola?",
+"alt": [
+"Brann",
+"Ulv",
+"Tyv"
+],
+"riktig": 1
+}
+]
+},
+{
+"id": "nabo",
+"ikon": "🏠",
+"niva": 3,
+"tittel": "Den nye naboen",
+"setninger": [
+"Mina flytter til en ny leilighet.",
+"Hun kjenner ingen i blokka.",
+"En dag banker det på døra.",
+"Det er naboen, en eldre dame.",
+"Hun heter Berit og har med seg en kake.",
+"Velkommen til blokka, sier Berit.",
+"Mina blir veldig glad.",
+"De drikker kaffe og spiser kake sammen.",
+"Berit forteller om bydelen.",
+"Hun viser hvor butikken og apoteket ligger.",
+"Nå har Mina en ny venn i blokka."
+],
+"sporsmal": [
+{
+"q": "Hva har Berit med seg?",
+"alt": [
+"En kake",
+"Blomster",
+"Brød"
+],
+"riktig": 0
+},
+{
+"q": "Hvem er Berit?",
+"alt": [
+"Naboen",
+"Læreren",
+"Legen"
+],
+"riktig": 0
+},
+{
+"q": "Hva viser Berit?",
+"alt": [
+"Butikken og apoteket",
+"Skolen og banken",
+"Parken og kirka"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "jobb",
+"ikon": "💼",
+"niva": 3,
+"tittel": "Første dag på jobb",
+"setninger": [
+"Karim begynner på ny jobb i dag.",
+"Han står opp klokka seks.",
+"Han spiser frokost og tar bussen.",
+"Jobben ligger i sentrum.",
+"Sjefen heter Hilde, og hun møter ham ved døra.",
+"Hun viser ham kontoret og kantina.",
+"Karim får en nøkkel og et kort.",
+"Han møter mange nye kolleger.",
+"Alle er snille og hjelper ham.",
+"Klokka fire går Karim hjem.",
+"Han er sliten, men han er veldig fornøyd."
+],
+"sporsmal": [
+{
+"q": "Når står Karim opp?",
+"alt": [
+"Klokka åtte",
+"Klokka fem",
+"Klokka seks"
+],
+"riktig": 2
+},
+{
+"q": "Hvem er Hilde?",
+"alt": [
+"Naboen",
+"Læreren",
+"Sjefen"
+],
+"riktig": 2
+},
+{
+"q": "Hvordan er Karim på slutten?",
+"alt": [
+"Sint og redd",
+"Sliten og fornøyd",
+"Syk og trist"
+],
+"riktig": 1
+}
+]
+},
+{
+"id": "bamse",
+"ikon": "🐶",
+"niva": 1,
+"tittel": "Hunden Bamse",
+"setninger": [
+"Bamse er en hund.",
+"Han er stor og brun.",
+"Bamse bor hos Ali.",
+"Hver dag går de en tur.",
+"Bamse liker å løpe.",
+"Han liker også å bade.",
+"Så får han mat.",
+"Bamse er en glad hund."
+],
+"sporsmal": [
+{
+"q": "Hvilken farge har Bamse?",
+"alt": [
+"Brun",
+"Svart",
+"Hvit"
+],
+"riktig": 0
+},
+{
+"q": "Hvem bor Bamse hos?",
+"alt": [
+"Hos Ali",
+"Hos Mina",
+"Hos Per"
+],
+"riktig": 0
+},
+{
+"q": "Hva liker Bamse?",
+"alt": [
+"Å løpe",
+"Å lese",
+"Å sykle"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "kafe",
+"ikon": "☕",
+"niva": 1,
+"tittel": "På kafeen",
+"setninger": [
+"Mina går på kafé.",
+"Hun kjøper kaffe og en kake.",
+"Kaffen koster førti kroner.",
+"Kaka koster tretti kroner.",
+"Hun sitter ved et bord.",
+"Hun leser en bok.",
+"Mina er glad."
+],
+"sporsmal": [
+{
+"q": "Hva kjøper Mina?",
+"alt": [
+"Kaffe og kake",
+"Te og brød",
+"Melk og ost"
+],
+"riktig": 0
+},
+{
+"q": "Hva koster kaffen?",
+"alt": [
+"Førti kroner",
+"Tretti kroner",
+"Tjue kroner"
+],
+"riktig": 0
+},
+{
+"q": "Hva gjør Mina på kafeen?",
+"alt": [
+"Hun leser en bok",
+"Hun skriver et brev",
+"Hun ser på TV"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "bursdag",
+"ikon": "🎂",
+"niva": 1,
+"tittel": "Bursdag",
+"setninger": [
+"I dag har Tom bursdag.",
+"Han er ti år.",
+"Mamma baker en kake.",
+"Venner kommer på besøk.",
+"De synger for Tom.",
+"Tom får en gave.",
+"Gaven er en ball.",
+"Tom er veldig glad."
+],
+"sporsmal": [
+{
+"q": "Hvor gammel er Tom?",
+"alt": [
+"Ti år",
+"Syv år",
+"Tolv år"
+],
+"riktig": 0
+},
+{
+"q": "Hvem baker kaka?",
+"alt": [
+"Mamma",
+"Pappa",
+"Bestemor"
+],
+"riktig": 0
+},
+{
+"q": "Hva får Tom?",
+"alt": [
+"En bok",
+"En ball",
+"En sykkel"
+],
+"riktig": 1
+}
+]
+},
+{
+"id": "skogtur",
+"ikon": "🌲",
+"niva": 1,
+"tittel": "Tur i skogen",
+"setninger": [
+"Familien går en tur i skogen.",
+"Det er fint vær.",
+"De ser en fugl 🐦 i et tre.",
+"De ser også et ekorn 🐿️.",
+"Barna plukker blomster.",
+"De spiser matpakke.",
+"Så går de hjem."
+],
+"sporsmal": [
+{
+"q": "Hvor går familien?",
+"alt": [
+"I byen",
+"I skogen",
+"På fjellet"
+],
+"riktig": 1
+},
+{
+"q": "Hva ser de i treet?",
+"alt": [
+"En fugl",
+"En rev",
+"En elg"
+],
+"riktig": 0
+},
+{
+"q": "Hva spiser de?",
+"alt": [
+"Suppe",
+"Is",
+"Matpakke"
+],
+"riktig": 2
+}
+]
+},
+{
+"id": "griser",
+"ikon": "🐷",
+"niva": 2,
+"tittel": "De tre grisene",
+"setninger": [
+"Det var en gang tre små griser 🐷.",
+"De bygger hvert sitt hus.",
+"Den første grisen bygger et hus av gress 🌿.",
+"Den andre bygger et hus av tre.",
+"Den tredje bygger et hus av stein 🧱.",
+"Så kommer en stor, sulten ulv 🐺.",
+"Ulven blåser ned gresshuset og trehuset.",
+"Men steinhuset står.",
+"Grisene er trygge, og ulven går bort."
+],
+"sporsmal": [
+{
+"q": "Hvor mange griser er det?",
+"alt": [
+"To",
+"Fire",
+"Tre"
+],
+"riktig": 2
+},
+{
+"q": "Hvilket hus står?",
+"alt": [
+"Gresshuset",
+"Trehuset",
+"Steinhuset"
+],
+"riktig": 2
+},
+{
+"q": "Hva gjør ulven til slutt?",
+"alt": [
+"Han går bort",
+"Han spiser grisene",
+"Han bygger et hus"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "lovemus",
+"ikon": "🦁",
+"niva": 2,
+"tittel": "Løven og musa",
+"setninger": [
+"Løven 🦁 sover under et tre.",
+"En liten mus 🐭 løper over løven.",
+"Løven våkner og blir sint.",
+"Musa sier: Vær så snill, la meg gå!",
+"Løven ler og lar musa gå.",
+"Neste dag sitter løven fast i et nett 🕸️.",
+"Musa hører løven rope.",
+"Hun biter i nettet 🕸️, og løven blir fri.",
+"Løven sier takk til musa."
+],
+"sporsmal": [
+{
+"q": "Hvem sover under treet?",
+"alt": [
+"Løven",
+"Musa",
+"Reven"
+],
+"riktig": 0
+},
+{
+"q": "Hvorfor roper løven?",
+"alt": [
+"Han er syk",
+"Han er sulten",
+"Han sitter fast i et nett"
+],
+"riktig": 2
+},
+{
+"q": "Hvem hjelper løven?",
+"alt": [
+"Musa",
+"Mannen",
+"Reven"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "post",
+"ikon": "📮",
+"niva": 2,
+"tittel": "På postkontoret",
+"setninger": [
+"Rita har et brev til en venn.",
+"Hun går til postkontoret.",
+"Det er mange folk der.",
+"Rita står i kø 🚶🚶🚶.",
+"Så er det hennes tur.",
+"Hun kjøper et frimerke.",
+"Frimerket koster tjue kroner.",
+"Hun setter frimerket på brevet.",
+"Så legger hun brevet i postkassa."
+],
+"sporsmal": [
+{
+"q": "Hvor går Rita?",
+"alt": [
+"Til banken",
+"Til postkontoret",
+"Til skolen"
+],
+"riktig": 1
+},
+{
+"q": "Hva kjøper Rita?",
+"alt": [
+"En pakke",
+"Et frimerke",
+"En avis"
+],
+"riktig": 1
+},
+{
+"q": "Hva koster frimerket?",
+"alt": [
+"Tjue kroner",
+"Femti kroner",
+"Ti kroner"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "jonsdag",
+"ikon": "⏰",
+"niva": 2,
+"tittel": "Jons dag",
+"setninger": [
+"Jon står opp klokka seks.",
+"Han dusjer og spiser frokost.",
+"Så tar han bussen til jobb.",
+"Jon jobber til klokka fire.",
+"Etterpå handler han mat.",
+"Hjemme lager han middag.",
+"Han ser litt på TV.",
+"Klokka ti legger han seg."
+],
+"sporsmal": [
+{
+"q": "Når står Jon opp?",
+"alt": [
+"Klokka åtte",
+"Klokka seks",
+"Klokka fem"
+],
+"riktig": 1
+},
+{
+"q": "Hvordan reiser Jon til jobb?",
+"alt": [
+"Med tog",
+"Med buss",
+"Med sykkel"
+],
+"riktig": 1
+},
+{
+"q": "Når legger Jon seg?",
+"alt": [
+"Klokka ti",
+"Klokka elleve",
+"Klokka ni"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "bjorner",
+"ikon": "🐻",
+"niva": 3,
+"tittel": "De tre bjørnene",
+"setninger": [
+"Det var en gang tre bjørner 🐻 i et hus i skogen.",
+"Det er en stor bjørn, en middels stor bjørn og en liten bjørn.",
+"En morgen lager de grøt 🥣.",
+"Grøten er for varm, så de går en tur.",
+"Da kommer en liten jente 👧 til huset.",
+"Døra er åpen, og hun går inn.",
+"Hun smaker på den store grøten, men den er for varm.",
+"Den lille grøten er god, og hun spiser alt.",
+"Så setter hun seg på den lille stolen.",
+"Stolen blir ødelagt.",
+"Jenta er trøtt og legger seg i den lille sengen.",
+"Da kommer bjørnene hjem.",
+"Jenta hører dem og løper bort."
+],
+"sporsmal": [
+{
+"q": "Hvor bor bjørnene?",
+"alt": [
+"I skogen",
+"På fjellet",
+"I byen"
+],
+"riktig": 0
+},
+{
+"q": "Hvilken grøt spiser jenta opp?",
+"alt": [
+"Den store",
+"Den lille",
+"Den middels store"
+],
+"riktig": 1
+},
+{
+"q": "Hva gjør jenta når bjørnene kommer?",
+"alt": [
+"Hun løper bort",
+"Hun spiser mer",
+"Hun sover videre"
+],
+"riktig": 0
+}
+]
+},
+{
+"id": "hone",
+"ikon": "🐔",
+"niva": 3,
+"tittel": "Den lille røde høna",
+"setninger": [
+"Det var en gang en liten rød høne 🐔.",
+"Hun har noen korn 🌾.",
+"Høna spør: Hvem vil hjelpe meg å så kornet?",
+"Hunden og katta sier nei.",
+"Så høna gjør det alene.",
+"Senere spør hun: Hvem vil hjelpe meg å bake brød?",
+"Hunden og katta sier nei igjen.",
+"Høna baker brødet 🍞 alene.",
+"Nå spør høna: Hvem vil spise brødet?",
+"Hunden og katta roper: Det vil jeg!",
+"Men høna sier: Dere hjelper ikke meg, så jeg hjelper ikke dere.",
+"Høna og ungene spiser brødet alene."
+],
+"sporsmal": [
+{
+"q": "Hvem vil ikke hjelpe høna?",
+"alt": [
+"Reven og ulven",
+"Hunden og katta",
+"Grisen og kua"
+],
+"riktig": 1
+},
+{
+"q": "Hva baker høna?",
+"alt": [
+"Kake",
+"Brød",
+"Boller"
+],
+"riktig": 1
+},
+{
+"q": "Hvem spiser brødet?",
+"alt": [
+"Hunden og katta",
+"Alle sammen",
+"Høna og ungene"
+],
+"riktig": 2
+}
+]
+},
+{
+"id": "musene",
+"ikon": "🐭",
+"niva": 3,
+"tittel": "Bymusa og landmusa",
+"setninger": [
+"Det var en gang to mus 🐭.",
+"Den ene musa bor på landet.",
+"Den andre musa bor i byen.",
+"En dag besøker bymusa landmusa.",
+"De spiser korn og gress.",
+"Bymusa liker ikke maten.",
+"Kom til byen, sier hun. Der er det god mat!",
+"Landmusa reiser til byen.",
+"På bordet er det kake, ost og frukt.",
+"Men så kommer en stor katt 🐱!",
+"Musene løper og gjemmer seg.",
+"Landmusa sier: Jeg vil hjem. På landet er det trygt."
+],
+"sporsmal": [
+{
+"q": "Hvor bor bymusa?",
+"alt": [
+"På landet",
+"I skogen",
+"I byen"
+],
+"riktig": 2
+},
+{
+"q": "Hvorfor løper musene?",
+"alt": [
+"En stor katt kommer",
+"De er sinte",
+"De er trøtte"
+],
+"riktig": 0
+},
+{
+"q": "Hvor vil landmusa bo?",
+"alt": [
+"I byen",
+"I et hus",
+"På landet"
+],
+"riktig": 2
+}
+]
+},
+{
+"id": "nokkel",
+"ikon": "🔑",
+"niva": 3,
+"tittel": "Ali mister nøkkelen",
+"setninger": [
+"Ali kommer hjem fra jobb.",
+"Han står foran døra.",
+"Men nøkkelen er borte.",
+"Ali leter i vesken.",
+"Han leter i jakka.",
+"Nøkkelen er ikke der.",
+"Så ringer Ali til naboen.",
+"Naboen heter Lars.",
+"Lars har en ekstra nøkkel.",
+"Han kommer ned og gir Ali nøkkelen.",
+"Nå kan Ali gå inn.",
+"Ali sier takk, og han er glad."
+],
+"sporsmal": [
+{
+"q": "Hvor leter Ali først?",
+"alt": [
+"I bilen",
+"På kjøkkenet",
+"I vesken"
+],
+"riktig": 2
+},
+{
+"q": "Hvem ringer Ali?",
+"alt": [
+"Legen",
+"Sjefen",
+"Naboen"
+],
+"riktig": 2
+},
+{
+"q": "Hva har Lars?",
+"alt": [
+"En bil",
+"En ekstra nøkkel",
+"En hund"
+],
+"riktig": 1
+}
+]
+}
+];
+
+const stPanel=document.getElementById("stPanel");
+const stValgEl=document.getElementById("stValg");
+const stListeEl=document.getElementById("stListeEl");
+const stLeserEl=document.getElementById("stLeser");
+const stTittelEl=document.getElementById("stTittel");
+const stTekstEl=document.getElementById("stTekst");
+const stForrigeKnapp=document.getElementById("stForrige");
+const stSpillKnapp=document.getElementById("stSpill");
+const stNesteSKnapp=document.getElementById("stNesteS");
+const stFartEl=document.getElementById("stFart");
+const stSpmKnapp=document.getElementById("stSpmKnapp");
+const stSpmEl=document.getElementById("stSpm");
+const stSpmTekstEl=document.getElementById("stSpmTekst");
+const stSpmSvarEl=document.getElementById("stSpmSvar");
+const stSpmMeldEl=document.getElementById("stSpmMeld");
+const stSpmNesteKnapp=document.getElementById("stSpmNeste");
+
+/* Emoji i teksten er berre pynt: dei blir ikkje lesne opp */
+const ST_EMOJI=/\p{Extended_Pictographic}\uFE0F?/gu;
+function stRen(t){return t.replace(ST_EMOJI,"").replace(/\s+([.,!?])/g,"$1").replace(/\s+/g," ").trim();}
+
+let stNo=null,stSetn=0,stSpiller=false,stToken=0,stTimer=null;
+let stSetnEl=[],stOrdEl=[];
+let stFart=Math.max(.6,Math.min(1.2,Number(hentVal("stFart"))||.8));
+stFartEl.value=stFart;
+
+function stFerdigeListe(){
+  try{const l=JSON.parse(hentVal("stFerdig")||"[]");return Array.isArray(l)?l:[];}catch(e){return [];}
+}
+
+function stBygListe(){
+  stListeEl.innerHTML="";
+  const ferdige=stFerdigeListe();
+  /* Den første historia eleven ikkje har gjort ferdig, blir markert */
+  const nesteNy=HISTORIER.find(h=>!ferdige.includes(h.id));
+  [1,2,3].forEach(niva=>{
+    const tittel=document.createElement("div");
+    tittel.className="stNivaaTittel";
+    tittel.textContent="⭐".repeat(niva);
+    stListeEl.appendChild(tittel);
+    const rutenett=document.createElement("div");
+    rutenett.className="stListe";
+    HISTORIER.filter(h=>h.niva===niva)
+      .sort((a,b)=>ferdige.includes(a.id)-ferdige.includes(b.id))
+      .forEach(h=>{
+      const k=document.createElement("button");
+      k.type="button";
+      k.className="valgknapp stKort";
+      k.dataset.id=h.id;
+      if(h===nesteNy)k.classList.add("stNy");
+      k.innerHTML='<span class="valgikon" aria-hidden="true"></span><span class="stNavn"></span><span class="stFerdig" aria-hidden="true"></span>';
+      k.querySelector(".valgikon").textContent=h.ikon;
+      k.querySelector(".stNavn").textContent=h.tittel;
+      k.querySelector(".stFerdig").textContent=ferdige.includes(h.id)?"✅":"";
+      k.addEventListener("click",()=>stApne(h));
+      rutenett.appendChild(k);
+    });
+    stListeEl.appendChild(rutenett);
+  });
+}
+
+function stStopp(){
+  stToken++;
+  clearTimeout(stTimer);
+  stSpiller=false;
+  stSpillKnapp.textContent="▶";
+  stSpillKnapp.title=stSpillKnapp.ariaLabel="Spill av";
+  stSetnEl.forEach(e=>e.classList.remove("aktiv"));
+  stOrdEl.forEach(r=>r.forEach(e=>e.classList.remove("lest")));
+}
+
+function stVisValg(){
+  stStopp();
+  stNo=null;
+  stValgEl.hidden=false;
+  stLeserEl.hidden=true;
+  stBygListe();
+  window.scrollTo(0,0);
+}
+
+function stForhandslast(fra){
+  if(!stNo)return;
+  for(let i=fra;i<Math.min(fra+3,stNo.setninger.length);i++)forhandslast(stRen(stNo.setninger[i]));
+}
+
+function stApne(h){
+  stStopp();
+  stNo=h;
+  stSetn=0;
+  stValgEl.hidden=true;
+  stLeserEl.hidden=false;
+  stSpmEl.hidden=true;
+  stSpmKnapp.hidden=false;
+  stSpmKnapp.classList.remove("klar");
+  stTittelEl.textContent=h.ikon+" "+h.tittel;
+  stTekstEl.innerHTML="";
+  stSetnEl=[];stOrdEl=[];
+  h.setninger.forEach((tekst,i)=>{
+    const d=document.createElement("div");
+    d.className="stSetn";
+    const ord=[];
+    tekst.split(" ").forEach((o,j)=>{
+      if(j>0)d.appendChild(document.createTextNode(" "));
+      const sp=document.createElement("span");
+      sp.textContent=o;
+      if(/^\p{Extended_Pictographic}/u.test(o)){
+        /* Emoji: berre pynt, ikkje med i ordmarkeringa */
+        sp.className="stEmoji";
+        sp.setAttribute("aria-hidden","true");
+      }else{
+        sp.className="stOrd";
+        sp.addEventListener("click",ev=>{ev.stopPropagation();stLesEttOrd(o,sp);});
+        ord.push(sp);
+      }
+      d.appendChild(sp);
+    });
+    d.addEventListener("click",()=>stHopp(i));
+    stTekstEl.appendChild(d);
+    stSetnEl.push(d);stOrdEl.push(ord);
+  });
+  stForhandslast(0);
+  window.scrollTo(0,0);
+}
+
+function stMerk(i){
+  stSetnEl.forEach((e,k)=>e.classList.toggle("aktiv",k===i));
+  stOrdEl.forEach(r=>r.forEach(e=>e.classList.remove("lest")));
+  try{stSetnEl[i].scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}
+}
+
+function stLesSetn(i,fortsett){
+  if(!stNo)return;
+  const tok=++stToken;
+  clearTimeout(stTimer);
+  stSetn=i;
+  stSpiller=!!fortsett;
+  stSpillKnapp.textContent=fortsett?"⏸":"▶";
+  stMerk(i);
+  stForhandslast(i+1);
+
+  const tekst=stRen(stNo.setninger[i]);
+  const tale=lagTale(tekst);
+  tale.rate=stFart;
+  tale.onboundary=ev=>{
+    if(tok!==stToken||ev.name!=="word")return;
+    const nr=(tekst.slice(0,ev.charIndex).match(/\S+/g)||[]).length;
+    stOrdEl[i].forEach((e,k)=>e.classList.toggle("lest",k===nr));
+  };
+  tale.onend=()=>{
+    if(tok!==stToken)return;
+    stOrdEl[i].forEach(e=>e.classList.remove("lest"));
+    if(fortsett&&i+1<stNo.setninger.length){
+      stTimer=setTimeout(()=>{if(tok===stToken)stLesSetn(i+1,true);},120);
+    }else{
+      stSpiller=false;
+      stSpillKnapp.textContent="▶";
+      if(i+1>=stNo.setninger.length){
+        stSetn=0;
+        stSpmKnapp.classList.add("klar");
+      }
+    }
+  };
+  snakkMedPause(tale);
+}
+
+function stHopp(i){
+  /* Les éi setning; hald fram berre om opplesinga alt gjekk */
+  stLesSetn(i,stSpiller);
+}
+
+function stLesEttOrd(ordTekst,span){
+  const ren=ordTekst.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"");
+  if(!ren)return;
+  stStopp();
+  const tale=lagTale(ren);
+  tale.rate=.8;
+  tale.onstart=()=>span.classList.add("lest");
+  tale.onend=()=>span.classList.remove("lest");
+  snakkMedPause(tale);
+}
+
+stSpillKnapp.addEventListener("click",()=>{
+  if(!stNo)return;
+  if(stSpiller){
+    stStopp();
+    window.speechSynthesis?.cancel();
+    stSpillKnapp.textContent="▶";
+    stMerk(stSetn);
+    return;
+  }
+  stLesSetn(stSetn,true);
+});
+stForrigeKnapp.addEventListener("click",()=>{if(stNo)stLesSetn(Math.max(0,stSetn-1),stSpiller);});
+stNesteSKnapp.addEventListener("click",()=>{if(stNo)stLesSetn(Math.min(stNo.setninger.length-1,stSetn+1),stSpiller);});
+
+stFartEl.addEventListener("input",()=>{
+  stFart=Number(stFartEl.value);
+  lagreVal("stFart",stFart);
+  try{if(stSpiller&&!lydEl.paused)lydEl.playbackRate=stFart;}catch(e){}
+});
+
+/* Spørsmål etterpå */
+let stSpmNr=0,stPoeng=0,stSvart=false;
+function stStartSpm(){
+  if(!stNo)return;
+  stStopp();
+  window.speechSynthesis?.cancel();
+  stSpmNr=0;stPoeng=0;
+  stSpmEl.hidden=false;
+  stSpmKnapp.hidden=true;
+  stVisSpm();
+  try{stSpmEl.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}
+}
+function stVisSpm(){
+  const sp=stNo.sporsmal[stSpmNr];
+  stSvart=false;
+  stSpmTekstEl.textContent=sp.q;
+  stSpmMeldEl.textContent="";
+  stSpmNesteKnapp.hidden=true;
+  stSpmSvarEl.innerHTML="";
+  sjStokk(sp.alt.map((_,i)=>i)).forEach(nr=>{
+    const t=sp.alt[nr];
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="svar";
+    b.textContent=t;
+    b.addEventListener("click",()=>{
+      if(stSvart)return;
+      if(nr===sp.riktig){
+        stSvart=true;
+        b.classList.add("riktig");
+        stSpmSvarEl.querySelectorAll("button").forEach(x=>x.disabled=true);
+        stPoeng++;
+        stSpmMeldEl.textContent="👏 Riktig!";
+        stSpmMeldEl.style.color="#23823b";
+        stSpmNesteKnapp.hidden=false;
+      }else{
+        b.classList.add("feil");
+        b.disabled=true;
+        stSpmMeldEl.textContent="Prøv igjen";
+        stSpmMeldEl.style.color="#b3261e";
+        if(stSpmSvarEl.querySelectorAll("button.feil").length===sp.alt.length-1){
+          /* siste valet er rett: vis det */
+        }
+      }
+    });
+    stSpmSvarEl.appendChild(b);
+  });
+}
+function stNesteSpm(){
+  stSpmNr++;
+  if(stSpmNr>=stNo.sporsmal.length){
+    const n=stNo.sporsmal.length;
+    stSpmTekstEl.textContent="🏆 "+stPoeng+" / "+n;
+    stSpmSvarEl.innerHTML="";
+    stSpmMeldEl.textContent="";
+    stSpmNesteKnapp.hidden=true;
+    const lagra=stFerdigeListe();
+    if(!lagra.includes(stNo.id)){lagra.push(stNo.id);lagreVal("stFerdig",JSON.stringify(lagra));}
+    const tilbake=document.createElement("button");
+    tilbake.type="button";
+    tilbake.className="valgknapp stKort";
+    tilbake.style.justifyContent="center";
+    tilbake.textContent="📚";
+    tilbake.setAttribute("aria-label","Tilbake til historiene");
+    tilbake.addEventListener("click",stVisValg);
+    stSpmSvarEl.appendChild(tilbake);
+  }else{
+    stVisSpm();
+  }
+}
+stSpmKnapp.addEventListener("click",stStartSpm);
+stSpmNesteKnapp.addEventListener("click",stNesteSpm);
+
+/* =====================================================
+   VERB: oppslag med søk (eigne bøyingar og setningar)
+   ===================================================== */
+let VERB_DATA=null;
+let verbLaster=false;
+const verbPanel=document.getElementById("verbPanel");
+const verbSok=document.getElementById("verbSok");
+const verbListeEl=document.getElementById("verbListe");
+const verbKnapp=document.getElementById("verbKnapp");
+
+/* Gjer søket tilgjevande: å/aa, ø/o, æ/ae og store/små bokstavar */
+function verbNorm(s){
+  return String(s).toLowerCase().trim()
+    .replace(/^å\s+/,"")
+    .replace(/aa/g,"a").replace(/å/g,"a")
+    .replace(/ø/g,"o").replace(/æ/g,"ae")
+    .replace(/\s+/g," ");
+}
+function verbTreff(form,q){
+  const n=verbNorm(form);
+  return n===q||n.startsWith(q)||(" "+n).includes(" "+q);
+}
+/* Skrivefeil: Damerau-Levenshtein (innsetjing, sletting, bytte, ombytte av to nabobokstavar) med avkutting */
+function verbAvstand(a,b,maks){
+  const n=a.length,m=b.length;
+  if(Math.abs(n-m)>maks)return maks+1;
+  let p2=null,p1=[];
+  for(let j=0;j<=m;j++)p1[j]=j;
+  for(let i=1;i<=n;i++){
+    const c=[i];
+    let min=i;
+    for(let j=1;j<=m;j++){
+      let d=Math.min(p1[j]+1,c[j-1]+1,p1[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d=Math.min(d,p2[j-2]+1);
+      c[j]=d;
+      if(d<min)min=d;
+    }
+    if(min>maks)return maks+1;
+    p2=p1;p1=c;
+  }
+  return p1[m];
+}
+/* Til skrivefeil-samanlikning tel æ som éin bokstav (æ -> e) */
+function verbFz(x){return verbNorm(String(x).replace(/æ/g,"e"));}
+function verbMaksFeil(q){return q.length<=3?0:(q.length<=6?1:2);}
+function verbSnakk(tekst,fart){
+  if(!tekst||!("speechSynthesis" in window))return;
+  try{
+    const tale=lagTale(tekst);
+    tale.rate=fart||.85;
+    snakkMedPause(tale);
+  }catch(e){}
+}
+function verbChip(klasse,merke,former,treff){
+  const k=document.createElement("div");
+  k.className="vChip "+klasse+(treff?" treff":"");
+  const m=document.createElement("small");
+  m.textContent=merke;
+  k.appendChild(m);
+  former.forEach(f=>{
+    const kn=document.createElement("button");
+    kn.type="button";
+    kn.className="vForm1";
+    kn.textContent=f;
+    kn.setAttribute("aria-label",merke+": "+f);
+    kn.addEventListener("click",()=>verbSnakk(f));
+    k.appendChild(kn);
+  });
+  return k;
+}
+function verbRad(v,m){
+  const rad=document.createElement("div");
+  rad.className="vRad";
+
+  const topp=document.createElement("div");
+  topp.className="vTopp";
+  const inf=document.createElement("button");
+  inf.type="button";
+  inf.className="vInf";
+  inf.textContent="å "+v.inf+" 🔊";
+  inf.setAttribute("aria-label","Lytt: å "+v.inf);
+  inf.addEventListener("click",()=>verbSnakk(v.inf));
+  topp.appendChild(inf);
+  if(v.u){
+    const p=document.createElement("span");
+    p.className="vPrikk";
+    p.textContent="●";
+    p.setAttribute("title","uregelmessig");
+    p.setAttribute("aria-label","uregelmessig");
+    topp.appendChild(p);
+  }
+  rad.appendChild(topp);
+
+  const form=document.createElement("div");
+  form.className="vForm";
+  const har=v.f.map(x=>"har "+x);
+  const infTreff=!!m&&m(v.inf);
+  const treffQ=fs=>!!m&&!infTreff&&fs.some(m);
+  form.appendChild(verbChip("nu","nå",v.p,treffQ(v.p)));
+  form.appendChild(verbChip("for","før",v.t,treffQ(v.t)));
+  form.appendChild(verbChip("har","har",har,treffQ(har)||treffQ(v.f)));
+  rad.appendChild(form);
+
+  const eks=document.createElement("button");
+  eks.type="button";
+  eks.className="vEks";
+  eks.textContent="🔊 "+v.ex;
+  eks.setAttribute("aria-label","Lytt: "+v.ex);
+  eks.addEventListener("click",()=>verbSnakk(v.ex,.9));
+  rad.appendChild(eks);
+  return rad;
+}
+/* Verblista ligg i verb.js og blir henta første gong «Verb» blir opna */
+function verbLast(ferdig){
+  if(VERB_DATA){ferdig();return;}
+  const gjer=()=>{
+    VERB_DATA=window.VERB_RADER.map(rad=>{
+      const d=rad.split("|");
+      return {inf:d[0],p:d[1].split("/"),t:d[2].split("/"),f:d[3].split("/"),u:d[4]==="1",ex:d[5]};
+    });
+    ferdig();
+  };
+  if(Array.isArray(window.VERB_RADER)){gjer();return;}
+  if(verbLaster)return;
+  verbLaster=true;
+  verbListeEl.textContent="Laster …";
+  const sk=document.createElement("script");
+  sk.src="verb.js";
+  sk.onload=()=>{verbLaster=false;gjer();};
+  sk.onerror=()=>{
+    verbLaster=false;
+    verbListeEl.textContent="Verbene kunne ikke lastes. Sjekk nettet og prøv igjen.";
+  };
+  document.head.appendChild(sk);
+}
+function verbKandidatar(v,q){
+  return [v.inf,...v.p,...v.t,...v.f,...(q.includes(" ")?v.f.map(x=>"har "+x):[])];
+}
+function verbVis(){
+  if(!VERB_DATA)return;
+  const q=verbNorm(verbSok.value);
+  verbListeEl.textContent="";
+  let liste,m=null,likn=false;
+  if(q){
+    m=f=>verbTreff(f,q);
+    liste=VERB_DATA.filter(v=>verbKandidatar(v,q).some(m))
+      .map(v=>({v,rang:verbNorm(v.inf)===q?0:(verbNorm(v.inf).startsWith(q)?1:2)}))
+      .sort((a,b)=>a.rang-b.rang)
+      .map(x=>x.v);
+    const qf=verbFz(verbSok.value),maks=verbMaksFeil(qf);
+    if(!liste.length&&maks>0){
+      /* Ingen treff: prøv skrivefeil-toleranse */
+      const best=VERB_DATA.map(v=>({v,d:Math.min(...verbKandidatar(v,q).map(f=>verbAvstand(verbFz(f),qf,maks)))}))
+        .filter(x=>x.d<=maks)
+        .sort((a,b)=>a.d-b.d||a.v.inf.localeCompare(b.v.inf,"nb"))
+        .slice(0,6);
+      liste=best.map(x=>x.v);
+      likn=liste.length>0;
+      m=f=>verbAvstand(verbFz(f),qf,maks)<=maks;
+    }
+    if(!liste.length){
+      const p=document.createElement("p");
+      p.id="verbMeld";
+      p.textContent="Fant ikke «"+verbSok.value.trim()+"»";
+      verbListeEl.appendChild(p);
+      return;
+    }
+    if(likn){
+      const p=document.createElement("p");
+      p.id="verbMeld";
+      p.textContent="Lignende treff";
+      verbListeEl.appendChild(p);
+    }
+  }else{
+    liste=VERB_DATA.slice().sort((a,b)=>a.inf.localeCompare(b.inf,"nb"));
+  }
+  const frag=document.createDocumentFragment();
+  let sist="";
+  liste.forEach(v=>{
+    if(!q){
+      const bk=v.inf.charAt(0).toLocaleUpperCase("nb");
+      if(bk!==sist){
+        sist=bk;
+        const h=document.createElement("div");
+        h.className="vBokst";h.textContent=bk;
+        h.setAttribute("role","heading");h.setAttribute("aria-level","3");
+        frag.appendChild(h);
+      }
+    }
+    frag.appendChild(verbRad(v,m));
+  });
+  verbListeEl.appendChild(frag);
+}
+function verbStart(){
+  verbSok.value="";
+  verbLast(verbVis);
+}
+verbSok.addEventListener("input",()=>verbLast(verbVis));
+verbSok.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){verbSok.value="";verbVis();}
+  if(e.key==="Enter"){e.preventDefault();verbSok.blur();}
+});
+verbKnapp.addEventListener("click",()=>visSide("verb"));
+
 /* =====================================================
    NAVIGASJON: FRAMSIDE ↔ MODULAR
    ===================================================== */
-function visSide(navn){
+function visSideIntern(navn){
+  stStopp();
   window.speechSynthesis?.cancel();
+  if(!verbPanel.hidden&&navn!=="verb"){try{stoppLyd();}catch(e){}}
 
   framside.hidden=navn!=="hjem";
   moduslinje.hidden=navn==="hjem";
@@ -3214,6 +5368,8 @@ function visSide(navn){
   sjPanel.hidden=navn!=="stavelse";
   hvPanel.hidden=navn!=="hoyr";
   sePanel.hidden=navn!=="setning";
+  stPanel.hidden=navn!=="historie";
+  verbPanel.hidden=navn!=="verb";
 
   sjNivaaBytt.hidden=true;
   hvNivaaBytt.hidden=true;
@@ -3221,6 +5377,8 @@ function visSide(navn){
   dkNivaaBytt.hidden=true;
   autoLydKnapp.hidden=!["diktat","stavelse","hoyr","setning"].includes(navn);
 
+  if(navn==="historie")stVisValg();
+  if(navn==="verb")verbStart();
   if(navn==="diktat")startDiktat();
   if(navn==="stavelse"){
     /* Hugs sist valde nivå: start rett i spelet */
@@ -3289,7 +5447,7 @@ document.getElementById("qrLastNed").addEventListener("click",()=>{
       if(!blob)return;
       const a=document.createElement("a");
       a.href=URL.createObjectURL(blob);
-      a.download="qr-finn-og-les.png";
+      a.download="qr-ord-for-ord.png";
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(a.href),2000);
     },"image/png");
@@ -3301,10 +5459,182 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")qrOverlegg.hidden=tr
 document.querySelectorAll(".valgknapp[data-side]").forEach(knapp=>{
   knapp.addEventListener("click",()=>visSide(knapp.dataset.side));
 });
-hjemKnapp.addEventListener("click",()=>visSide("hjem"));
+/* TILBAKE-KNAPPEN: «tilbake» på mobilen går til framsida i staden for å forlate siden */
+let sideHistorikk=true;
+try{history.replaceState({side:"hjem"},"");}catch(e){sideHistorikk=false;}
+function visSide(navn){
+  visSideIntern(navn);
+  if(!sideHistorikk)return;
+  try{
+    const naa=(history.state&&history.state.side)||"hjem";
+    if(navn!=="hjem"&&naa==="hjem")history.pushState({side:navn},"");
+    else if(navn!=="hjem")history.replaceState({side:navn},"");
+  }catch(e){}
+}
+window.addEventListener("popstate",e=>{
+  visSideIntern((e.state&&e.state.side)||"hjem");
+});
+hjemKnapp.addEventListener("click",()=>{
+  const naa=sideHistorikk&&history.state&&history.state.side;
+  if(naa&&naa!=="hjem")history.back();   /* popstate viser framsida */
+  else visSideIntern("hjem");
+});
+
+/* LEGG TIL PÅ STARTSKJERMEN: Android får «Ja», iPhone får bilderettleiing */
+const instOverlegg=document.getElementById("instOverlegg");
+const instInnhald=document.getElementById("instInnhald");
+const instKnapper=document.getElementById("instKnapper");
+const instKnapp=document.getElementById("instKnapp");
+let instHendelse=null;
+const erStandalone=()=>(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+const erIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const SVG_DEL='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>';
+const SVG_PLUSS='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();instHendelse=e;
+  /* kom hendinga etter at dialogen alt var vist (reserveutgåva)? Bytt til Ja/Nei */
+  if(!instOverlegg.hidden&&!erIOS())visInstaller();
+});
+window.addEventListener("appinstalled",()=>{instOverlegg.hidden=true;instKnapp.hidden=true;});
+function instLukk(husk){
+  instOverlegg.hidden=true;
+  if(husk)try{lagreVal("instNei","1");}catch(e){}
+}
+function visInstaller(){
+  if(erStandalone())return;
+  let h="",k="";
+  if(instHendelse){
+    h='<div class="instTrinn"><span class="tegn">📲</span><span>Legg til på startskjermen?</span></div>';
+    k='<button id="instJa" type="button">Ja</button><button id="instNei" type="button">Nei</button>';
+  }else if(erIOS()){
+    h='<div class="instTrinn"><span class="nr">1</span>'+SVG_DEL+'<span>Trykk her</span></div>'+
+      '<div class="instTrinn"><span class="nr">2</span>'+SVG_PLUSS+'<span>Legg til på Hjem-skjerm</span></div>'+
+      '<div class="instTrinn"><span class="nr">3</span><span class="tegn">✔</span><span>Legg til</span></div>'+
+      '<div class="instMerk">Bruk Safari. Del-ikonet står nederst (iPad: øverst).</div>';
+    k='<button id="instOk" type="button">OK</button>';
+  }else{
+    h='<div class="instTrinn"><span class="nr">1</span><span class="tegn">⋮</span><span>Trykk her (meny)</span></div>'+
+      '<div class="instTrinn"><span class="nr">2</span>'+SVG_PLUSS+'<span>Legg til på startskjermen</span></div>'+
+      '<div class="instTrinn"><span class="nr">3</span><span class="tegn">✔</span><span>Legg til / Installer</span></div>';
+    k='<button id="instOk" type="button">OK</button>';
+  }
+  instInnhald.innerHTML=h;instKnapper.innerHTML=k;
+  instOverlegg.hidden=false;
+  const ja=document.getElementById("instJa"),nei=document.getElementById("instNei"),ok=document.getElementById("instOk");
+  if(ja)ja.addEventListener("click",async()=>{
+    const hend=instHendelse;instHendelse=null;
+    instOverlegg.hidden=true;
+    try{await hend.prompt();await hend.userChoice;}catch(e){}
+  });
+  if(nei)nei.addEventListener("click",()=>instLukk(true));
+  if(ok)ok.addEventListener("click",()=>instLukk(true));
+}
+instOverlegg.addEventListener("click",e=>{if(e.target===instOverlegg)instLukk(false);});
+if(!erStandalone())instKnapp.hidden=false;
+instKnapp.addEventListener("click",visInstaller);
+/* QR-koden har ?installer i adressa: vis dialogen automatisk første gongen */
+try{
+  if(/[?&]installer\b/.test(location.search)&&!erStandalone()&&!hentVal("instNei")){
+    /* Android gir beskjed om at installering er mogleg litt etter oppstart: gi han tid */
+    setTimeout(()=>{
+      if(instHendelse||erIOS())visInstaller();
+      else setTimeout(visInstaller,1600);
+    },900);
+  }
+}catch(e){}
+
+/* PWA: gjer at siden og lyden kan brukast utan nett */
+const lagreKnapp=document.getElementById("lagreKnapp");
+const lagreStatus=document.getElementById("lagreStatus");
+if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+  lagreKnapp.hidden=false;
+}
+/* Sjekk kva som alt er lagra, og la knappen vise det */
+const LAGRA_TEKST="⬇ Lagre lyd uten nett";
+async function sjekkLagret(forsok){
+  if(!("caches"in window))return;
+  const liste=window.LYD_LISTE;
+  if(!Array.isArray(liste)||!liste.length){
+    if((forsok||0)<20)setTimeout(()=>sjekkLagret((forsok||0)+1),500);
+    return;
+  }
+  try{
+    const navn=(await caches.keys()).filter(n=>n.startsWith("finnogles-lyd-v"));
+    const har=new Set();
+    for(const n of navn){
+      const c=await caches.open(n);
+      for(const r of await c.keys()){
+        const m=r.url.match(/([0-9a-f]{16})\.mp3$/);
+        if(m)har.add(m[1]);
+      }
+    }
+    let n=0;
+    for(const k of liste)if(har.has(k))n++;
+    if(n>=liste.length){
+      lagreKnapp.textContent="✅ Lyd lagret";
+      lagreKnapp.classList.add("lagret");
+      lagreStatus.textContent="Siden virker uten nett.";
+    }else{
+      lagreKnapp.classList.remove("lagret");
+      const pr=Math.round(100*n/liste.length);
+      lagreKnapp.textContent=pr>=1?"⬇ Fortsett lagring ("+pr+" %)":LAGRA_TEKST;
+      if(lagreStatus.textContent==="Siden virker uten nett.")lagreStatus.textContent="";
+    }
+  }catch(e){}
+}
+if(lagreKnapp)setTimeout(sjekkLagret,600);
+async function lagreAltLyd(){
+  if(lagreKnapp.classList.contains("lagret"))return;
+  const liste=(window.LYD_LISTE||[]).slice();
+  if(!liste.length){lagreStatus.textContent="Lydlisten er ikke lastet ennå. Prøv igjen om litt.";return;}
+  lagreKnapp.disabled=true;
+  lagreStatus.textContent="Forbereder …";
+  try{
+    await navigator.serviceWorker.ready;
+    if(!navigator.serviceWorker.controller){
+      await new Promise(r=>{
+        navigator.serviceWorker.addEventListener("controllerchange",r,{once:true});
+        setTimeout(r,4000);
+      });
+    }
+  }catch(e){}
+  if(!navigator.serviceWorker.controller){
+    lagreStatus.textContent="Last siden på nytt og prøv igjen.";
+    lagreKnapp.disabled=false;
+    return;
+  }
+  let ferdig=0,feil=0;
+  const kø=liste.slice();
+  async function arb(){
+    while(kø.length){
+      const k=kø.shift();
+      try{
+        const r=await fetch(LYD_MAPPE+k+".mp3");
+        if(r.ok)await r.arrayBuffer();else feil++;
+      }catch(e){feil++;}
+      ferdig++;
+      if(ferdig%20===0||ferdig===liste.length)
+        lagreStatus.textContent="Lagrer … "+Math.round(100*ferdig/liste.length)+" %";
+    }
+  }
+  await Promise.all(Array.from({length:4},arb));
+  lagreStatus.textContent=feil
+    ?"⚠️ "+feil+" filer ble ikke lagret. Sjekk nettet og trykk igjen."
+    :"✅ Lyden er lagret. Siden virker nå uten nett.";
+  lagreKnapp.disabled=false;
+  sjekkLagret();
+}
+lagreKnapp.addEventListener("click",lagreAltLyd);
 
 visAutoLyd();
 visTema();
+
+/* Etter «Ny runde»: gå rett til Les og finn att */
+try{
+  const opne=sessionStorage.getItem("finnogles.opneSide");
+  if(opne){sessionStorage.removeItem("finnogles.opneSide");if(opne==="les")visSide("les");}
+}catch(e){}
 
 })();
 </script>
