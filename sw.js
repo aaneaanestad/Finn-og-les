@@ -3,11 +3,11 @@
 
    VIKTIG: Når du byter ut lydfiler (same filnamn, ny lyd), må du auke LYD_VERSJON
    under, ellers får elevane som alt har lagra lyd på eininga den gamle lyden. */
-const LYD_VERSJON = 1;
-const SIDE_CACHE = "finnogles-side";             /* index.html, oppgaver.js, liste.js, ikon */
+const LYD_VERSJON = 2;
+const SIDE_CACHE = "finnogles-side";             /* index.html, oppgaver.js, historier.js, sporreord.js, liste.js, ikon */
 const LYD_CACHE = "finnogles-lyd-v" + LYD_VERSJON;
 
-const GRUNNFILER = ["./", "index.html", "oppgaver.js", "lyd/liste.js", "manifest.json",
+const GRUNNFILER = ["./", "index.html", "oppgaver.js", "historier.js", "sporreord.js", "verb.js", "lyd/liste.js", "manifest.json",
   "ikon-180.png", "ikon-192.png", "ikon-512.png"];
 
 self.addEventListener("install", e => {
@@ -73,22 +73,22 @@ async function lydSvar(req) {
   return r;
 }
 
-/* Side og skript: prøv nettet først (så oppdateringar kjem fram), med utval til lagra kopi */
-async function sideSvar(req) {
+/* Side og skript: vis lagra kopi med ein gong (rask oppstart), og hent ny versjon i bakgrunnen.
+   Første opning etter ei oppdatering viser difor den gamle versjonen; neste opning har den nye.
+   Utan lagra kopi (første besøk) blir nettet brukt. */
+async function sideSvar(req, e) {
   const cache = await caches.open(SIDE_CACHE);
   const nokkel = req.mode === "navigate" ? "index.html" : req;
-  try {
-    const nett = await Promise.race([
-      fetch(req, {cache: "no-cache"}),
-      new Promise((_, avvis) => setTimeout(() => avvis(new Error("tidsavbrot")), 5000))
-    ]);
+  const lagra = await cache.match(nokkel, {ignoreSearch: true});
+  const hentNy = fetch(req, {cache: "no-cache"}).then(nett => {
     if (nett.ok) cache.put(nokkel, nett.clone());
     return nett;
-  } catch (err) {
-    const lagra = await cache.match(nokkel, {ignoreSearch: true});
-    if (lagra) return lagra;
-    throw err;
+  });
+  if (lagra) {
+    e.waitUntil(hentNy.catch(() => {}));
+    return lagra;
   }
+  return hentNy;
 }
 
 self.addEventListener("fetch", e => {
@@ -100,6 +100,6 @@ self.addEventListener("fetch", e => {
   if (/\/lyd\/[0-9a-f@]+\.mp3$/i.test(sti) || /\/lyd\/[^/]+\.mp3$/i.test(sti)) {
     e.respondWith(lydSvar(req));
   } else if (req.mode === "navigate" || /\.(js|json|png|html)$/i.test(sti) || sti.endsWith("/")) {
-    e.respondWith(sideSvar(req));
+    e.respondWith(sideSvar(req, e));
   }
 });

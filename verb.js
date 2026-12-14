@@ -120,7 +120,7 @@ window.VERB_RADER=[
 "bade|bader|badet/bada|badet/bada|0|Vi bader i sjøen.",
 "plukke|plukker|plukket/plukka|plukket/plukka|0|Barna plukker bær.",
 "rope|roper|ropte|ropt|0|Hun roper på barna.",
-"trykke|trykker|trykket/trykka|trykket/trykka|0|Jeg trykker på knappen.",
+"trykke|trykker|trykket/trykte|trykket/trykt|0|Jeg trykker på knappen.",
 "velge|velger|valgte|valgt|0|Jeg velger et svar.",
 "lytte|lytter|lyttet/lytta|lyttet/lytta|0|Jeg lytter til musikk.",
 "bety|betyr|betydde/betød|betydd|0|Hva betyr ordet?",
