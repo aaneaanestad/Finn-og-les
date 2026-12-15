@@ -103,3 +103,15 @@ self.addEventListener("fetch", e => {
     e.respondWith(sideSvar(req, e));
   }
 });
+
+/* Skrift (Atkinson Hyperlegible): lagre etter første gang med nett */
+self.addEventListener("fetch", e => {
+  const u = new URL(e.request.url);
+  if (u.hostname !== "fonts.googleapis.com" && u.hostname !== "fonts.gstatic.com") return;
+  e.respondWith(caches.open("finnogles-skrift").then(async c => {
+    const t = await c.match(e.request);
+    if (t) return t;
+    try { const r = await fetch(e.request); if (r.ok || r.type === "opaque") c.put(e.request, r.clone()); return r; }
+    catch (err) { return new Response("", {status: 504}); }
+  }));
+});
