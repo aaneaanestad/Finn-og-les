@@ -3,7 +3,7 @@
 
    VIKTIG: Når du byter ut lydfiler (same filnamn, ny lyd), må du auke LYD_VERSJON
    under, ellers får elevane som alt har lagra lyd på eininga den gamle lyden. */
-const LYD_VERSJON = 2;
+const LYD_VERSJON = 3;
 const SIDE_CACHE = "finnogles-side";             /* index.html, oppgaver.js, historier.js, sporreord.js, liste.js, ikon */
 const LYD_CACHE = "finnogles-lyd-v" + LYD_VERSJON;
 
@@ -97,6 +97,16 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
   const sti = url.pathname;
+  if (/\/bilder\/[^/]+\.webp$/i.test(sti)) {
+    e.respondWith(caches.open("finnogles-bilder").then(async c => {
+      const t = await c.match(sti);
+      if (t) return t;
+      const r = await fetch(req);
+      if (r.ok && r.status === 200) c.put(sti, r.clone());
+      return r;
+    }));
+    return;
+  }
   if (/\/lyd\/[0-9a-f@]+\.mp3$/i.test(sti) || /\/lyd\/[^/]+\.mp3$/i.test(sti)) {
     e.respondWith(lydSvar(req));
   } else if (req.mode === "navigate" || /\.(js|json|png|html)$/i.test(sti) || sti.endsWith("/")) {
