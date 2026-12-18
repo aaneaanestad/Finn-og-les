@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bokstavlyd</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fdfaf4;color:#2b2b3b;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+#topp{display:flex;gap:8px;padding:10px 12px;background:#fff;border-bottom:3px solid #e8e1d0;position:sticky;top:0;z-index:5;align-items:center}
+.fane{flex:1;font-size:1.1rem;font-weight:800;border:3px solid #cfd8e3;border-bottom-width:5px;background:#fff;border-radius:14px;padding:10px 6px;color:#2b2b3b}
+.fane.pa{background:#58cc02;border-color:#3d8b00;color:#fff}
+#app{max-width:680px;margin:0 auto;padding:12px 14px 40px}
+.tittel{font-size:1.5rem;font-weight:800;text-align:center;margin:6px 0 14px}
+.rad{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.rund{flex:none;width:48px;height:48px;border-radius:50%;border:3px solid #cfd8e3;background:#fff;color:#2b2b3b;display:flex;align-items:center;justify-content:center}
+.rund svg{width:28px;height:28px}
+.fram{flex:1;height:14px;border-radius:7px;background:#dfe6ee;overflow:hidden}.fram i{display:block;height:100%;background:#58cc02;border-radius:7px;transition:width .3s}
+.tell{font-weight:800;min-width:56px;text-align:right}
+.stor{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;background:#58cc02;color:#fff;border:0;border-bottom:7px solid #3d8b00;border-radius:26px;padding:26px 12px 20px;margin:14px 0}
+.stor.bla{background:#1cb0f6;border-bottom-color:#0f7fb5}
+.stor.gul{background:#ffb703;border-bottom-color:#c98700;color:#4a3300}
+.stor:active{transform:translateY(3px)}
+.stor .ik{font-size:3rem;font-weight:800;letter-spacing:.08em;line-height:1.1}
+.stor .tk{font-size:1.8rem;font-weight:800}.stor .un{font-size:1.1rem;opacity:.95}
+.gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gt{position:relative;background:#fff;border:3px solid #e1e8f0;border-bottom-width:6px;border-radius:22px;padding:14px 8px;text-align:center;font-weight:800;font-size:1.9rem;letter-spacing:.06em;color:#2b2b3b}
+.gt small{display:block;font-size:.95rem;letter-spacing:0;color:#667;margin-top:4px}
+.hake{position:absolute;top:6px;right:8px;background:#58cc02;color:#fff;border-radius:50%;width:28px;height:28px;line-height:28px;font-size:1rem}
+.lyd{display:flex;align-items:center;justify-content:center;margin:4px auto;min-height:96px;min-width:96px;padding:4px 28px;border-radius:48px;background:#fff;border:3px solid #cfd8e3;border-bottom-width:6px;font-size:3rem}
+.melding{min-height:54px;display:flex;align-items:center;justify-content:center}
+.hint{background:#fff4d6;border:3px solid #ffc83a;border-radius:16px;padding:8px 12px;text-align:center;font-size:1.3rem;font-weight:700;color:#6b4a00;width:100%}
+.bra{font-size:2rem;font-weight:800;color:#3d8b00}
+.rute{display:grid;gap:10px;margin:6px auto 0;width:100%}
+.rute.c2{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,max(240px,calc(100svh - 376px)))}
+.rute.c3{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,max(330px,calc((100svh - 376px)*1.5)))}
+.rute.n3 .bokst:nth-child(3){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
+.bokst{aspect-ratio:1/1;width:100%;background:#fff;border:3px solid #e1e8f0;border-bottom-width:6px;border-radius:24px;font-size:clamp(2.4rem,11vw,4.6rem);font-weight:800;color:#2b2b3b;display:flex;align-items:center;justify-content:center;padding:0;letter-spacing:.02em}
+.rute.c3 .bokst{font-size:clamp(2rem,9vw,3.6rem)}
+.bokst:active{transform:translateY(2px)}
+.bokst.ok{background:#d7f5b5;border-color:#58cc02}
+.bokst.feil{background:#fff4d6;border-color:#ffc83a;opacity:.55}
+.bokst.av{opacity:.35}
+.slutt{text-align:center;padding-top:20px}.slutt .e{font-size:4rem}
+.knapp{font-size:2rem;border:0;border-radius:18px;border-bottom:6px solid #3d8b00;background:#58cc02;color:#fff;padding:10px 34px;margin:6px}
+.knapp.bla{background:#1cb0f6;border-bottom-color:#0f7fb5}
+.demo{background:#fff4d6;border:2px dashed #ffc83a;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:.95rem;color:#6b4a00}
+.sm{font-size:.95rem;color:#667}
+/* opptak */
+.stat{display:flex;gap:10px;align-items:center;margin:6px 0 10px}
+.stat .fram{height:16px}
+.sek{font-weight:800;margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-width:48px;padding:8px 10px;border-radius:12px;border:2px solid #cfd8e3;background:#fff;font-size:1.15rem;font-weight:800;color:#2b2b3b}
+.chip.ferdig{background:#d7f5b5;border-color:#58cc02}
+.chip.valt{outline:4px solid #1cb0f6}
+.panel{background:#fff;border:3px solid #e1e8f0;border-radius:22px;padding:14px;text-align:center;margin:10px 0;position:sticky;top:70px;z-index:4;box-shadow:0 6px 14px #0001}
+.panel .tegn{font-size:4.4rem;font-weight:800;line-height:1.1}
+.rek{width:96px;height:96px;border-radius:50%;border:0;background:#e23b3b;color:#fff;font-size:2.4rem;box-shadow:0 6px 0 #a42626}
+.rek.tar{animation:puls 1s infinite}
+@keyframes puls{50%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.rek.tar{animation:none;outline:5px solid #ffb4b4}}
+.verk{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.v{font-size:1.1rem;font-weight:800;border:0;border-radius:12px;padding:10px 14px;background:#1cb0f6;color:#fff}.v.g{background:#58cc02}.v.r{background:#8a93a3}
+.tips{background:#eef6ff;border-radius:14px;padding:10px 12px;font-size:.95rem;color:#345;margin:8px 0}
+</style></head><body>
+<div id="topp"><button class="fane pa" id="fOvelse">Øv</button><button class="fane" id="fOpptak">Ta opp</button></div>
+<div id="app"></div>
+<script>
+"use strict";
+/* ============ DATA ============ */
+const BOKST_GR=[["a","o","i","e","u"],["m","s","n","l","r"],["t","k","p","b","d"],["f","g","h","j","v"],["y","æ","ø","å"]];
+const BOKST=BOKST_GR.flat();
+const LIK=[["b","d"],["p","b"],["m","n"],["u","n"],["p","d"]];
+const KONS=["m","s","l","n","t","b","k"],VOK=["a","e","i","o","u"];
+const CV=[],VC=[];KONS.forEach(k=>VOK.forEach(v=>{CV.push(k+v);VC.push(v+k);}));
+const LENGRE=[["ba","bad","bak","bar","bat"],["ma","mal","man","mat","mas"],["ta","tak","tal","tam","tar"],["ha","hal","ham","han","har","hat"],["si","sil","sin","sit","sik"],["ti","tid","til","tim"],["fi","fil","fin","fis"],["so","sol","son","sov"],["bo","bok","bor","bol"],["sø","søl","søk","søt"]];
+const FAM={
+ kons:KONS.map(k=>VOK.map(v=>k+v)),               /* samme bokstav først */
+ vok:VOK.map(v=>KONS.map(k=>k+v)),                /* samme vokal */
+ snu:VOK.flatMap(v=>KONS.map((k,i)=>{const k2=KONS[(i+1)%KONS.length];return [k+v,v+k,k2+v,v+k2];})),   /* snu stavelsen */
+ lengre:LENGRE
+};
+const STAV_NIVA=[["kons","ba bo bi","Samme bokstav først"],["vok","ma na ta","Samme vokal"],["snu","ab ba","Snu stavelsen"],["lengre","ba bad bak","Lengre stavelser"]];
+const SYL=[...new Set([...CV,...VC,...LENGRE.flat()])];
+const ASCII=s=>s.replace(/æ/g,"ae").replace(/ø/g,"oe").replace(/å/g,"aa");
+const ID=(t,type)=>(type==="b"?"b_":"s_")+ASCII(t);
+const ALLE=[...BOKST.map(t=>({id:ID(t,"b"),t,type:"b"})),...SYL.map(t=>({id:ID(t,"s"),t,type:"s"}))];
+const SEK=[["Bokstavlyder",ALLE.filter(x=>x.type==="b")],["Konsonant + vokal (ba, bo, bi)",ALLE.filter(x=>CV.includes(x.t)&&x.type==="s")],["Vokal + konsonant (ab, ob, ib)",ALLE.filter(x=>VC.includes(x.t)&&x.type==="s")],["Lengre stavelser (bad, bak, bar)",ALLE.filter(x=>x.type==="s"&&!CV.includes(x.t)&&!VC.includes(x.t))]];
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const $=s=>document.querySelector(s);
+const XSVG='<svg viewBox="0 0 24 24"><path d="M5 12h14M5 12l6-6M5 12l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* ============ LAGRING (IndexedDB) ============ */
+let db=null;const FIL=new Map(),URLS=new Map();
+function opneDb(){return new Promise(res=>{try{const f=indexedDB.open("bokstavlyd1",1);f.onupgradeneeded=()=>f.result.createObjectStore("wav");f.onsuccess=()=>{db=f.result;res();};f.onerror=()=>res();}catch(e){res();}});}
+function dbAlle(){return new Promise(res=>{if(!db)return res();const tx=db.transaction("wav","readonly"),st=tx.objectStore("wav"),r=st.openCursor();r.onsuccess=()=>{const c=r.result;if(c){FIL.set(c.key,c.value);c.continue();}else res();};r.onerror=()=>res();});}
+function dbPut(k,v){FIL.set(k,v);URLS.delete(k);if(!db)return Promise.resolve();return new Promise(res=>{const tx=db.transaction("wav","readwrite");tx.objectStore("wav").put(v,k);tx.oncomplete=res;tx.onerror=res;});}
+function dbSlettAlt(){FIL.clear();URLS.clear();if(!db)return Promise.resolve();return new Promise(res=>{const tx=db.transaction("wav","readwrite");tx.objectStore("wav").clear();tx.oncomplete=res;});}
+/* ============ AFSPELING ============ */
+let aktiv=null;
+function url(id){if(!URLS.has(id))URLS.set(id,URL.createObjectURL(new Blob([FIL.get(id)],{type:"audio/wav"})));return URLS.get(id);}
+let DEMO=localStorage.getItem("bl_demo")!=="0";
+function snakk(it){
+  try{if(aktiv){aktiv.pause();}}catch(e){}
+  if(FIL.has(it.id)){aktiv=new Audio(url(it.id));aktiv.play().catch(()=>{});return;}
+  if(DEMO&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(it.t);u.lang="nb-NO";u.rate=.7;speechSynthesis.speak(u);}
+}
+const harLyd=it=>FIL.has(it.id)||DEMO;
+/* ============ ØVELSE ============ */
+const A=$("#app");let G=null,gid=0;
+const gjort=k=>localStorage.getItem("bl_f_"+k)==="1",sett=k=>localStorage.setItem("bl_f_"+k,"1");
+const stor=()=>localStorage.getItem("bl_stor")==="1";
+const vis=t=>stor()&&t.length===1?t.toUpperCase()+t:t;
+function demoRad(){const n=ALLE.filter(x=>FIL.has(x.id)).length;return DEMO?'<div class="demo">DEMO: lydane kjem frå talesyntese (han seier bokstavnamn, ikkje lyd). Ta opp eigne lydar i fana «Ta opp». '+n+' av '+ALLE.length+' er tatt opp.</div>':'';}
+function hjem(){
+  G=null;gid++;
+  A.innerHTML='<div class="tittel">Hør lyden</div>'+demoRad()+
+   '<button class="stor" id="hBok"><span class="ik">a o i</span><span class="tk">Bokstaver</span><span class="un">Hør lyden, trykk på bokstaven</span></button>'+
+   '<button class="stor bla" id="hSta"><span class="ik">ba bo</span><span class="tk">Stavelser</span><span class="un">Hør lyden, trykk på stavelsen</span></button>'+
+   '<div class="sm" style="text-align:center;margin-top:8px"><label><input type="checkbox" id="cStor" '+(stor()?"checked":"")+'> Vis stor og liten bokstav (Aa)</label> · <label><input type="checkbox" id="cDemo" '+(DEMO?"checked":"")+'> Demo-lyd</label></div>';
+  $("#hBok").onclick=bokstGr;$("#hSta").onclick=stavNiva;
+  $("#cStor").onchange=e=>{localStorage.setItem("bl_stor",e.target.checked?"1":"0");};
+  $("#cDemo").onchange=e=>{DEMO=e.target.checked;localStorage.setItem("bl_demo",DEMO?"1":"0");hjem();};
+}
+function bokstGr(){
+  gid++;
+  A.innerHTML='<div class="rad"><button class="rund" id="tb">'+XSVG+'</button></div><div class="tittel">Bokstaver</div><div class="gr">'+
+   BOKST_GR.map((g,i)=>'<button class="gt" data-g="'+i+'">'+g.join(" ")+(gjort("b"+i)?'<span class="hake">✓</span>':'')+'<small>Gruppe '+(i+1)+'</small></button>').join("")+'</div>';
+  $("#tb").onclick=hjem;
+  A.querySelectorAll(".gt").forEach(b=>b.onclick=()=>startBokst(+b.dataset.g));
+}
+function stavNiva(){
+  gid++;
+  A.innerHTML='<div class="rad"><button class="rund" id="tb">'+XSVG+'</button></div><div class="tittel">Stavelser</div><div class="gr">'+
+   STAV_NIVA.map((n,i)=>'<button class="gt" data-g="'+i+'">'+n[1]+(gjort("s"+i)?'<span class="hake">✓</span>':'')+'<small>'+n[2]+'</small></button>').join("")+'</div>';
+  $("#tb").onclick=hjem;
+  A.querySelectorAll(".gt").forEach(b=>b.onclick=()=>startStav(+b.dataset.g));
+}
+function ikkjeNok(){A.innerHTML='<div class="rad"><button class="rund" id="tb">'+XSVG+'</button></div><div class="hint" style="margin-top:20px">Ta opp lydane først. Trykk «Ta opp».</div>';$("#tb").onclick=hjem;}
+const antallVal=i=>i<3?3:(i<8?4:6);
+function startBokst(g){
+  const pool=BOKST_GR.slice(0,g+1).flat().map(t=>({id:ID(t,"b"),t,type:"b"})).filter(harLyd);
+  const nye=BOKST_GR[g].map(t=>({id:ID(t,"b"),t,type:"b"})).filter(harLyd);
+  if(pool.length<3||!nye.length)return ikkjeNok();
+  const mal=[];for(let i=0;i<10;i++){const kilde=(i%3===2&&pool.length>nye.length)?pool:nye;mal.push(mix(kilde.filter(x=>!mal.length||x!==mal[mal.length-1]))[0]);}
+  const liste=mal.map((m,i)=>{
+    const ban=x=>g<2&&LIK.some(p=>p.includes(m.t)&&p.includes(x.t));
+    const alt=mix(pool.filter(x=>x!==m&&!ban(x))).slice(0,antallVal(i)-1);
+    return {mal:m,val:mix([m].concat(alt))};
+  });
+  G={k:"b"+g,liste,i:0,id:++gid,tilbake:bokstGr};visOppg();
+}
+function startStav(n){
+  const fam=FAM[STAV_NIVA[n][0]].map(f=>f.map(t=>({id:ID(t,"s"),t,type:"s"})).filter(harLyd)).filter(f=>f.length>=3);
+  if(!fam.length)return ikkjeNok();
+  const liste=[];const brukt=new Set();
+  for(let i=0;i<12;i++){
+    const f=mix(fam)[0],m=mix(f)[0];
+    const alt=mix(f.filter(x=>x!==m)).slice(0,antallVal(i)-1);
+    liste.push({mal:m,val:mix([m].concat(alt))});
+  }
+  G={k:"s"+n,liste,i:0,id:++gid,tilbake:stavNiva};visOppg();
+}
+function visOppg(){
+  const T=G.liste[G.i],id=G.id,n=T.val.length,c=n===6?"c3":"c2";
+  const pst=Math.round(G.i/G.liste.length*100);
+  A.innerHTML='<div class="rad"><button class="rund" id="tb">'+XSVG+'</button><div class="fram"><i style="width:'+pst+'%"></i></div><span class="tell">'+(G.i+1)+' / '+G.liste.length+'</span></div>'+
+   '<button class="lyd" id="lyd" aria-label="Hør">🔊</button><div class="melding"><div id="fr" class="bra" hidden></div><div id="ht" class="hint" hidden></div></div>'+
+   '<div class="rute '+c+' n'+n+'">'+T.val.map((v,k)=>'<button class="bokst" data-k="'+k+'" aria-label="Valg '+(k+1)+'">'+vis(v.t)+'</button>').join("")+'</div>';
+  G.sist=false;
+  $("#tb").onclick=()=>{gid++;speechSynthesis&&speechSynthesis.cancel();G.tilbake();};
+  $("#lyd").onclick=()=>{if(!G.sist)snakk(T.mal);};
+  A.querySelectorAll(".bokst").forEach(b=>b.onclick=()=>svar(b));
+  setTimeout(()=>{if(G&&G.id===id&&G.liste[G.i]===T&&!G.sist)snakk(T.mal);},300);
+}
+function svar(b){
+  if(G.sist)return;const T=G.liste[G.i],id=G.id,v=T.val[+b.dataset.k];
+  if(v===T.mal){
+    G.sist=true;b.classList.add("ok");
+    A.querySelectorAll(".bokst").forEach(x=>{if(x!==b)x.classList.add("av");});
+    const f=$("#fr");f.hidden=false;f.textContent=v.t.length===1?v.t.toUpperCase()+" "+v.t:v.t;$("#ht").hidden=true;
+    snakk(v);
+    setTimeout(()=>{if(!G||G.id!==id)return;G.i++;if(G.i>=G.liste.length)return slutt();visOppg();},1100);
+  }else{
+    b.classList.add("feil");b.disabled=true;
+    const h=$("#ht");h.hidden=false;h.textContent="Prøv igjen. Hør lyden.";
+    snakk(v);
+    setTimeout(()=>{if(G&&G.id===id&&!G.sist&&G.liste[G.i]===T)snakk(T.mal);},1400);
+  }
+}
+function slutt(){
+  const k=G.k,t=G.tilbake;sett(k);const ny=()=>k[0]==="b"?startBokst(+k.slice(1)):startStav(+k.slice(1));
+  A.innerHTML='<div class="slutt"><div class="e">🎉</div><button class="knapp" id="ig">🔁</button><button class="knapp bla" id="ut" aria-label="Tilbake">'+XSVG.replace("<svg","<svg width='40' height='40'")+'</button></div>';
+  $("#ig").onclick=ny;$("#ut").onclick=t;
+}
+/* ============ OPPTAK ============ */
+let valt=ALLE[0],rek=null,ström=null,bitar=[];
+function opptak(){
+  gid++;
+  const n=ALLE.filter(x=>FIL.has(x.id)).length;
+  A.innerHTML='<div class="tittel">Ta opp lydane</div><div class="tips" style="background:#fff4d6;color:#6b4a00">Slipp å godkjenne mikrofonen kvar gong: på iPhone trykkjer du <b>aA</b> i adressefeltet → <b>Nettstadinnstillingar</b> → <b>Mikrofon</b> → <b>Tillat</b>. Trykk «Last ned ZIP» av og til, så mister du ikkje opptak. Hald skjermen på. Ta opp i eit stille rom.</div>'+
+   '<div class="tips">Sei <b>berre lyden</b>, ikkje bokstavnamnet. Til dømes «mmm» for m og «ss» for s. Hald munnen nær mikrofonen. Det er best å ta opp i eit stille rom. Appen klipper vekk stilla før og etter lyden. Etter opptaket kan du lytte og ta opp igjen til det er rett.</div>'+
+   '<div class="stat"><div class="fram"><i style="width:'+Math.round(n/ALLE.length*100)+'%"></i></div><b>'+n+' / '+ALLE.length+'</b></div>'+
+   '<div class="panel" id="pn"></div>'+
+   SEK.map(([nm,l])=>'<div class="sek">'+nm+' ('+l.filter(x=>FIL.has(x.id)).length+'/'+l.length+')</div><div class="chips">'+l.map(x=>'<button class="chip'+(FIL.has(x.id)?' ferdig':'')+(x===valt?' valt':'')+'" data-id="'+x.id+'">'+x.t+'</button>').join("")+'</div>').join("")+
+   '<div class="verk" style="margin-top:20px"><button class="v g" id="zip">Last ned ZIP</button><button class="v r" id="slett">Slett alle opptak</button><button class="v" id="mikav">Slå av mikrofonen</button></div>'+
+   '<div class="sm" style="margin-top:10px">ZIP-fila sender du til Claude. Han gjer WAV om til små mp3-filer og lagar mappa «bokstavlyd» til appen.</div>';
+  panel();
+  A.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{valt=ALLE.find(x=>x.id===c.dataset.id);opptak();window.scrollTo(0,0);});
+  $("#zip").onclick=lastNed;
+  $("#mikav").onclick=()=>{if(ström){ström.getTracks().forEach(t=>t.stop());ström=null;}$("#mikav").textContent="Mikrofonen er av";};
+  $("#slett").onclick=async()=>{if(confirm("Slette alle opptak?")){await dbSlettAlt();opptak();}};
+}
+function panel(){
+  const har=FIL.has(valt.id);
+  $("#pn").innerHTML='<div class="tegn">'+valt.t+'</div><div class="sm" id="st">'+(har?"Tatt opp ✓":"Ikkje tatt opp")+'</div>'+
+   '<button class="rek" id="rek" aria-label="Ta opp">🎤</button><div class="sm" id="rl">Trykk for å ta opp'+(har?" på nytt":"")+'</div>'+
+   '<div class="verk"><button class="v" id="lytt"'+(har?"":" disabled")+'>▶ Lytt</button><button class="v r" id="sl"'+(har?"":" disabled")+'>Slett</button><button class="v g" id="nst">Neste →</button></div>';
+  $("#rek").onclick=veksleOpptak;
+  $("#lytt").onclick=()=>snakk({...valt});
+  $("#nst").onclick=nesteUtan;
+  $("#sl").onclick=async()=>{FIL.delete(valt.id);URLS.delete(valt.id);if(db)await new Promise(r=>{const tx=db.transaction("wav","readwrite");tx.objectStore("wav").delete(valt.id);tx.oncomplete=r;});opptak();};
+}
+function nesteUtan(){const i=ALLE.indexOf(valt);const r=ALLE.slice(i+1).concat(ALLE.slice(0,i)).find(x=>!FIL.has(x.id))||ALLE[(i+1)%ALLE.length];valt=r;opptak();window.scrollTo(0,0);}
+async function veksleOpptak(){
+  const b=$("#rek"),st=$("#st");
+  if(rek&&rek.state==="recording"){rek.stop();return;}
+  try{if(!ström||!ström.active||ström.getAudioTracks().every(t=>t.readyState!=="live"))ström=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}
+  catch(e){st.textContent="Fekk ikkje tilgang til mikrofonen. Opne fila i Chrome, eller frå ei nettside med https.";return;}
+  bitar=[];rek=new MediaRecorder(ström);
+  rek.ondataavailable=e=>{if(e.data.size)bitar.push(e.data);};
+  rek.onstop=async()=>{b.classList.remove("tar");st.textContent="Behandlar …";
+    try{const wav=await behandle(await new Blob(bitar).arrayBuffer());await dbPut(valt.id,wav);
+      const id=valt.id;opptak();const s2=$("#st");if(s2)s2.textContent="Lagra ✓. Lytt til opptaket. Er det feil, trykk 🎤 og ta opp igjen.";
+      try{snakk({id,t:valt.t});}catch(e){}
+    }catch(e){st.textContent="Klarte ikkje å behandle opptaket: "+e.message;}};
+  rek.start();b.classList.add("tar");const rl=$("#rl");if(rl)rl.textContent="Trykk for å stoppe";st.textContent="Tek opp … trykk igjen når du er ferdig";
+}
+async function behandle(ab){
+  const AC=window.AudioContext||window.webkitAudioContext,ctx=new AC();
+  const buf=await new Promise((res,rej)=>ctx.decodeAudioData(ab,res,rej));ctx.close&&ctx.close();
+  const SR=16000,len=Math.ceil(buf.duration*SR);
+  const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const off=new OAC(1,len,SR),src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start();
+  const d=(await new Promise((res,rej)=>{const r=off.startRendering();if(r&&r.then)r.then(res,rej);else off.oncomplete=e=>res(e.renderedBuffer);})).getChannelData(0);
+  let peak=0;for(let i=0;i<d.length;i++)peak=Math.max(peak,Math.abs(d[i]));
+  if(peak<0.005)throw new Error("Ingen lyd. Sjekk mikrofonen.");
+  const W=160,rms=[];for(let i=0;i+W<=d.length;i+=W){let s=0;for(let j=0;j<W;j++)s+=d[i+j]*d[i+j];rms.push(Math.sqrt(s/W));}
+  const mx=Math.max(...rms),tersk=Math.max(mx*0.12,0.004);
+  let a=rms.findIndex(r=>r>tersk),z=rms.length-1-[...rms].reverse().findIndex(r=>r>tersk*0.7);
+  a=Math.max(0,a-6);z=Math.min(rms.length-1,z+12);
+  let seg=d.slice(a*W,Math.min(d.length,(z+1)*W));
+  if(seg.length>SR*2.5)seg=seg.slice(0,SR*2.5);
+  const g=0.9/Math.max(1e-6,Math.max(...seg.map(Math.abs)));
+  const F=Math.round(SR*0.01);
+  const pcm=new Int16Array(seg.length);
+  for(let i=0;i<seg.length;i++){let v=seg[i]*g;if(i<F)v*=i/F;if(seg.length-i<F)v*=(seg.length-i)/F;pcm[i]=Math.max(-32768,Math.min(32767,Math.round(v*32767)));}
+  const h=new DataView(new ArrayBuffer(44)),w=(o,s)=>[...s].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0)));
+  w(0,"RIFF");h.setUint32(4,36+pcm.length*2,true);w(8,"WAVE");w(12,"fmt ");h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,SR,true);h.setUint32(28,SR*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,"data");h.setUint32(40,pcm.length*2,true);
+  const ut=new Uint8Array(44+pcm.length*2);ut.set(new Uint8Array(h.buffer),0);ut.set(new Uint8Array(pcm.buffer),44);return ut.buffer;
+}
+/* ZIP */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+function lagZip(filer){const enc=new TextEncoder(),delar=[],sentral=[];let pos=0;const d=new Date();const tid=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),dato=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  for(const f of filer){const navn=enc.encode(f.navn),crc=crc32(f.data),n=f.data.length;const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(10,tid,true);lh.setUint16(12,dato,true);lh.setUint32(14,crc,true);lh.setUint32(18,n,true);lh.setUint32(22,n,true);lh.setUint16(26,navn.length,true);delar.push(new Uint8Array(lh.buffer),navn,f.data);
+    const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(12,tid,true);ch.setUint16(14,dato,true);ch.setUint32(16,crc,true);ch.setUint32(20,n,true);ch.setUint32(24,n,true);ch.setUint16(28,navn.length,true);ch.setUint32(42,pos,true);sentral.push(new Uint8Array(ch.buffer),navn);pos+=30+navn.length+n;}
+  let ss=0;sentral.forEach(x=>ss+=x.length);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,filer.length,true);e.setUint16(10,filer.length,true);e.setUint32(12,ss,true);e.setUint32(16,pos,true);
+  return new Blob([...delar,...sentral,new Uint8Array(e.buffer)],{type:"application/zip"});}
+function lastNed(){
+  const filer=[],liste={};
+  ALLE.forEach(x=>{if(FIL.has(x.id)){filer.push({navn:"bokstavlyd/"+x.id+".wav",data:new Uint8Array(FIL.get(x.id))});liste[x.id]=x.t;}});
+  if(!filer.length)return alert("Ingen opptak enno.");
+  filer.push({navn:"bokstavlyd/innhald.json",data:new TextEncoder().encode(JSON.stringify(liste,null,1))});
+  const a=document.createElement("a");a.href=URL.createObjectURL(lagZip(filer));a.download="bokstavlyd-opptak.zip";document.body.appendChild(a);a.click();a.remove();
+}
+/* ============ START ============ */
+$("#fOvelse").onclick=()=>{$("#fOvelse").classList.add("pa");$("#fOpptak").classList.remove("pa");hjem();};
+$("#fOpptak").onclick=()=>{$("#fOpptak").classList.add("pa");$("#fOvelse").classList.remove("pa");opptak();};
+window.__bl={ALLE,FAM,get G(){return G;},FIL,startBokst,startStav,behandle,dbPut,hjem,opptak,lastNed,get valt(){return valt;},set valt(v){valt=v;}};
+opneDb().then(dbAlle).then(()=>{if(FIL.size>=8)DEMO=localStorage.getItem("bl_demo")==="1";hjem();});
+</script></body></html>
