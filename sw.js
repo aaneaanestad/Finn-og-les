@@ -7,7 +7,7 @@ const LYD_VERSJON = 3;
 const SIDE_CACHE = "finnogles-side";             /* index.html, oppgaver.js, historier.js, sporreord.js, liste.js, ikon */
 const LYD_CACHE = "finnogles-lyd-v" + LYD_VERSJON;
 
-const GRUNNFILER = ["./", "index.html", "oppgaver.js", "historier.js", "sporreord.js", "verb.js", "lyd/liste.js", "manifest.json",
+const GRUNNFILER = ["./", "index.html", "oppgaver.js", "historier.js", "sporreord.js", "verb.js", "lyd/liste.js", "bokstavlyd/liste.js", "manifest.json",
   "ikon-180.png", "ikon-192.png", "ikon-512.png"];
 
 self.addEventListener("install", e => {
@@ -107,7 +107,7 @@ self.addEventListener("fetch", e => {
     }));
     return;
   }
-  if (/\/lyd\/[0-9a-f@]+\.mp3$/i.test(sti) || /\/lyd\/[^/]+\.mp3$/i.test(sti)) {
+  if (/\/lyd\/[0-9a-f@]+\.mp3$/i.test(sti) || /\/(lyd|bokstavlyd)\/[^/]+\.mp3$/i.test(sti)) {
     e.respondWith(lydSvar(req));
   } else if (req.mode === "navigate" || /\.(js|json|png|html)$/i.test(sti) || sti.endsWith("/")) {
     e.respondWith(sideSvar(req, e));
