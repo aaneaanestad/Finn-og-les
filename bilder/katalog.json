@@ -1,0 +1,1690 @@
+[
+ {
+  "ord": "tomat",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/tomat.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Tomato/3D/tomato_3d.png"
+ },
+ {
+  "ord": "agurk",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/agurk.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Cucumber/3D/cucumber_3d.png"
+ },
+ {
+  "ord": "eple",
+  "artikkel": "et",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/eple.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Red apple/3D/red_apple_3d.png"
+ },
+ {
+  "ord": "banan",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/banan.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Banana/3D/banana_3d.png"
+ },
+ {
+  "ord": "appelsin",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/appelsin.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Tangerine/3D/tangerine_3d.png"
+ },
+ {
+  "ord": "gulrot",
+  "artikkel": "ei",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/gulrot.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Carrot/3D/carrot_3d.png"
+ },
+ {
+  "ord": "løk",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/lok.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Onion/3D/onion_3d.png"
+ },
+ {
+  "ord": "potet",
+  "artikkel": "ei",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/potet.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Potato/3D/potato_3d.png"
+ },
+ {
+  "ord": "brød",
+  "artikkel": "et",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/brod.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Bread/3D/bread_3d.png"
+ },
+ {
+  "ord": "ost",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/ost.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Cheese wedge/3D/cheese_wedge_3d.png"
+ },
+ {
+  "ord": "egg",
+  "artikkel": "et",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/egg.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Egg/3D/egg_3d.png"
+ },
+ {
+  "ord": "fisk",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/fisk.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Fish/3D/fish_3d.png"
+ },
+ {
+  "ord": "kylling",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/kylling.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Poultry leg/3D/poultry_leg_3d.png"
+ },
+ {
+  "ord": "ris",
+  "artikkel": "",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/ris.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Cooked rice/3D/cooked_rice_3d.png"
+ },
+ {
+  "ord": "kake",
+  "artikkel": "ei",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/kake.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Shortcake/3D/shortcake_3d.png"
+ },
+ {
+  "ord": "pære",
+  "artikkel": "ei",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/paere.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Pear/3D/pear_3d.png"
+ },
+ {
+  "ord": "sitron",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/sitron.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Lemon/3D/lemon_3d.png"
+ },
+ {
+  "ord": "jordbær",
+  "artikkel": "et",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/jordbaer.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Strawberry/3D/strawberry_3d.png"
+ },
+ {
+  "ord": "kaffe",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/kaffe.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Hot beverage/3D/hot_beverage_3d.png"
+ },
+ {
+  "ord": "suppe",
+  "artikkel": "ei",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/suppe.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Pot of food/3D/pot_of_food_3d.png"
+ },
+ {
+  "ord": "pasta",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/pasta.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Spaghetti/3D/spaghetti_3d.png"
+ },
+ {
+  "ord": "pizza",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/pizza.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Pizza/3D/pizza_3d.png"
+ },
+ {
+  "ord": "is",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/is.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Soft ice cream/3D/soft_ice_cream_3d.png"
+ },
+ {
+  "ord": "brokkoli",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/brokkoli.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Broccoli/3D/broccoli_3d.png"
+ },
+ {
+  "ord": "paprika",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/paprika.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Bell pepper/3D/bell_pepper_3d.png"
+ },
+ {
+  "ord": "salat",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/salat.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Green salad/3D/green_salad_3d.png"
+ },
+ {
+  "ord": "juice",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/juice.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Beverage box/3D/beverage_box_3d.png"
+ },
+ {
+  "ord": "smør",
+  "artikkel": "et",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/smor.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Butter/3D/butter_3d.png"
+ },
+ {
+  "ord": "kjøtt",
+  "artikkel": "et",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/kjott.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Cut of meat/3D/cut_of_meat_3d.png"
+ },
+ {
+  "ord": "salt",
+  "artikkel": "et",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/salt.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Salt/3D/salt_3d.png"
+ },
+ {
+  "ord": "pannekake",
+  "artikkel": "ei",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/pannekake.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Pancakes/3D/pancakes_3d.png"
+ },
+ {
+  "ord": "bønne",
+  "artikkel": "ei",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/bonne.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Beans/3D/beans_3d.png"
+ },
+ {
+  "ord": "drue",
+  "artikkel": "ei",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/drue.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Grapes/3D/grapes_3d.png"
+ },
+ {
+  "ord": "vannmelon",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/vannmelon.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Watermelon/3D/watermelon_3d.png"
+ },
+ {
+  "ord": "ananas",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/ananas.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Pineapple/3D/pineapple_3d.png"
+ },
+ {
+  "ord": "avokado",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/avokado.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Avocado/3D/avocado_3d.png"
+ },
+ {
+  "ord": "mais",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/mais.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Ear of corn/3D/ear_of_corn_3d.png"
+ },
+ {
+  "ord": "sopp",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/sopp.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Mushroom/3D/mushroom_3d.png"
+ },
+ {
+  "ord": "hvitløk",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/hvitlok.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Garlic/3D/garlic_3d.png"
+ },
+ {
+  "ord": "erter",
+  "artikkel": "",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/erter.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Pea pod/3D/pea_pod_3d.png"
+ },
+ {
+  "ord": "kål",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/kal.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Leafy green/3D/leafy_green_3d.png"
+ },
+ {
+  "ord": "sjokolade",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/sjokolade.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Chocolate bar/3D/chocolate_bar_3d.png"
+ },
+ {
+  "ord": "godteri",
+  "artikkel": "et",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/godteri.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Candy/3D/candy_3d.png"
+ },
+ {
+  "ord": "kjeks",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/kjeks.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Cookie/3D/cookie_3d.png"
+ },
+ {
+  "ord": "hamburger",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/hamburger.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Hamburger/3D/hamburger_3d.png"
+ },
+ {
+  "ord": "brus",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/brus.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Cup with straw/3D/cup_with_straw_3d.png"
+ },
+ {
+  "ord": "honning",
+  "artikkel": "",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/honning.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Honey pot/3D/honey_pot_3d.png"
+ },
+ {
+  "ord": "smørbrød",
+  "artikkel": "et",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/smorbrod.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Sandwich/3D/sandwich_3d.png"
+ },
+ {
+  "ord": "kirsebær",
+  "artikkel": "et",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/kirsebaer.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Cherries/3D/cherries_3d.png"
+ },
+ {
+  "ord": "kiwi",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/kiwi.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Kiwi fruit/3D/kiwi_fruit_3d.png"
+ },
+ {
+  "ord": "melon",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/melon.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Melon/3D/melon_3d.png"
+ },
+ {
+  "ord": "kokosnøtt",
+  "artikkel": "ei",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/kokosnott.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Coconut/3D/coconut_3d.png"
+ },
+ {
+  "ord": "mango",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/mango.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Mango/3D/mango_3d.png"
+ },
+ {
+  "ord": "oliven",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/oliven.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Olive/3D/olive_3d.png"
+ },
+ {
+  "ord": "chili",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/chili.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Hot pepper/3D/hot_pepper_3d.png"
+ },
+ {
+  "ord": "popkorn",
+  "artikkel": "",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/popkorn.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Popcorn/3D/popcorn_3d.png"
+ },
+ {
+  "ord": "hus",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/hus.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "House/3D/house_3d.png"
+ },
+ {
+  "ord": "stol",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/stol.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Chair/3D/chair_3d.png"
+ },
+ {
+  "ord": "seng",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/seng.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Bed/3D/bed_3d.png"
+ },
+ {
+  "ord": "sofa",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/sofa.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Couch and lamp/3D/couch_and_lamp_3d.png"
+ },
+ {
+  "ord": "dør",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/dor.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Door/3D/door_3d.png"
+ },
+ {
+  "ord": "vindu",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/vindu.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Window/3D/window_3d.png"
+ },
+ {
+  "ord": "nøkkel",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/nokkel.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Key/3D/key_3d.png"
+ },
+ {
+  "ord": "klokke",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/klokke.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Alarm clock/3D/alarm_clock_3d.png"
+ },
+ {
+  "ord": "speil",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/speil.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Mirror/3D/mirror_3d.png"
+ },
+ {
+  "ord": "bøtte",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/botte.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Bucket/3D/bucket_3d.png"
+ },
+ {
+  "ord": "kost",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/kost.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Broom/3D/broom_3d.png"
+ },
+ {
+  "ord": "såpe",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/sape.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Soap/3D/soap_3d.png"
+ },
+ {
+  "ord": "svamp",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/svamp.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Sponge/3D/sponge_3d.png"
+ },
+ {
+  "ord": "tannbørste",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/tannborste.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Toothbrush/3D/toothbrush_3d.png"
+ },
+ {
+  "ord": "skje",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/skje.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Spoon/3D/spoon_3d.png"
+ },
+ {
+  "ord": "paraply",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/paraply.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Umbrella/3D/umbrella_3d.png"
+ },
+ {
+  "ord": "saks",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/saks.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Scissors/3D/scissors_3d.png"
+ },
+ {
+  "ord": "toalett",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/toalett.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Toilet/3D/toilet_3d.png"
+ },
+ {
+  "ord": "dusj",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/dusj.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Shower/3D/shower_3d.png"
+ },
+ {
+  "ord": "badekar",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/badekar.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Bathtub/3D/bathtub_3d.png"
+ },
+ {
+  "ord": "fjernsyn",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/fjernsyn.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Television/3D/television_3d.png"
+ },
+ {
+  "ord": "radio",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/radio.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Radio/3D/radio_3d.png"
+ },
+ {
+  "ord": "stearinlys",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/stearinlys.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Candle/3D/candle_3d.png"
+ },
+ {
+  "ord": "kurv",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/kurv.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Basket/3D/basket_3d.png"
+ },
+ {
+  "ord": "barberhøvel",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/barberhovel.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Razor/3D/razor_3d.png"
+ },
+ {
+  "ord": "sykehus",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/sykehus.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Hospital/3D/hospital_3d.png"
+ },
+ {
+  "ord": "skole",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/skole.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "School/3D/school_3d.png"
+ },
+ {
+  "ord": "bank",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/bank.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Bank/3D/bank_3d.png"
+ },
+ {
+  "ord": "butikk",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/butikk.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Convenience store/3D/convenience_store_3d.png"
+ },
+ {
+  "ord": "bil",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/bil.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Automobile/3D/automobile_3d.png"
+ },
+ {
+  "ord": "buss",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/buss.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Bus/3D/bus_3d.png"
+ },
+ {
+  "ord": "tog",
+  "artikkel": "et",
+  "kategori": "Transport",
+  "fil": "bilder/tog.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Train/3D/train_3d.png"
+ },
+ {
+  "ord": "sykkel",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/sykkel.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Bicycle/3D/bicycle_3d.png"
+ },
+ {
+  "ord": "fly",
+  "artikkel": "et",
+  "kategori": "Transport",
+  "fil": "bilder/fly.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Airplane/3D/airplane_3d.png"
+ },
+ {
+  "ord": "båt",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/bat.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Sailboat/3D/sailboat_3d.png"
+ },
+ {
+  "ord": "trikk",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/trikk.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Tram/3D/tram_3d.png"
+ },
+ {
+  "ord": "lastebil",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/lastebil.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Articulated lorry/3D/articulated_lorry_3d.png"
+ },
+ {
+  "ord": "motorsykkel",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/motorsykkel.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Motorcycle/3D/motorcycle_3d.png"
+ },
+ {
+  "ord": "drosje",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/drosje.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Taxi/3D/taxi_3d.png"
+ },
+ {
+  "ord": "ambulanse",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/ambulanse.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Ambulance/3D/ambulance_3d.png"
+ },
+ {
+  "ord": "traktor",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/traktor.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Tractor/3D/tractor_3d.png"
+ },
+ {
+  "ord": "politibil",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/politibil.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Police car/3D/police_car_3d.png"
+ },
+ {
+  "ord": "brannbil",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/brannbil.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Fire engine/3D/fire_engine_3d.png"
+ },
+ {
+  "ord": "helikopter",
+  "artikkel": "et",
+  "kategori": "Transport",
+  "fil": "bilder/helikopter.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Helicopter/3D/helicopter_3d.png"
+ },
+ {
+  "ord": "skip",
+  "artikkel": "et",
+  "kategori": "Transport",
+  "fil": "bilder/skip.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Ship/3D/ship_3d.png"
+ },
+ {
+  "ord": "ferje",
+  "artikkel": "ei",
+  "kategori": "Transport",
+  "fil": "bilder/ferje.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Ferry/3D/ferry_3d.png"
+ },
+ {
+  "ord": "trafikklys",
+  "artikkel": "et",
+  "kategori": "Transport",
+  "fil": "bilder/trafikklys.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Vertical traffic light/3D/vertical_traffic_light_3d.png"
+ },
+ {
+  "ord": "bensinpumpe",
+  "artikkel": "ei",
+  "kategori": "Transport",
+  "fil": "bilder/bensinpumpe.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Fuel pump/3D/fuel_pump_3d.png"
+ },
+ {
+  "ord": "scooter",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/scooter.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Motor scooter/3D/motor_scooter_3d.png"
+ },
+ {
+  "ord": "minibuss",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/minibuss.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Minibus/3D/minibus_3d.png"
+ },
+ {
+  "ord": "t-bane",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/t-bane.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Metro/3D/metro_3d.png"
+ },
+ {
+  "ord": "rakett",
+  "artikkel": "en",
+  "kategori": "Transport",
+  "fil": "bilder/rakett.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Rocket/3D/rocket_3d.png"
+ },
+ {
+  "ord": "bok",
+  "artikkel": "ei",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/bok.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Closed book/3D/closed_book_3d.png"
+ },
+ {
+  "ord": "avis",
+  "artikkel": "ei",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/avis.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Newspaper/3D/newspaper_3d.png"
+ },
+ {
+  "ord": "brev",
+  "artikkel": "et",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/brev.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Envelope/3D/envelope_3d.png"
+ },
+ {
+  "ord": "blyant",
+  "artikkel": "en",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/blyant.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Pencil/3D/pencil_3d.png"
+ },
+ {
+  "ord": "skrivebok",
+  "artikkel": "en",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/skrivebok.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Notebook with decorative cover/3D/notebook_with_decorative_cover_3d.png"
+ },
+ {
+  "ord": "linjal",
+  "artikkel": "en",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/linjal.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Straight ruler/3D/straight_ruler_3d.png"
+ },
+ {
+  "ord": "skolesekk",
+  "artikkel": "en",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/skolesekk.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Backpack/3D/backpack_3d.png"
+ },
+ {
+  "ord": "datamaskin",
+  "artikkel": "en",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/datamaskin.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Laptop/3D/laptop_3d.png"
+ },
+ {
+  "ord": "mobil",
+  "artikkel": "en",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/mobil.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Mobile phone/3D/mobile_phone_3d.png"
+ },
+ {
+  "ord": "kort",
+  "artikkel": "et",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/kort.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Credit card/3D/credit_card_3d.png"
+ },
+ {
+  "ord": "kart",
+  "artikkel": "et",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/kart.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "World map/3D/world_map_3d.png"
+ },
+ {
+  "ord": "kalender",
+  "artikkel": "en",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/kalender.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Calendar/3D/calendar_3d.png"
+ },
+ {
+  "ord": "bøker",
+  "artikkel": "",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/boker.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Books/3D/books_3d.png"
+ },
+ {
+  "ord": "tegnestift",
+  "artikkel": "en",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/tegnestift.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Pushpin/3D/pushpin_3d.png"
+ },
+ {
+  "ord": "tastatur",
+  "artikkel": "et",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/tastatur.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Keyboard/3D/keyboard_3d.png"
+ },
+ {
+  "ord": "lesebok",
+  "artikkel": "en",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/lesebok.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Open book/3D/open_book_3d.png"
+ },
+ {
+  "ord": "jakke",
+  "artikkel": "ei",
+  "kategori": "Klær",
+  "fil": "bilder/jakke.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Coat/3D/coat_3d.png"
+ },
+ {
+  "ord": "bukse",
+  "artikkel": "en",
+  "kategori": "Klær",
+  "fil": "bilder/bukse.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Jeans/3D/jeans_3d.png"
+ },
+ {
+  "ord": "t-skjorte",
+  "artikkel": "en",
+  "kategori": "Klær",
+  "fil": "bilder/t-skjorte.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "T-shirt/3D/t-shirt_3d.png"
+ },
+ {
+  "ord": "kjole",
+  "artikkel": "en",
+  "kategori": "Klær",
+  "fil": "bilder/kjole.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Dress/3D/dress_3d.png"
+ },
+ {
+  "ord": "sko",
+  "artikkel": "en",
+  "kategori": "Klær",
+  "fil": "bilder/sko.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Running shoe/3D/running_shoe_3d.png"
+ },
+ {
+  "ord": "støvel",
+  "artikkel": "en",
+  "kategori": "Klær",
+  "fil": "bilder/stovel.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Womans boot/3D/womans_boot_3d.png"
+ },
+ {
+  "ord": "hanske",
+  "artikkel": "en",
+  "kategori": "Klær",
+  "fil": "bilder/hanske.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Gloves/3D/gloves_3d.png"
+ },
+ {
+  "ord": "skjerf",
+  "artikkel": "et",
+  "kategori": "Klær",
+  "fil": "bilder/skjerf.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Scarf/3D/scarf_3d.png"
+ },
+ {
+  "ord": "sokk",
+  "artikkel": "en",
+  "kategori": "Klær",
+  "fil": "bilder/sokk.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Socks/3D/socks_3d.png"
+ },
+ {
+  "ord": "briller",
+  "artikkel": "",
+  "kategori": "Klær",
+  "fil": "bilder/briller.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Glasses/3D/glasses_3d.png"
+ },
+ {
+  "ord": "veske",
+  "artikkel": "ei",
+  "kategori": "Klær",
+  "fil": "bilder/veske.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Handbag/3D/handbag_3d.png"
+ },
+ {
+  "ord": "hatt",
+  "artikkel": "en",
+  "kategori": "Klær",
+  "fil": "bilder/hatt.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Womans hat/3D/womans_hat_3d.png"
+ },
+ {
+  "ord": "badedrakt",
+  "artikkel": "en",
+  "kategori": "Klær",
+  "fil": "bilder/badedrakt.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "One-piece swimsuit/3D/one-piece_swimsuit_3d.png"
+ },
+ {
+  "ord": "slips",
+  "artikkel": "et",
+  "kategori": "Klær",
+  "fil": "bilder/slips.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Necktie/3D/necktie_3d.png"
+ },
+ {
+  "ord": "bikini",
+  "artikkel": "en",
+  "kategori": "Klær",
+  "fil": "bilder/bikini.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Bikini/3D/bikini_3d.png"
+ },
+ {
+  "ord": "øye",
+  "artikkel": "et",
+  "kategori": "Kroppen",
+  "fil": "bilder/oye.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Eye/3D/eye_3d.png"
+ },
+ {
+  "ord": "øre",
+  "artikkel": "et",
+  "kategori": "Kroppen",
+  "fil": "bilder/ore.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Ear/Default/3D/ear_3d_default.png"
+ },
+ {
+  "ord": "nese",
+  "artikkel": "en",
+  "kategori": "Kroppen",
+  "fil": "bilder/nese.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Nose/Default/3D/nose_3d_default.png"
+ },
+ {
+  "ord": "munn",
+  "artikkel": "en",
+  "kategori": "Kroppen",
+  "fil": "bilder/munn.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Mouth/3D/mouth_3d.png"
+ },
+ {
+  "ord": "tann",
+  "artikkel": "en",
+  "kategori": "Kroppen",
+  "fil": "bilder/tann.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Tooth/3D/tooth_3d.png"
+ },
+ {
+  "ord": "tunge",
+  "artikkel": "ei",
+  "kategori": "Kroppen",
+  "fil": "bilder/tunge.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Tongue/3D/tongue_3d.png"
+ },
+ {
+  "ord": "fot",
+  "artikkel": "en",
+  "kategori": "Kroppen",
+  "fil": "bilder/fot.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Foot/Default/3D/foot_3d_default.png"
+ },
+ {
+  "ord": "ben",
+  "artikkel": "et",
+  "kategori": "Kroppen",
+  "fil": "bilder/ben.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Leg/Default/3D/leg_3d_default.png"
+ },
+ {
+  "ord": "arm",
+  "artikkel": "en",
+  "kategori": "Kroppen",
+  "fil": "bilder/arm.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Flexed biceps/Default/3D/flexed_biceps_3d_default.png"
+ },
+ {
+  "ord": "hånd",
+  "artikkel": "ei",
+  "kategori": "Kroppen",
+  "fil": "bilder/hand.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Hand with fingers splayed/Default/3D/hand_with_fingers_splayed_3d_default.png"
+ },
+ {
+  "ord": "hjerne",
+  "artikkel": "ei",
+  "kategori": "Kroppen",
+  "fil": "bilder/hjerne.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Brain/3D/brain_3d.png"
+ },
+ {
+  "ord": "bein",
+  "artikkel": "et",
+  "kategori": "Kroppen",
+  "fil": "bilder/bein.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Bone/3D/bone_3d.png"
+ },
+ {
+  "ord": "finger",
+  "artikkel": "en",
+  "kategori": "Kroppen",
+  "fil": "bilder/finger.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Index pointing up/Default/3D/index_pointing_up_3d_default.png"
+ },
+ {
+  "ord": "melk",
+  "artikkel": "ei",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/melk.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Glass of milk/3D/glass_of_milk_3d.png"
+ },
+ {
+  "ord": "vann",
+  "artikkel": "et",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/vann.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "te",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/te.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Teacup without handle/3D/teacup_without_handle_3d.png"
+ },
+ {
+  "ord": "pølse",
+  "artikkel": "ei",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/polse.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Hot dog/3D/hot_dog_3d.png"
+ },
+ {
+  "ord": "skinke",
+  "artikkel": "ei",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/skinke.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "yoghurt",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/yoghurt.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "mel",
+  "artikkel": "et",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/mel.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "sukker",
+  "artikkel": "et",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/sukker.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "blomkål",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/blomkal.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "syltetøy",
+  "artikkel": "et",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/syltetoy.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "olje",
+  "artikkel": "en",
+  "kategori": "Mat og drikke",
+  "fil": "bilder/olje.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "bord",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/bord.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "lampe",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/lampe.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "kjøkken",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/kjokken.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "bad",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/bad.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "soverom",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/soverom.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "stue",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/stue.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "hage",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/hage.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "trapp",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/trapp.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "garasje",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/garasje.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "kopp",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/kopp.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "glass",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/glass.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "tallerken",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/tallerken.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "kniv",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/kniv.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Kitchen knife/3D/kitchen_knife_3d.png"
+ },
+ {
+  "ord": "gaffel",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/gaffel.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "gryte",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/gryte.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "stekepanne",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/stekepanne.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Cooking/3D/cooking_3d.png"
+ },
+ {
+  "ord": "håndkle",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/handkle.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "vaskemaskin",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/vaskemaskin.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "kjøleskap",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/kjoleskap.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "komfyr",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/komfyr.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "støvsuger",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/stovsuger.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "telefon",
+  "artikkel": "en",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/telefon.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Telephone/3D/telephone_3d.png"
+ },
+ {
+  "ord": "pute",
+  "artikkel": "ei",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/pute.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "teppe",
+  "artikkel": "et",
+  "kategori": "Hus og hjem",
+  "fil": "bilder/teppe.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "penn",
+  "artikkel": "en",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/penn.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "viskelær",
+  "artikkel": "et",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/viskelaer.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "tavle",
+  "artikkel": "ei",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/tavle.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "stiftemaskin",
+  "artikkel": "en",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/stiftemaskin.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "pult",
+  "artikkel": "en",
+  "kategori": "Bøker og skole",
+  "fil": "bilder/pult.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "genser",
+  "artikkel": "en",
+  "kategori": "Klær",
+  "fil": "bilder/genser.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "lue",
+  "artikkel": "en",
+  "kategori": "Klær",
+  "fil": "bilder/lue.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "belte",
+  "artikkel": "et",
+  "kategori": "Klær",
+  "fil": "bilder/belte.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "caps",
+  "artikkel": "en",
+  "kategori": "Klær",
+  "fil": "bilder/caps.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Billed cap/3D/billed_cap_3d.png"
+ },
+ {
+  "ord": "skjorte",
+  "artikkel": "ei",
+  "kategori": "Klær",
+  "fil": "bilder/skjorte.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "skjørt",
+  "artikkel": "et",
+  "kategori": "Klær",
+  "fil": "bilder/skjort.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "shorts",
+  "artikkel": "",
+  "kategori": "Klær",
+  "fil": "bilder/shorts.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "regnjakke",
+  "artikkel": "ei",
+  "kategori": "Klær",
+  "fil": "bilder/regnjakke.webp",
+  "kjelde": "Eigen teikning (3D-stil)",
+  "original": ""
+ },
+ {
+  "ord": "hode",
+  "artikkel": "et",
+  "kategori": "Kroppen",
+  "fil": "bilder/hode.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT) med pil teikna av oss",
+  "original": ""
+ },
+ {
+  "ord": "hals",
+  "artikkel": "en",
+  "kategori": "Kroppen",
+  "fil": "bilder/hals.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT) med pil teikna av oss",
+  "original": ""
+ },
+ {
+  "ord": "skulder",
+  "artikkel": "en",
+  "kategori": "Kroppen",
+  "fil": "bilder/skulder.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT) med pil teikna av oss",
+  "original": ""
+ },
+ {
+  "ord": "albue",
+  "artikkel": "en",
+  "kategori": "Kroppen",
+  "fil": "bilder/albue.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT) med pil teikna av oss",
+  "original": ""
+ },
+ {
+  "ord": "mage",
+  "artikkel": "en",
+  "kategori": "Kroppen",
+  "fil": "bilder/mage.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT) med pil teikna av oss",
+  "original": ""
+ },
+ {
+  "ord": "kne",
+  "artikkel": "et",
+  "kategori": "Kroppen",
+  "fil": "bilder/kne.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT) med pil teikna av oss",
+  "original": ""
+ },
+ {
+  "ord": "hår",
+  "artikkel": "et",
+  "kategori": "Kroppen",
+  "fil": "bilder/har.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT) med pil teikna av oss",
+  "original": ""
+ },
+ {
+  "ord": "kinn",
+  "artikkel": "et",
+  "kategori": "Kroppen",
+  "fil": "bilder/kinn.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT) med pil teikna av oss",
+  "original": ""
+ },
+ {
+  "ord": "hake",
+  "artikkel": "en",
+  "kategori": "Kroppen",
+  "fil": "bilder/hake.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT) med pil teikna av oss",
+  "original": ""
+ },
+ {
+  "ord": "panne",
+  "artikkel": "en",
+  "kategori": "Kroppen",
+  "fil": "bilder/panne.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT) med pil teikna av oss",
+  "original": ""
+ },
+ {
+  "ord": "hijab",
+  "artikkel": "en",
+  "kategori": "Klær",
+  "fil": "bilder/hijab.webp",
+  "kjelde": "Fluent Emoji 3D (Microsoft, MIT)",
+  "original": "Woman with headscarf/Default/3D/woman_with_headscarf_3d_default.png"
+ }
+]
