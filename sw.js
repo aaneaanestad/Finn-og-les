@@ -3,7 +3,7 @@
 
    VIKTIG: Når du byter ut lydfiler (same filnamn, ny lyd), må du auke LYD_VERSJON
    under, ellers får elevane som alt har lagra lyd på eininga den gamle lyden. */
-const LYD_VERSJON = 3;
+const LYD_VERSJON = 5;
 const SIDE_CACHE = "finnogles-side";             /* index.html, oppgaver.js, historier.js, sporreord.js, liste.js, ikon */
 const LYD_CACHE = "finnogles-lyd-v" + LYD_VERSJON;
 
