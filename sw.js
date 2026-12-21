@@ -4,7 +4,7 @@
    VIKTIG: Når du byter ut lydfiler (same filnamn, ny lyd), må du auke LYD_VERSJON
    under, ellers får elevane som alt har lagra lyd på eininga den gamle lyden. */
 const LYD_VERSJON = 5;
-const SIDE_CACHE = "finnogles-side";             /* index.html, oppgaver.js, historier.js, sporreord.js, liste.js, ikon */
+const SIDE_CACHE = "finnogles-side2";             /* index.html, oppgaver.js, historier.js, sporreord.js, liste.js, ikon */
 const LYD_CACHE = "finnogles-lyd-v" + LYD_VERSJON;
 
 const GRUNNFILER = ["./", "index.html", "oppgaver.js", "historier.js", "sporreord.js", "verb.js", "lyd/liste.js", "bokstavlyd/liste.js", "manifest.json",
@@ -24,7 +24,7 @@ self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
       .then(namn => Promise.all(namn
-        .filter(n => n.startsWith("finnogles-lyd-v") && n !== LYD_CACHE)
+        .filter(n => (n.startsWith("finnogles-lyd-v") && n !== LYD_CACHE) || n === "finnogles-side" || n === "finnogles-bilder")
         .map(n => caches.delete(n))))
       .then(() => self.clients.claim())
   );
@@ -78,7 +78,10 @@ async function lydSvar(req) {
    Utan lagra kopi (første besøk) blir nettet brukt. */
 async function sideSvar(req, e) {
   const cache = await caches.open(SIDE_CACHE);
-  const nokkel = req.mode === "navigate" ? "index.html" : req;
+  const u = new URL(req.url);
+  const erStart = /\/(index\.html)?$/.test(u.pathname);
+  /* Kvar side får si eiga nøkkel. Berre startsida og mappeadressa deler "index.html". */
+  const nokkel = req.mode === "navigate" ? (erStart ? "index.html" : u.pathname) : req;
   const lagra = await cache.match(nokkel, {ignoreSearch: true});
   const hentNy = fetch(req, {cache: "no-cache"}).then(nett => {
     if (nett.ok) cache.put(nokkel, nett.clone());
@@ -98,7 +101,7 @@ self.addEventListener("fetch", e => {
   if (url.origin !== location.origin) return;
   const sti = url.pathname;
   if (/\/bilder\/[^/]+\.webp$/i.test(sti)) {
-    e.respondWith(caches.open("finnogles-bilder").then(async c => {
+    e.respondWith(caches.open("finnogles-bilder2").then(async c => {
       const t = await c.match(sti);
       if (t) return t;
       const r = await fetch(req);
